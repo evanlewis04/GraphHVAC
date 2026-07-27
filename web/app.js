@@ -879,6 +879,36 @@
     openBriefsBtn.addEventListener("click", openBriefs);
     briefsClose.addEventListener("click", closeBriefs);
 
+    /* ---- About drawer ---- */
+    const aboutDrawer = document.getElementById("about-panel");
+    const aboutBody = document.getElementById("about-body");
+    const aboutClose = document.getElementById("about-close");
+    const openAboutBtn = document.getElementById("open-about");
+
+    const closeAbout = () => {
+        aboutDrawer.classList.remove("open");
+        drawerScrim.classList.remove("visible");
+        aboutDrawer.setAttribute("aria-hidden", "true");
+    };
+
+    const openAbout = async () => {
+        aboutBody.innerHTML = "<p class=\"brief-rendered\">Loading…</p>";
+        aboutDrawer.classList.add("open");
+        drawerScrim.classList.add("visible");
+        aboutDrawer.setAttribute("aria-hidden", "false");
+        try {
+            const res = await fetch("/project-brief.md");
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const text = await res.text();
+            aboutBody.innerHTML = `<div class="brief-rendered">${renderMarkdown(text)}</div>`;
+        } catch (err) {
+            aboutBody.innerHTML = `<p class="brief-empty">Couldn't load project brief: ${escapeHTML(err.message)}</p>`;
+        }
+    };
+
+    openAboutBtn.addEventListener("click", openAbout);
+    aboutClose.addEventListener("click", closeAbout);
+
     /* ---- Sources drawer ---- */
     const closeDrawer = () => {
         drawer.classList.remove("open");
@@ -892,6 +922,7 @@
         if (briefsDrawer.classList.contains("open")) closeBriefs();
         if (workflowsDrawer.classList.contains("open")) closeWorkflows();
         if (adminDrawer.classList.contains("open")) closeAdmin();
+        if (aboutDrawer.classList.contains("open")) closeAbout();
     };
 
     drawerClose.addEventListener("click", closeDrawer);
