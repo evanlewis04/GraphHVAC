@@ -8,8 +8,9 @@ break every time we tweak a document. Source_ids are stable.
 **Retrieval** (computed from the source_ids of the chunks ``retrieve()``
 returned, vs the ``expected_source_ids`` in the golden record):
 
-  - ``recall@5``, ``recall@10`` — fraction of questions where at least
-    one expected source appeared in the top-k retrieved chunks
+  - ``recall_at_5``, ``recall_at_10`` — legacy wire fields for source hit rate
+  - ``required_source_recall_at_k`` — fraction of distinct required sources found
+  - ``complete_required_evidence_at_k`` — all required sources present
   - ``MRR`` (mean reciprocal rank) — averaged 1 / rank_of_first_hit;
     questions with no hit contribute 0
 
@@ -57,6 +58,10 @@ class PerQuestionScore:
     cache_read_input_tokens: int | None = None
     cache_creation_input_tokens: int | None = None
     error: str | None = None
+    required_source_recall_at_5: float | None = None
+    required_source_recall_at_10: float | None = None
+    complete_required_evidence_at_5: float | None = None
+    complete_required_evidence_at_10: float | None = None
 
 
 @dataclass(frozen=True)
@@ -75,6 +80,11 @@ class MetricsSummary:
     avg_output_tokens: float | None
     avg_cost_usd: float | None
     by_qid: list[dict] = field(default_factory=list)
+    required_source_recall_at_5: float | None = None
+    required_source_recall_at_10: float | None = None
+    complete_required_evidence_at_5: float | None = None
+    complete_required_evidence_at_10: float | None = None
+    n_evidence_questions: int = 0
 
 
 # --- Token pricing (USD per 1M tokens, list price as of 2026-07). Cheap
@@ -135,11 +145,19 @@ def score_question(
     expected = {_base_source_id(s) for s in expected_source_ids}
     retrieved_bases = [_base_source_id(s) for s in retrieved_source_ids]
 
-    # recall@k — 1 if any of the first k retrieved sources is in expected
+    # Legacy hit@k — 1 if any of the first k retrieved chunks matches.
     def _recall_at(k: int) -> float:
         if not expected:
             return 0.0
         return 1.0 if any(s in expected for s in retrieved_bases[:k]) else 0.0
+
+    def _required_recall_at(k: int) -> float | None:
+        # Distinct sources prevent repeat chunks from inflating recall.
+        if not expected:
+            return None
+        return len(expected.intersection(retrieved_bases[:k])) / len(expected)
+
+    required_5, required_10 = _required_recall_at(5), _required_recall_at(10)
 
     # reciprocal rank — 1/(rank of first relevant) or 0
     rr = 0.0
@@ -176,6 +194,10 @@ def score_question(
         cache_read_input_tokens=cache_read_input_tokens,
         cache_creation_input_tokens=cache_creation_input_tokens,
         error=error,
+        required_source_recall_at_5=required_5,
+        required_source_recall_at_10=required_10,
+        complete_required_evidence_at_5=None if required_5 is None else float(required_5 == 1.0),
+        complete_required_evidence_at_10=None if required_10 is None else float(required_10 == 1.0),
     )
 
 
@@ -223,6 +245,12 @@ def aggregate(scores: list[PerQuestionScore]) -> MetricsSummary:
     ]
     avg_cost = sum(costs) / len(costs) if costs else None
 
+    evidence = [s for s in scores if s.required_source_recall_at_5 is not None]
+
+    def optional_mean(field_name: str) -> float | None:
+        values = [v for s in evidence if (v := getattr(s, field_name)) is not None]
+        return statistics.mean(values) if values else None
+
     return MetricsSummary(
         n_questions=n,
         recall_at_5=r5, recall_at_10=r10, mrr=mrr,
@@ -233,6 +261,11 @@ def aggregate(scores: list[PerQuestionScore]) -> MetricsSummary:
         avg_input_tokens=avg_in, avg_output_tokens=avg_out,
         avg_cost_usd=avg_cost,
         by_qid=[asdict(s) for s in scores],
+        required_source_recall_at_5=optional_mean("required_source_recall_at_5"),
+        required_source_recall_at_10=optional_mean("required_source_recall_at_10"),
+        complete_required_evidence_at_5=optional_mean("complete_required_evidence_at_5"),
+        complete_required_evidence_at_10=optional_mean("complete_required_evidence_at_10"),
+        n_evidence_questions=len(evidence),
     )
 
 

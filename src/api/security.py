@@ -5,8 +5,7 @@ Both are opt-in / scoped so local dev and tests are unaffected:
 - ``BasicAuthMiddleware`` only checks credentials when both
   ``DEMO_BASIC_AUTH_USER`` and ``DEMO_BASIC_AUTH_PASS`` are set — unset
   (the default for local dev and the test suite) means no gate at all.
-- ``RateLimitMiddleware`` always runs, but only counts requests against
-  the routes that actually spend Anthropic/Voyage credits per click.
+- ``RateLimitMiddleware`` caps model calls and the larger batched Compare query.
 """
 
 from __future__ import annotations
@@ -25,6 +24,8 @@ from starlette.responses import JSONResponse, Response
 
 RATE_LIMITED_PATHS = (
     re.compile(r"^/chat$"),
+    re.compile(r"^/compare$"),
+    re.compile(r"^/decision$"),
     re.compile(r"^/chat/stream$"),
     re.compile(r"^/workflows/[^/]+/run$"),
     re.compile(r"^/workflows/[^/]+/stream$"),
@@ -74,7 +75,7 @@ def _credentials_match(auth_header: str, user: str, password: str) -> bool:
 
 
 class RateLimitMiddleware(BaseHTTPMiddleware):
-    """Per-IP cap on the LLM-calling routes only.
+    """Per-IP cap on resource-intensive interactive routes.
 
     In-memory by design: correct for a single always-on machine
     (``min_machines_running=1``), won't survive a restart or scale past

@@ -1192,3 +1192,62 @@ kbd {
 }
 .admin-list li code { background: #f3f3f3; padding: 1px 4px; border-radius: 2px; font-size: 11.5px; }
 .admin-note { font-size: 11.5px; color: #888; font-style: italic; margin: 4px 0 12px 0; }
+
+/* Evidence comparison */
+.compare-launch { font-weight: 700; border-color: #527a71; }
+.compare-dialog {
+    border: 1px solid #c1d7cf; border-radius: 22px; width: min(1160px, calc(100% - 30px));
+    max-width: none; max-height: 92vh; overflow: auto; color: #14342d;
+    background: #f3f8f5; padding: 0; box-shadow: 0 24px 100px #10282165;
+}
+.compare-dialog::backdrop { background: #142f2ba0; }
+.compare-shell { padding: clamp(16px, 3vw, 32px); }
+.compare-header { display: flex; justify-content: space-between; gap: 16px; }
+.compare-header p { margin: 5px 0 10px; color: #35574e; line-height: 1.5; }
+.compare-kicker { text-transform: uppercase; font-size: .72rem; letter-spacing: .12em; font-weight: 740; }
+.compare-header h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.4rem); line-height: 1.15; }
+.compare-header .sources-close { align-self: flex-start; color: #193c33; border: 1px solid #bfd4ca; }
+.compare-form {
+    display: grid; grid-template-columns: minmax(185px, 1fr) auto auto auto;
+    align-items: end; gap: 12px; margin: 18px 0 10px;
+}
+.compare-form label { font-size: .83rem; font-weight: 650; }
+.compare-form input, .compare-form select {
+    display: block; width: 100%; min-height: 42px; padding: 8px 10px;
+    margin-top: 5px; border: 1px solid #a9c5b9; border-radius: 9px;
+    background: white; color: #14342d; font: inherit;
+}
+.compare-run, .compare-examples button { cursor: pointer; border-radius: 9px; font: inherit; }
+.compare-run { min-height: 42px; border: 1px solid #165245; padding: 8px 14px; background: #165245; color: white; font-weight: 700; }
+.compare-run:disabled { opacity: .55; cursor: progress; }
+.compare-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; color: #35574e; font-size: .79rem; }
+.compare-examples button { color: #165245; padding: 5px 9px; border: 1px solid #b8d0c6; background: #fff; }
+.compare-status { min-height: 24px; font-size: .82rem; color: #35574e; margin: 16px 0 10px; }
+.compare-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); gap: 12px; }
+.compare-card { background: #fff; border: 1px solid #c6dbd1; border-radius: 13px; padding: 13px; min-width: 0; }
+.compare-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.compare-card h3 { margin: 0; font-size: 1.08rem; }
+.compare-method, .compare-count, .compare-empty { color: #35574e; font-size: .83rem; margin: 8px 0; }
+.compare-pill { background: #e7f2ec; color: #205145; padding: 3px 6px; border-radius: 6px; font-size: .71rem; }
+.compare-evidence { margin: 7px 0 0; padding-left: 21px; }
+.compare-hit { margin: 0 0 8px; padding: 8px; border-radius: 7px; background: #f5f8f6; }
+.compare-hit-meta { font-size: .78rem; font-weight: 700; overflow-wrap: anywhere; display: flex; align-items: start; gap: 5px; flex-wrap: wrap; }
+.compare-hit-meta a { color: #165245; text-underline-offset: 2px; }
+.compare-excerpt { font-size: .83rem; margin: 5px 0 0; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+.compare-dialog :focus-visible { outline: 2px solid #176654; outline-offset: 2px; }
+@media (max-width: 760px) {
+    .compare-form { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; }
+    .compare-query, .compare-run { grid-column: 1 / -1; }
+}
+.compare-benchmark { margin: 12px 0; border-top: 1px solid #bdd4c8; padding-top: 12px; color: #254a40; }
+.compare-benchmark summary { cursor: pointer; font-weight: 660; }
+.compare-benchmark p { margin: 8px 0; font-size: .82rem; }
+.compare-benchmark-scroll { overflow-x: auto; }
+.compare-benchmark-table { border-collapse: collapse; width: 100%; text-align: left; font-size: .83rem; background: #fff; }
+.compare-benchmark-table th, .compare-benchmark-table td { padding: 6px 9px; border-bottom: 1px solid #dcebe2; }
+.compare-benchmark-table thead { background: #dfeee7; }
+@media (max-width: 600px) {
+    .topbar-inner { align-items: flex-start; flex-direction: column; gap: 8px; }
+    .topbar-actions { flex-wrap: wrap; gap: 6px; }
+    .topbar-actions .status { margin-left: 0; }
+}

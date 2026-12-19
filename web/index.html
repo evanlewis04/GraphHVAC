@@ -16,6 +16,8 @@
                 <span class="brand-tag">Operational intelligence</span>
             </div>
             <div class="topbar-actions">
+                <a href="/decision.html" class="topbar-btn compare-launch">Decision Desk</a>
+                <button id="open-compare" type="button" class="topbar-btn compare-launch">Compare</button>
                 <button id="open-workflows" type="button" class="topbar-btn">Workflows</button>
                 <button id="open-briefs" type="button" class="topbar-btn">Daily brief</button>
                 <button id="open-about" type="button" class="topbar-btn">About</button>
@@ -33,7 +35,7 @@
             <div id="empty-state" class="empty-state">
                 <h1 class="empty-title">Ask anything about your operations.</h1>
                 <p class="empty-sub">
-                    Graph reads your living wiki and your ERP data to answer in seconds,
+                    Graph reads your living wiki and your ERP data,
                     with full source citations.
                 </p>
                 <div class="suggested">
@@ -178,6 +180,42 @@
     </aside>
     <div id="sources-scrim" class="sources-scrim" aria-hidden="true"></div>
 
+    <dialog id="compare-dialog" class="compare-dialog" aria-labelledby="compare-heading">
+        <div class="compare-shell">
+            <header class="compare-header">
+                <div><p class="compare-kicker">GraphHVAC · Evidence lab</p>
+                <h2 id="compare-heading">Compare retrieval</h2>
+                <p>Run the same question against different designs. Inspect the evidence, not just the score.</p></div>
+                <button type="button" id="close-compare" class="sources-close" aria-label="Close comparison">✕</button>
+            </header>
+            <form id="compare-form" class="compare-form">
+                <label class="compare-query">Question
+                    <input id="compare-question" required maxlength="800" placeholder="Enter an exact part, policy, or inventory question" autofocus>
+                </label>
+                <label>As of <input id="compare-asof" type="date"></label>
+                <label>Modes <select id="compare-mode">
+                    <option value="all">Compare all three</option>
+                    <option value="lexical">Keyword only</option>
+                    <option value="hybrid">Hybrid only</option>
+                    <option value="graph">Graph-assisted only</option>
+                </select></label>
+                <button class="compare-run" type="submit">Run comparison</button>
+            </form>
+            <div class="compare-examples" aria-label="Fictional lab examples">
+                <span>Try with the synthetic PDF lab:</span>
+                <button type="button" data-example="sku">Exact part</button>
+                <button type="button" data-example="policy">Signed vs. draft</button>
+                <button type="button" data-example="stock">Stock + terms</button>
+            </div>
+            <p id="compare-status" class="compare-status" aria-live="polite">Retrieval only. An excerpt is evidence to review, not a verified answer.</p>
+            <details id="compare-benchmark" class="compare-benchmark">
+                <summary>How the modes performed on the PDF lab</summary>
+                <div id="compare-benchmark-body">Open to load measured results.</div>
+            </details>
+            <div id="compare-results" class="compare-results" aria-busy="false"></div>
+        </div>
+    </dialog>
     <script src="app.js"></script>
+    <script src="compare.js"></script>
 </body>
 </html>

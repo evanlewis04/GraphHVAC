@@ -1,7 +1,7 @@
 """Run the golden-set evaluation.
 
 Default mode is retrieval-only: queries the live LanceDB + BM25 index for
-each golden question and scores recall@5 / recall@10 / MRR. No API key
+each golden question and scores source hit rate, required-source recall, and MRR. No API key
 required.
 
 Agent mode (``--mode agent``) runs each question through the full agent
@@ -86,8 +86,12 @@ def main() -> None:
     print()
     print("=== Eval summary ===")
     print(f"questions:        {summary.n_questions}")
-    print(f"recall@5:         {summary.recall_at_5:.3f}")
-    print(f"recall@10:        {summary.recall_at_10:.3f}")
+    print(f"source hit@5:     {summary.recall_at_5:.3f}")
+    print(f"source hit@10:    {summary.recall_at_10:.3f}")
+    if summary.n_evidence_questions:
+        print(f"required source recall@5: {summary.required_source_recall_at_5:.3f}")
+        print(f"complete required evidence@5: {summary.complete_required_evidence_at_5:.3f}"
+              f" (n={summary.n_evidence_questions})")
     print(f"MRR:              {summary.mrr:.3f}")
     if summary.citation_precision is not None:
         print(f"citation prec:    {summary.citation_precision:.3f}")

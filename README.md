@@ -1,4 +1,4 @@
-# Graph
+# GraphHVAC
 
 **An AI-powered operating manual for an HVAC parts distributor.** Ingests
 messy real-world documents — manufacturer bulletins, regulatory filings,
@@ -17,17 +17,40 @@ admin UI → measurable evals.
 
 ---
 
+## Start with one operator decision
+
+The **Decision Desk** asks whether a branch can fill a request using its stock
+snapshot and signed terms. It shows the evidence, the date cutoff, and where a
+person still has to decide. Try the missing-stock and near-matching-SKU cases
+rather than only the successful case. No orders or messages are sent.
+
+[Try the interactive browser preview](https://www.evanlewis04.com/graphhvac-preview.html)
+(no login; four recorded runs and their supporting synthetic PDFs). For the
+editable local version, run the disposable demo with
+`python -m pip install -e . -r experiments/pdf_lab/requirements.txt` and
+`python -m scripts.run_decision_demo`. This starts a localhost build with
+synthetic PDFs and no model credentials. See the [75-second walkthrough and
+proposed branch pilot](docs/recruiter-demo.md).
+
 ## How well does it work
 
 Real numbers from a 30-question hand-authored golden set covering refrigerant
 regulation, supplier behavior, technical bulletins, install procedures, and
 internal SOPs. Three runs side-by-side show how each layer contributes:
 
-| Mode | recall@5 | recall@10 | MRR | citation precision | citation recall | p50 latency | cost / query |
+| Mode | source hit@5 | source hit@10 | MRR | citation precision | citation recall | p50 latency | cost / query |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | BM25 only | 0.867 | 0.967 | 0.668 | — | — | 19 ms | $0 |
 | Hybrid (BM25 + Voyage) | **0.967** | **1.000** | 0.752 | — | — | 235 ms | $0.0001 |
 | **Agent loop** (Sonnet 4.6 + hybrid retrieval) | **0.967** | **1.000** | **0.950** | **0.708** | **0.983** | 21 s | $0.032 |
+
+Historical source hit@k counts whether at least one labeled source appears; it is
+not answer accuracy, page accuracy, or complete evidence for a multi-document
+question. New runs also report required-source recall and whether all required
+sources were present on labeled questions. Pinned historical results are unchanged.
+See [the upgrade plan](docs/graphhvac-upgrade-plan.md) and
+[the synthetic PDF lab](experiments/pdf_lab/README.md) for the next evaluation
+cohort.
 
 The agent's **0.983 citation recall** means it cites 98% of the sources the
 human curator marked as expected for each question. The MRR lift from
@@ -66,6 +89,13 @@ Beyond the aggregate metrics, two qualitative checks against the live agent:
 
 ---
 
+## Evidence comparison lab
+
+The **Compare** view runs keyword, offline hybrid and graph-assisted retrieval
+against the same published index. It shows evidence and timings, not generated
+answers. See the [measured results and demo script](docs/overhaul-results.md) and
+[local PDF lab setup](experiments/pdf_lab/README.md).
+
 ## What this demonstrates
 
 | Skill | Where it lives |
@@ -76,7 +106,7 @@ Beyond the aggregate metrics, two qualitative checks against the live agent:
 | **Knowledge structuring** | LLM-driven wiki builder synthesizes pages with inline `[chunk_id]` citations AND `[[wikilink]]` cross-references for Obsidian graph view. Stale pages auto-detected when sources change. `src/structure/`. |
 | **Workflow design** | Four ops-lead workflows (refrigerant exposure, supplier risk, tariff response, daily brief) with parameter schemas. Each is a server-side prompt-recipe that rides the agent loop. `src/workflows/`. |
 | **Audit + trust** | Every model call, tool call, and tool result writes to a SQLite trace log keyed by `trace_id`. "Show sources" surfaces the full trace per answer. |
-| **Evals + cost discipline** | Hand-authored 30-question golden set; source-level ground truth (chunk-hash-resistant); recall@5/@10 + MRR + citation precision/recall + latency p50/p95 + cost-per-query. Per-task model selection ($3.50 test pass vs $19 with Opus default). |
+| **Evals + cost discipline** | Hand-authored 30-question golden set; source-level ground truth (chunk-hash-resistant); source hit@5/@10, required-source recall, complete required evidence + MRR + citation precision/recall + latency p50/p95 + cost-per-query. Per-task model selection ($3.50 test pass vs $19 with Opus default). |
 | **Engineering judgment, documented** | [`implementation-notes.html`](implementation-notes.html) captures every per-phase decision/tradeoff/deviation. [`followups.html`](followups.html) tracks every item explicitly deferred + when it triggers. |
 
 ---
@@ -265,7 +295,7 @@ what it is, why it's deferred, what triggers it.
 │   │   └── health.py      # orphans / contradictions / coverage
 │   ├── eval/
 │   │   ├── runner.py      # retrieval-only + agent modes
-│   │   └── metrics.py     # recall@k, MRR, citation precision/recall
+│   │   └── metrics.py     # source hit, evidence recall, MRR, citation precision/recall
 │   ├── workflows/
 │   │   ├── definitions.py # four named workflows + parameter schemas
 │   │   └── runner.py      # validate + format + dispatch

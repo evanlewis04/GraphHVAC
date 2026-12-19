@@ -13,7 +13,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from src.api import admin, audit, briefs, chat, workflows
+from src.api import admin, audit, briefs, chat, compare, decision, workflows
 from src.api.security import BasicAuthMiddleware, RateLimitMiddleware
 
 WEB_DIR = Path(__file__).resolve().parents[2] / "web"
@@ -26,6 +26,8 @@ def create_app() -> FastAPI:
     app.add_middleware(RateLimitMiddleware)
     app.add_middleware(BasicAuthMiddleware)
     app.include_router(chat.router)
+    app.include_router(compare.router)
+    app.include_router(decision.router)
     app.include_router(audit.router)
     app.include_router(briefs.router)
     app.include_router(workflows.router)

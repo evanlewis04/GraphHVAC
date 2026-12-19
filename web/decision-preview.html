@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Desk · GraphHVAC</title>
+<style>:root{color-scheme:light;--ink:#16332b;--mute:#476059;--line:#bdd0c6;--accent:#175640;--soft:#edf4ee;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f4f6f0}a{color:var(--accent);text-underline-offset:3px}button,input{font:inherit}
+:focus-visible{outline:2px solid #15795d;outline-offset:3px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px max(15px,calc((100vw - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:55px}
+header>a:last-child{font-size:.86rem}.brand{text-decoration:none;font-weight:760;display:flex;align-items:center;gap:8px}.brand span{width:30px;height:30px;display:grid;place-items:center;background:#16332b;color:#fff;border-radius:8px}
+main{width:min(1080px,calc(100% - 35px));margin:auto}.hero{padding:26px 0 18px}.label{text-transform:uppercase;letter-spacing:.12em;font-size:.73rem;font-weight:740;color:var(--mute);margin:0}
+h1{font-size:clamp(2.3rem,5vw,4.1rem);line-height:1.05;letter-spacing:-.055em;margin:6px 0}h2{font-size:1.04rem;margin:0}.hero>p:last-child{max-width:66ch;color:var(--mute);margin:10px 0 0}
+.desk{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,1.85fr);gap:15px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:15px;min-width:0;padding:16px}
+.presets{display:grid;gap:5px;margin:10px 0}.presets button{min-height:32px;padding:4px 8px;border-radius:7px;border:1px solid var(--line);background:#fff;text-align:left;color:var(--ink);font-size:.83rem;cursor:pointer}
+.presets button[aria-pressed=true]{background:#e5f4eb;border-color:#458e72}.presets span{color:#527168;padding-right:6px}
+form{display:grid;gap:7px}label{font-size:.8rem;font-weight:700}input{display:block;border:1px solid var(--line);border-radius:7px;width:100%;min-width:0;min-height:37px;padding:4px 7px;background:white;color:var(--ink);margin:3px 0 0}
+.pair{display:grid;grid-template-columns:minmax(52px,.65fr) minmax(115px,1.35fr);gap:7px}
+.run{display:flex;justify-content:space-between;align-items:center;background:var(--accent);color:white;border:0;border-radius:8px;min-height:42px;padding:7px 10px;font-weight:720;cursor:pointer}.run:disabled{opacity:.6;cursor:progress}
+.mini,.empty{font-size:.82rem;color:var(--mute);margin:8px 0 0}
+.review-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px}#tag{font-size:.7rem;font-weight:750;letter-spacing:.04em;border-radius:6px;padding:3px 6px;background:#edf4ee}
+#tag[data-s=fill_possible]{background:#d8f0e2;color:#144a31}#tag[data-s=insufficient_stock],#tag[data-s=insufficient_evidence]{background:#fff0d5;color:#6f4815}
+.empty{background:var(--soft);border-radius:7px;padding:17px}
+.headline{font-size:clamp(1.25rem,3vw,1.78rem);line-height:1.22;margin:9px 0}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0}
+.metric{background:#f4f8f4;border:1px solid #dbe7de;padding:7px;border-radius:7px;overflow-wrap:anywhere}.metric b{display:block;font-size:clamp(.95rem,2vw,1.4rem)}.metric span{font-size:.73rem;color:var(--mute)}
+.notice{border-left:3px solid #6b987a;background:#f5f7ef;padding:7px 9px;margin:9px 0;font-size:.82rem}
+.notice ul{padding-left:17px;margin:3px 0}
+details{border:1px solid #d0dfd5;border-radius:7px;font-size:.82rem;margin:5px 0;padding:6px 8px}
+summary{cursor:pointer;font-weight:700;overflow-wrap:anywhere}details p{white-space:pre-line;overflow-wrap:anywhere;margin:6px 0}
+.pilot{border-top:1px solid var(--line);margin-top:17px;padding:14px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pilot p:not(.label),footer{color:var(--mute);font-size:.79rem;margin:4px 0}footer{margin-bottom:15px}
+@media(max-width:690px){main{width:calc(100% - 22px)}.desk,.pilot{grid-template-columns:1fr}.hero{padding-top:18px}.panel{padding:12px}.pilot{gap:6px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#hero-title"><span aria-hidden="true">G</span> GraphHVAC</a><a href="https://github.com/evanlewis04/GraphHVAC">Source code ↗</a></header>
+<main>
+<section class="hero" aria-labelledby="hero-title"><p class="label">Interactive preview · four recorded runs</p>
+<h1 id="hero-title">Can we fill this order?</h1>
+<p>An HVAC counter rep has a part number and a customer waiting. Check branch stock and signed supplier terms, then see exactly what supports the decision.</p></section>
+<div class="desk">
+<section class="panel" aria-labelledby="request-title"><h2 id="request-title">01 · Request</h2>
+<div class="presets" aria-label="Sample requests">
+<button type="button" data-case="ready" aria-pressed="true"><span>01</span> Ready to review</button>
+<button type="button" data-case="short" aria-pressed="false"><span>02</span> Stock shortfall</button>
+<button type="button" data-case="early" aria-pressed="false"><span>03</span> Missing stock evidence</button>
+<button type="button" data-case="sibling" aria-pressed="false"><span>04</span> Similar part, different terms</button></div>
+<form id="decision-form">
+<label>Part number<input readonly name="sku" required value="MER-0001-080A" maxlength="32"></label>
+<label>Branch<input readonly name="branch" required value="Branch 0001 North" maxlength="40"></label>
+<div class="pair"><label>Units<input readonly name="quantity" type="number" min="1" max="1000" required value="3"></label>
+<label>As of<input readonly name="as_of" type="date" required value="2026-06-15"></label></div>
+<button class="run" type="submit">Review request <span aria-hidden="true">→</span></button></form>
+<p class="mini">Recorded runs from the tested app. The four presets replay their original evidence. Open the supporting synthetic PDF from a result. To enter your own inputs, run the app from the source repository.</p></section>
+<section class="panel review" aria-labelledby="review-title"><div class="review-head"><h2 id="review-title">02 · Review</h2><span id="tag">AWAITING CHECK</span></div>
+<div id="output" aria-live="polite" aria-busy="false"><p class="empty">Run a request to see what the records support and what still needs a person.</p></div>
+</section></div>
+<section class="pilot" aria-labelledby="pilot-title">
+<div><p class="label">After the demo</p><h2 id="pilot-title">Would someone still use it in a month?</h2></div>
+<div><strong>Start in shadow mode</strong><p>One branch, one task. Have a rep make the real decision as usual and review what the desk would have shown.</p></div>
+<div><strong>Measure after review</strong><p>Track time including verification, disagreements, and whether people come back without prompting. No pilot has run yet.</p></div>
+</section>
+<footer><a href="https://github.com/evanlewis04/GraphHVAC/blob/main/docs/overhaul-results.md">See retrieval benchmarks and what failed ↗</a><br>Fictional data. The decision desk runs explicit rules on indexed PDF evidence; the separate evidence lab compares retrieval. This is not a production purchasing system.</footer>
+</main><script>/* The desk parses a bounded fixture workflow; it never executes an order. */
+(() => {
+ "use strict";
+ const form = document.querySelector("#decision-form"), out = document.querySelector("#output");
+ const badge = document.querySelector("#tag"), run = form.querySelector("button");
+ const choices = [...document.querySelectorAll("[data-case]")];
+ const cases = {ready:[3,"2026-06-15","080A"],short:[15,"2026-06-15","080A"],
+                early:[3,"2026-05-28","080A"],sibling:[3,"2026-06-15","080B"]};
+ const states = {
+  fill_possible:["Ready for human review","The snapshot covers the requested units."],
+  insufficient_stock:["Stock shortfall","The snapshot does not cover the requested units."],
+  insufficient_evidence:["Hold for more evidence","At least one required record is missing, ambiguous, or outside the date cutoff."],
+ };
+ const titles = {inventory:"Branch inventory",agreement:"Executed agreement",amendment:"Signed amendment"};
+ function el(tag, cls, value) {
+  const node = document.createElement(tag); if (cls) node.className = cls;
+  if (value != null) node.textContent = value; return node;
+ }
+ const samplePdfs = {"M-0001-INV":"JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoU3ludGhldGljIGZpeHR1cmUpIC9DcmVhdGlvbkRhdGUgKEQ6MjAwMDAxMDEwMDAwMDArMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAwMDAxMDEwMDAwMDArMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKFdhcmVob3VzZSBhdmFpbGFiaWxpdHkgZXhwb3J0KSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyA0IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKOCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCA4MzIKPj4Kc3RyZWFtCkdhdCVgPyNTRk4nU2MpUCglM0hONnUiZmdqNlZlVFpgUyRxPWY0ailFUFg2KzZJTFJgbF9PTFNnJWcuYEJpJ1hXTm1FTFpwcEgsMkxqPFwwU2g+UVImNGJtdFBUYkRTb2MrTSQ9LkZ1WGcrVFFpRTVeSSdsTm9QJWI3UUFSVERUVV9RWTU6QCJRQFVFMWBoVzBFJm5EX15kJGFsNVI9JzlkSjEtaUlUTVRhZTY2cGZvYURtJzVrcCQlY3FhU1BmP0VWVHBgPVJSJSZBRzIhRSctLWEjM3BLQjl0aERCOnBPdEEhU2xYJU0pZllfVmtxJVQuOD1dWnJoKEEoRFhwUzUpUS01MEQrUk9SY1ZmSks4Z2Q6RWMlQ0IpV3BJYUAyNGRMUCpCLjkyI1sjWlJSXyhkQFUvLktSUkpeQmptRE8/VnBSOUdVQU1lMzBuPV5NRU06T2s2aEhmYFI7Tj8mKDVFI0NTPzduQksrSTIuUSkoXTJTTCFLRzNEWF1NX1NndFwhVGJIPy1VSjUuKFE4cSY6TVI/c19zMGQlTkJHMSRRN2FBJjooKzFlLSZgPVRRLT9JZ1AlIl80YTY/UmJIS08tQjc6SSsjYEk0PldCb18oPkNBYUlgS2hZWDAuUz80Kz40MWRCTlxdYmwvc0c0YFsnbyFjXzBoPF0kIWQ/YD9TOC1ubTA0NS43bSs7UTs0TSsyIj5Zc2xfW1FwXHBVbzBIIW4mYCtrVnVNX0ZQYyJwLHVOWV9KaTkkXDAwZTtiJF0lL1xQUDItMG4jaWtFRkZKRzxdOCQuMmlAQl5tVVtrISshSkBfVUxAJnI9OWc8Yz1USiFmOl07YjMkLDBAJzEuczFtYzNvVEJVclo1aic4VVpRKi9vJV42R0kjZCc5UW1fbT1tcC90K0YmTiI4VyxhMV8kPHVCbmpPcD1RKllsdElsQD4pVCMxakRiZHVRZFJnVG5IVDJmKUhSYDtSYShtP14/ZW8lZVAsZCJGUl9UalQoJiRQb05EVlViYWg4WD9mVkM+U2FAb3IqNlwmLWhvLnIuOjJRKEhPSUwyKGNNQHRJcCVDb2ZPYWZfKyE3TDNvXz1jKE9lUTNGXTdIfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTI0IDAwMDAwIG4gCjAwMDAwMDA1OTIgMDAwMDAgbiAKMDAwMDAwMDg5MiAwMDAwMCBuIAowMDAwMDAwOTUxIDAwMDAwIG4gCnRyYWlsZXIKPDwKL0lEIApbPGNjOTUxNzFlYmYzOWI5MDA0ZTVlNjI0OWFkZjMyYjViPjxjYzk1MTcxZWJmMzliOTAwNGU1ZTYyNDlhZGYzMmI1Yj5dCiUgUmVwb3J0TGFiIGdlbmVyYXRlZCBQREYgZG9jdW1lbnQgLS0gZGlnZXN0IChvcGVuc291cmNlKQoKL0luZm8gNiAwIFIKL1Jvb3QgNSAwIFIKL1NpemUgOQo+PgpzdGFydHhyZWYKMTg3MwolJUVPRgo=","M-0001-AGR":"JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoU3ludGhldGljIGZpeHR1cmUpIC9DcmVhdGlvbkRhdGUgKEQ6MjAwMDAxMDEwMDAwMDArMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAwMDAxMDEwMDAwMDArMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKEV4ZWN1dGVkIHN1cHBsaWVyIGFncmVlbWVudCkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNjg2Cj4+CnN0cmVhbQpHYXQ9Zz9aNFhQJ1pKdSonXihUUjknVicwSk5abTBacSxoTyYxMS06TWpOMzE6RV9GNDYpRTpqaGJBVmZcITpdLlU7WGNJXkFkcmBAZ0BULVZ0dSx1aSRRODRhRldAcUx1RVRlTFlyaSM2MSM2WGJBYkw+U1lGRSc1Wj0/JzcnSyIrcmJXUy8lPi9YQl81b1NlTmkwPydvUlwuUiReYiRfI2ZsNWRjRHArRlxLa0tjJWQtNGw0U0szISVnM3VzaV1oNSFnMi5wS2NgcW81aiJoci43JFotQkVyWjZFaCM7V1xfUG80cFwickE4W2NrKUc6J1ZCcl9hYiVBX2BRdSFBczRebU9AcjxUVTxGVSRbVS0lQ05kSDRdWkZHbFE9a2wuSi5rKXFvLyFnJCZLZ3IxI1I6OEtkNzdxMSVxcUNAR1RRNmdYcFMoP3UhYztMUGFEKT9nN29PKF5QTj9eJmQ8V2ItLExwT1FyXi9RSCw1IUo3XFFXU3JQOlBGUyxvVyo4STBATUQxJmRJSzs5b20jLSpFUi5wPyVEMDpTJFgnbVc8RmdVJUFmXiRgVkFhKnBXOG1hRzI4YnJVbEk1X15cJFMvZ2VLaGhJT0o+NFc/PWBBbXMrTnIyVlNDa2tdRCc5ayVIbktEVltXWTRrWy0vMkNlQC48THJ1Uz9VQmpVYjNHUyFJUWVrJkQ2Smw4VlcpSHBMQDkuJzhBPzkvMGUpXjNnOygpT2pvM0owIygqS1pzVFNIcVgrIzhrQXVzV09STixrKSkhSE9vQz5BNWM3J3MpNy0xPW5gVmlBPVtObD8mLnNIQnRGaFpOSk0uYSkiWUUwXkZHT2k5ci1faipNXCQ9bDJQbmJLcldAVyhtVWhNLFQjKEdVPyVkQlxuOWphRUlKRCtyLldCcip+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MjQgMDAwMDAgbiAKMDAwMDAwMDU5MiAwMDAwMCBuIAowMDAwMDAwODkwIDAwMDAwIG4gCjAwMDAwMDA5NDkgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8MWNkNDYzYzIyOWJiZWQ4NDRiYzM1ZGQ2NjllYWRjMjY+PDFjZDQ2M2MyMjliYmVkODQ0YmMzNWRkNjY5ZWFkYzI2Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgoxNzI1CiUlRU9GCg==","M-0001-AMD":"JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoU3ludGhldGljIGZpeHR1cmUpIC9DcmVhdGlvbkRhdGUgKEQ6MjAwMDAxMDEwMDAwMDArMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAwMDAxMDEwMDAwMDArMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKEV4ZWN1dGVkIGFtZW5kbWVudCkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db3VudCAxIC9LaWRzIFsgNCAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNTQ3Cj4+CnN0cmVhbQpHYXQ9Zj9aNFhQJ1pKdSonXihUUThuc2gsX1kwMzBCVFdNUUxjOSUvPz8uM1wrTl1Ta0ZqYEpPKigoViIrMCYlMVVBLyFqcVdEb1EjQlBPcERuWj1WLSpDaSI+WDVJLlVHLjpJSztuMlhvcVtlbEBKaidjYHJuYmFfJTpYQkllSWIxbiJ0LFMiMV8lZWJQQ11FUD5uRXBHQDIiOmBkIVJ0LUBZZWxEOTIsM0lQW10iT2EkcCYpPWhAKnIoSEs1cEYqaitpYUoiLycqbWInYlFsQVMqLlQzdE5rXyJoRS91Rzk4JysxPmBkRWxYXDFIIiE1I0MqPkdFZ2ZZPE9nWEVTZXNScWtsQlNObkoiOnVTcVJeXCNcUD1QKDQoZjk5XW9JLlEuZlw1N01mNi5cR01CRUAmIURIa1lIJTM2aWFmImdLKy1sPiFMWmpkJFl1amowOCVba0VmIi0pWlBGcU9YRWpjQnIzaFNaVVpcXSNBYjRfcCk6O0VQSmIvNVVacm5MTSg9VVlZTFQ3XjkiVWhhNilQb0QkckwqJTtyY1o5Nj1iQXRjbXBaRVgrU0orUTluX1opY2J1RzNYczlkZkZpPjdyPiZeLSpDYk9kRSJOJzQvUVVBOzxES2JFVHJrW2plIWRwS0hVOzVMZSVdWFFwLStzUmAtS0VAKURXRyNRX0MwRG08MEBMMS09XnVUaERBcEhqPVpKIzNjIWNPZ2pcbH4+ZW5kc3RyZWFtCmVuZG9iagp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDEwMiAwMDAwMCBuIAowMDAwMDAwMjA5IDAwMDAwIG4gCjAwMDAwMDAzMjEgMDAwMDAgbiAKMDAwMDAwMDUyNCAwMDAwMCBuIAowMDAwMDAwNTkyIDAwMDAwIG4gCjAwMDAwMDA4ODEgMDAwMDAgbiAKMDAwMDAwMDk0MCAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw3ZjhiZjA4Y2FiMzNlNzI2ZGM4NjQ1MmY5ZGUzODI1OD48N2Y4YmYwOGNhYjMzZTcyNmRjODY0NTJmOWRlMzgyNTg+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDYgMCBSCi9Sb290IDUgMCBSCi9TaXplIDkKPj4Kc3RhcnR4cmVmCjE1NzcKJSVFT0YK"};
+ const documents = new Map();
+ const USD = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+ function metric(caption,value){
+  const tile=el("div","metric");tile.append(el("b","",value),el("span","",caption));return tile;
+ }
+ choices.forEach(button => button.addEventListener("click", () => {
+  const [quantity, asOf, suffix] = cases[button.dataset.case];
+  form.elements.sku.value="MER-0001-"+suffix;
+  form.elements.branch.value="Branch 0001 North";
+  form.elements.quantity.value=quantity;
+  form.elements.as_of.value=asOf;
+  choices.forEach(other=>other.setAttribute("aria-pressed",String(other===button)));
+  if (!run.disabled) form.requestSubmit();
+ }));
+ form.addEventListener("input",()=>choices.forEach(other=>other.setAttribute("aria-pressed","false")));
+ form.addEventListener("submit", async (event) => {
+  event.preventDefault(); if(run.disabled) return;
+  const request={sku:form.elements.sku.value.trim(),branch:form.elements.branch.value.trim(),
+                 quantity:Number(form.elements.quantity.value),as_of:form.elements.as_of.value};
+  run.disabled=true;choices.forEach(b=>{b.disabled=true;});out.setAttribute("aria-busy","true");
+  badge.textContent="CHECKING";delete badge.dataset.s;
+  out.replaceChildren(el("p","empty","Checking eligible catalog, inventory, and supplier records…"));
+  try {
+   const runs={"MER-0001-080A|Branch 0001 North|3|2026-06-15": {"status": "fill_possible", "sku": "MER-0001-080A", "branch": "Branch 0001 North", "quantity": 3, "as_of": "2026-06-15", "corpus_generation": "lance-2-0eec8802", "available_units": 9, "unit_price_usd": "711.00", "payment_days": 22, "stock": {"snapshot_date": "2026-06-15", "available_units": 9}, "terms": {"unit_price_usd": "711.00", "payment_days": 22}, "evidence": [{"source_id": "M-0001-INV", "page": 1, "page_range": [1, 1], "chunk_id": "M-0001-INV:0000:1097269f82", "text": "SYNTHETIC TRAINING DATA  |  M-0001-INV  |  Page 1  |  Seed 42\nWarehouse availability export\nFictional Meridian HVAC Distribution - evaluation fixture\nSnapshot 2026-06-15 09:00 ET\nAvailable to promise means on hand minus allocated. Do not subtract quoted demand again.\nBranch\nSKU\nOn hand (each)\nAllocated (each)\nBranch 0001 North\nMER-0001-080A\n14\n5\nBranch 0001 North\nMER-0001-080B\n28\n4\nBranch 0001 South\nMER-0001-080A\n6\n2", "pdf_url": null, "kind": "inventory"}, {"source_id": "M-0001-AGR", "page": 1, "page_range": [1, 1], "chunk_id": "M-0001-AGR:0000:d93d653337", "text": "SYNTHETIC TRAINING DATA  |  M-0001-AGR  |  Page 1  |  Seed 42\nExecuted supplier agreement\nFictional Meridian HVAC Distribution - evaluation fixture\nSigned 2026-03-24; effective 2026-04-01\nSupplier: Supplier 0001 Quartz (fictional). Covered item: MER-0001-080A. Branch: Branch 0001\nNorth.\nUnit purchase price: USD 823.00 per each. Payment term: net 22 calendar days.\nOnly signed amendments supersede this agreement. Changes apply prospectively from stated\neffective date. Unchanged clauses remain in force.", "pdf_url": null, "kind": "agreement"}, {"source_id": "M-0001-AMD", "page": 1, "page_range": [1, 1], "chunk_id": "M-0001-AMD:0000:40061ad59f", "text": "SYNTHETIC TRAINING DATA  |  M-0001-AMD  |  Page 1  |  Seed 42\nExecuted amendment\nFictional Meridian HVAC Distribution - evaluation fixture\nSigned 2026-05-20; effective 2026-06-01\nAmends executed agreement M-0001-AGR. Scope: MER-0001-080A at Branch 0001 North only.\nReplace the unit purchase price with USD 711.00 per each. No other term is amended.", "pdf_url": null, "kind": "amendment"}], "limitations": ["Synthetic documents only. Snapshot availability is not a delivery promise. No actions taken."]}, "MER-0001-080A|Branch 0001 North|15|2026-06-15": {"status": "insufficient_stock", "sku": "MER-0001-080A", "branch": "Branch 0001 North", "quantity": 15, "as_of": "2026-06-15", "corpus_generation": "lance-2-0eec8802", "available_units": 9, "unit_price_usd": "711.00", "payment_days": 22, "stock": {"snapshot_date": "2026-06-15", "available_units": 9}, "terms": {"unit_price_usd": "711.00", "payment_days": 22}, "evidence": [{"source_id": "M-0001-INV", "page": 1, "page_range": [1, 1], "chunk_id": "M-0001-INV:0000:1097269f82", "text": "SYNTHETIC TRAINING DATA  |  M-0001-INV  |  Page 1  |  Seed 42\nWarehouse availability export\nFictional Meridian HVAC Distribution - evaluation fixture\nSnapshot 2026-06-15 09:00 ET\nAvailable to promise means on hand minus allocated. Do not subtract quoted demand again.\nBranch\nSKU\nOn hand (each)\nAllocated (each)\nBranch 0001 North\nMER-0001-080A\n14\n5\nBranch 0001 North\nMER-0001-080B\n28\n4\nBranch 0001 South\nMER-0001-080A\n6\n2", "pdf_url": null, "kind": "inventory"}, {"source_id": "M-0001-AGR", "page": 1, "page_range": [1, 1], "chunk_id": "M-0001-AGR:0000:d93d653337", "text": "SYNTHETIC TRAINING DATA  |  M-0001-AGR  |  Page 1  |  Seed 42\nExecuted supplier agreement\nFictional Meridian HVAC Distribution - evaluation fixture\nSigned 2026-03-24; effective 2026-04-01\nSupplier: Supplier 0001 Quartz (fictional). Covered item: MER-0001-080A. Branch: Branch 0001\nNorth.\nUnit purchase price: USD 823.00 per each. Payment term: net 22 calendar days.\nOnly signed amendments supersede this agreement. Changes apply prospectively from stated\neffective date. Unchanged clauses remain in force.", "pdf_url": null, "kind": "agreement"}, {"source_id": "M-0001-AMD", "page": 1, "page_range": [1, 1], "chunk_id": "M-0001-AMD:0000:40061ad59f", "text": "SYNTHETIC TRAINING DATA  |  M-0001-AMD  |  Page 1  |  Seed 42\nExecuted amendment\nFictional Meridian HVAC Distribution - evaluation fixture\nSigned 2026-05-20; effective 2026-06-01\nAmends executed agreement M-0001-AGR. Scope: MER-0001-080A at Branch 0001 North only.\nReplace the unit purchase price with USD 711.00 per each. No other term is amended.", "pdf_url": null, "kind": "amendment"}], "limitations": ["Synthetic documents only. Snapshot availability is not a delivery promise. No actions taken."]}, "MER-0001-080A|Branch 0001 North|3|2026-05-28": {"status": "insufficient_evidence", "sku": "MER-0001-080A", "branch": "Branch 0001 North", "quantity": 3, "as_of": "2026-05-28", "corpus_generation": "lance-2-0eec8802", "available_units": null, "unit_price_usd": "823.00", "payment_days": 22, "stock": null, "terms": {"unit_price_usd": "823.00", "payment_days": 22}, "evidence": [{"source_id": "M-0001-AGR", "page": 1, "page_range": [1, 1], "chunk_id": "M-0001-AGR:0000:d93d653337", "text": "SYNTHETIC TRAINING DATA  |  M-0001-AGR  |  Page 1  |  Seed 42\nExecuted supplier agreement\nFictional Meridian HVAC Distribution - evaluation fixture\nSigned 2026-03-24; effective 2026-04-01\nSupplier: Supplier 0001 Quartz (fictional). Covered item: MER-0001-080A. Branch: Branch 0001\nNorth.\nUnit purchase price: USD 823.00 per each. Payment term: net 22 calendar days.\nOnly signed amendments supersede this agreement. Changes apply prospectively from stated\neffective date. Unchanged clauses remain in force.", "pdf_url": null, "kind": "agreement"}], "limitations": ["Synthetic documents only. Snapshot availability is not a delivery promise. No actions taken.", "No unique eligible inventory snapshot for that exact branch and SKU."]}, "MER-0001-080B|Branch 0001 North|3|2026-06-15": {"status": "insufficient_evidence", "sku": "MER-0001-080B", "branch": "Branch 0001 North", "quantity": 3, "as_of": "2026-06-15", "corpus_generation": "lance-2-0eec8802", "available_units": 24, "unit_price_usd": null, "payment_days": null, "stock": {"snapshot_date": "2026-06-15", "available_units": 24}, "terms": null, "evidence": [{"source_id": "M-0001-INV", "page": 1, "page_range": [1, 1], "chunk_id": "M-0001-INV:0000:1097269f82", "text": "SYNTHETIC TRAINING DATA  |  M-0001-INV  |  Page 1  |  Seed 42\nWarehouse availability export\nFictional Meridian HVAC Distribution - evaluation fixture\nSnapshot 2026-06-15 09:00 ET\nAvailable to promise means on hand minus allocated. Do not subtract quoted demand again.\nBranch\nSKU\nOn hand (each)\nAllocated (each)\nBranch 0001 North\nMER-0001-080A\n14\n5\nBranch 0001 North\nMER-0001-080B\n28\n4\nBranch 0001 South\nMER-0001-080A\n6\n2", "pdf_url": null, "kind": "inventory"}], "limitations": ["Synthetic documents only. Snapshot availability is not a delivery promise. No actions taken.", "No unique effective executed agreement for that exact branch and SKU."]}};
+   const result=runs[[request.sku,request.branch,request.quantity,request.as_of].join("|")];
+   const res={ok:!!result,status:422,json:async()=>result};
+   if (!res.ok) throw new Error(res.status===422 ?
+      "Use a full lab part number, a lab branch, and a valid date and quantity." :
+      "The verified lab index is unavailable. Follow the local setup instructions to build it.");
+   const data=await res.json(), copy=states[data.status] || states.insufficient_evidence;
+   badge.textContent=copy[0].toUpperCase();badge.dataset.s=data.status;
+   const heading=el("h3","headline",copy[1]), strip=el("div","metrics");
+   const us=data.unit_price_usd;
+   strip.append(metric(`Units available · ${data.stock?.snapshot_date || "no eligible snapshot"}`,data.available_units ?? "Unknown"),
+                metric("Signed cost per unit",us == null ? "Unknown" : USD.format(Number(us))),
+                metric("Payment term",data.payment_days == null ? "Unknown" : `Net ${data.payment_days}`));
+   const notes=el("div","notice"), list=el("ul");
+   notes.append(el("strong","","What a reviewer should know"));
+   for(const msg of data.limitations || []) list.append(el("li","",msg));
+   notes.append(list);out.replaceChildren(heading,strip,notes);
+   for(const src of data.evidence || []){
+    const details=el("details",""), id=src.source_id;
+    const page=src.page ?? src.page_range?.[0] ?? "?";
+    details.append(el("summary","",`${titles[src.kind]||"Supporting record"} · ${id} · p. ${page}`),
+                   el("p","",src.text));
+    if (Object.hasOwn(samplePdfs,id) && Number.isInteger(page) && page>0){
+     if (!documents.has(id)){
+      const bytes=Uint8Array.from(atob(samplePdfs[id]),c=>c.charCodeAt(0));
+      documents.set(id,URL.createObjectURL(new Blob([bytes],{type:"application/pdf"})));
+     }
+     const link=el("a","","Open the synthetic PDF page ↗");
+     link.href=documents.get(id)+"#page="+page;link.target="_blank";link.rel="noopener";details.append(link);
+    }
+    out.append(details);
+   }
+  } catch(error) {
+   badge.textContent="NOT CHECKED";out.replaceChildren(el("p","empty",error.message));
+  } finally {
+   run.disabled=false;choices.forEach(b=>{b.disabled=false;});out.setAttribute("aria-busy","false");
+  }
+ });
+})();
+</script></body></html>

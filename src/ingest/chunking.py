@@ -14,6 +14,8 @@ Turns each ``Document`` into a list of ``Chunk`` records. Strategy:
 Token counts use tiktoken's ``cl100k_base`` — not exact for Voyage but
 close enough for sizing decisions.
 
+PDFs bypass cross-section assembly: preserve exact source slices per page.
+
 Each ``Chunk`` carries:
   - ``heading_path``: list of heading titles from root to the section
   - ``char_range``: (start, end) in the original document text
@@ -242,21 +244,78 @@ def _combine_small(
     return out
 
 
-def _page_range_for_char_range(
-    char_range: tuple[int, int],
-    page_offsets: list[tuple[int, int]] | None,
-) -> tuple[int, int] | None:
-    if not page_offsets:
-        return None
-    start_char, end_char = char_range
-    start_page = page_offsets[0][0]
-    end_page = page_offsets[-1][0]
-    for page, offset in page_offsets:
-        if offset <= start_char:
-            start_page = page
-        if offset <= end_char:
-            end_page = page
-    return (start_page, end_page)
+def _iter_pdf_chunks(
+    text: str,
+    page_offsets: list[tuple[int, int]],
+    *,
+    max_tokens: int,
+    target_tokens: int,
+    overlap_tokens: int,
+):
+    """Yield exact source slices; no formatting, cross-page merge, or offset guessing."""
+    if max_tokens < 1 or target_tokens < 1 or overlap_tokens < 0:
+        raise ValueError("invalid PDF chunk token limits")
+    if (
+        not page_offsets or page_offsets[0] != (1, 0)
+        or any(page != i + 1 or offset > len(text)
+               or (i and offset <= page_offsets[i - 1][1])
+               for i, (page, offset) in enumerate(page_offsets))
+    ):
+        raise ValueError("invalid PDF page offsets")
+
+    def count(value: str) -> int:
+        # A PDF may contain strings that tiktoken otherwise interprets as special tokens.
+        return len(_ENCODER.encode_ordinary(value))
+
+    for i, (page, start) in enumerate(page_offsets):
+        end = page_offsets[i + 1][1] if i + 1 < len(page_offsets) else len(text)
+        # Include the loader's inter-page separator only when finding the trim point.
+        end -= len(text[start:end]) - len(text[start:end].rstrip())
+        while start < end:
+            while start < end and text[start].isspace():
+                start += 1
+            if start == end:
+                break
+            if count(text[start:end]) <= max_tokens:
+                stop = end
+            else:
+                # Find a verified token-bounded character prefix. Splitting Python
+                # strings here preserves Unicode and makes offsets directly sliceable.
+                lo, hi = start + 1, end
+                stop = start
+                while lo <= hi:
+                    mid = (lo + hi) // 2
+                    if count(text[start:mid]) <= max_tokens:
+                        stop = mid
+                        lo = mid + 1
+                    else:
+                        hi = mid - 1
+                if stop == start:
+                    raise ValueError("PDF token limit too small for a source character")
+                # Prefer a paragraph boundary near the upper half of the window.
+                candidates = [m.start() + start for m in re.finditer(r"\n[ \t]*\n", text[start:stop])]
+                for boundary in reversed(candidates):
+                    size = count(text[start:boundary])
+                    if min(target_tokens, max_tokens) // 2 <= size <= max_tokens:
+                        stop = boundary
+                        break
+
+            trim_stop = stop
+            while trim_stop > start and text[trim_stop - 1].isspace():
+                trim_stop -= 1
+            if trim_stop > start:
+                yield text[start:trim_stop], (start, trim_stop), (page, page)
+            if stop == end:
+                break
+            # Keep overlap inside this page and guarantee forward progress, even
+            # when callers request overlap larger than the chunk limit.
+            tail_tokens = min(overlap_tokens, max_tokens - 1)
+            overlap_start = stop
+            while tail_tokens and overlap_start > start + 1:
+                if count(text[overlap_start - 1:stop]) > tail_tokens:
+                    break
+                overlap_start -= 1
+            start = max(start + 1, overlap_start)
 
 
 # ---------------------------------------------------------------------------
@@ -275,28 +334,42 @@ def chunk_document(
     if not text.strip():
         return []
 
+    page_offsets = document.metadata.get("page_offsets")
+    meta = {k: v for k, v in document.metadata.items() if k != "page_offsets"}
+    if page_offsets is not None:
+        return [
+            Chunk(
+                chunk_id=_make_chunk_id(document.source_id, i, content),
+                source_id=document.source_id,
+                ordinal=i,
+                content=content,
+                char_range=char_range,
+                page_range=page_range,
+                metadata=meta.copy(),
+            )
+            for i, (content, char_range, page_range) in enumerate(_iter_pdf_chunks(
+                text, page_offsets, max_tokens=max_tokens, target_tokens=target_tokens,
+                overlap_tokens=overlap_tokens,
+            ))
+        ]
+
     root = _parse_sections(text)
     raw: list[tuple[str, list[str], tuple[int, int]]] = []
     _walk(root, [], raw, max_tokens=max_tokens, overlap_tokens=overlap_tokens)
     combined = _combine_small(raw, target_tokens)
 
-    page_offsets = document.metadata.get("page_offsets")
     chunks: list[Chunk] = []
     for i, (content, heading_path, char_range) in enumerate(combined):
         if not content.strip():
             continue
         chunk_id = _make_chunk_id(document.source_id, i, content)
-        page_range = _page_range_for_char_range(char_range, page_offsets)
-        # Strip noisy fields from the per-chunk metadata copy.
-        meta = {k: v for k, v in document.metadata.items() if k != "page_offsets"}
         chunks.append(Chunk(
             chunk_id=chunk_id,
             source_id=document.source_id,
             ordinal=i,
             content=content,
             heading_path=heading_path,
-            page_range=page_range,
             char_range=char_range,
-            metadata=meta,
+            metadata=meta.copy(),
         ))
     return chunks
