@@ -6,8 +6,6 @@ indexer pipeline, and audit-logs the run.
 
 Idempotent: re-running with no source changes is cheap (embeddings
 hit the content-hash cache; LanceDB upserts at source-id granularity).
-Run the writer against a staged index or with readers offline: Lance batches
-and the final lexical snapshot are separate artifacts, not a live transaction.
 
 Usage:
     python scripts/ingest.py
@@ -33,7 +31,7 @@ from src.ingest.chunking import chunk_document
 from src.ingest.embed import embed_chunks
 from src.ingest.loaders.base import load_for_entry
 from src.ingest.metadata import enrich_chunks
-from src.retrieval.index import drop_index, index_chunks, index_stats, publish_bm25
+from src.retrieval.index import drop_index, index_chunks, index_stats
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES_DIR = ROOT / "data" / "sources"
@@ -48,10 +46,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=SOURCES_DIR / "manifest.yaml")
     parser.add_argument(
-        "--sources-root", type=Path, default=SOURCES_DIR,
-        help="Root for relative manifest paths; defaults to the existing source directory.",
-    )
-    parser.add_argument(
         "--only", action="append", default=None,
         help="Only ingest the named source_id(s). Repeatable.",
     )
@@ -61,13 +55,11 @@ def main() -> None:
                         help="Drop the LanceDB index before ingest (full rebuild).")
     parser.add_argument("--skip-anchors", action="store_true",
                         help="Skip entries with license: reference-only.")
-    parser.add_argument("--batch-sources", type=int, default=128,
-                        help="Maximum complete manifest sources per LanceDB batch.")
     parser.add_argument("--quiet", action="store_true")
     args = parser.parse_args()
 
-    if args.batch_sources < 1:
-        parser.error("--batch-sources must be positive")
+    if args.drop_first:
+        drop_index()
 
     entries = _load_manifest(args.manifest)
     if args.only:
@@ -77,17 +69,11 @@ def main() -> None:
             print(f"No manifest entries match --only={args.only}", file=sys.stderr)
             sys.exit(1)
 
-    if len({e["source_id"] for e in entries}) != len(entries):
-        parser.error("manifest contains duplicate source IDs")
-    if args.drop_first:
-        drop_index()
-
     trace_id = new_trace_id()
     log_step(trace_id, 0, "ingest_started", {
         "manifest": str(args.manifest),
         "entry_count": len(entries),
         "llm_enrich": args.llm_enrich,
-        "batch_sources": args.batch_sources,
     })
 
     t0 = time.time()
@@ -99,82 +85,70 @@ def main() -> None:
         "chunks_deleted": 0,
     }
 
-    pending = []
-    published_batches = 0
+    for i, entry in enumerate(entries, start=1):
+        sid = entry["source_id"]
+        if args.skip_anchors and entry.get("license") == "reference-only":
+            totals["sources_skipped"] += 1
+            if not args.quiet:
+                print(f"[skip] {sid} (reference-only)")
+            continue
 
-    def flush_batch() -> None:
-        nonlocal published_batches
-        if not pending:
-            return
-        chunks = [chunk for _, _, _, batch in pending for chunk in batch]
-        vectors = embed_chunks(chunks)
-        result = index_chunks(chunks, vectors, rebuild_bm25=False)
-        published_batches += 1
-        totals["chunks_indexed"] += result["inserted"]
-        totals["chunks_deleted"] += result["deleted"]
-        for i, sid, doc_count, source_chunks in pending:
-            totals["sources_processed"] += 1
-            totals["documents"] += doc_count
-            log_step(trace_id, i, "source_indexed", {
-                "source_id": sid, "docs": doc_count, "chunks": len(source_chunks),
+        try:
+            docs = load_for_entry(entry, SOURCES_DIR)
+        except FileNotFoundError as exc:
+            totals["sources_skipped"] += 1
+            log_step(trace_id, i, "source_missing", {"source_id": sid, "error": str(exc)})
+            if not args.quiet:
+                print(f"[skip] {sid} (file missing)")
+            continue
+        except Exception as exc:
+            log_step(trace_id, i, "load_error", {
+                "source_id": sid, "error": f"{type(exc).__name__}: {exc}",
             })
             if not args.quiet:
-                print(f"[{i:3d}/{len(entries)}] {sid}: "
-                      f"{doc_count} docs -> {len(source_chunks)} chunks")
-        pending.clear()
+                print(f"[ERROR load] {sid}: {exc}")
+            continue
 
-    try:
-        for i, entry in enumerate(entries, start=1):
-            sid = entry["source_id"]
-            if args.skip_anchors and entry.get("license") == "reference-only":
-                totals["sources_skipped"] += 1
-                if not args.quiet:
-                    print(f"[skip] {sid} (reference-only)")
-                continue
+        if not docs:
+            totals["sources_skipped"] += 1
+            log_step(trace_id, i, "source_empty", {"source_id": sid})
+            continue
 
-            try:
-                docs = load_for_entry(entry, args.sources_root)
-            except FileNotFoundError as exc:
-                totals["sources_skipped"] += 1
-                log_step(trace_id, i, "source_missing", {"source_id": sid, "error": str(exc)})
-                if not args.quiet:
-                    print(f"[skip] {sid} (file missing)")
-                continue
-            except Exception as exc:
-                log_step(trace_id, i, "load_error", {
-                    "source_id": sid, "error": f"{type(exc).__name__}: {exc}",
-                })
-                if not args.quiet:
-                    print(f"[ERROR load] {sid}: {exc}")
-                continue
+        # Chunk every Document this source produced.
+        all_chunks = []
+        for doc in docs:
+            all_chunks.extend(chunk_document(doc))
+        if not all_chunks:
+            totals["sources_skipped"] += 1
+            log_step(trace_id, i, "no_chunks", {"source_id": sid, "docs": len(docs)})
+            continue
 
-            if not docs:
-                totals["sources_skipped"] += 1
-                log_step(trace_id, i, "source_empty", {"source_id": sid})
-                continue
+        # Metadata enrichment (pattern always; LLM optional).
+        all_chunks = enrich_chunks(all_chunks, use_llm=args.llm_enrich)
 
-            # Chunk every Document this source produced.
-            all_chunks = []
-            for doc in docs:
-                all_chunks.extend(chunk_document(doc))
-            if not all_chunks:
-                totals["sources_skipped"] += 1
-                log_step(trace_id, i, "no_chunks", {"source_id": sid, "docs": len(docs)})
-                continue
+        # Embed.
+        embeddings = embed_chunks(all_chunks)
 
-            # Metadata enrichment (pattern always; LLM optional).
-            all_chunks = enrich_chunks(all_chunks, use_llm=args.llm_enrich)
+        # Index.
+        result = index_chunks(all_chunks, embeddings)
 
-            # Keep each complete source in one batch; rebuild BM25 only once.
-            pending.append((i, sid, len(docs), all_chunks))
-            if len(pending) >= args.batch_sources:
-                flush_batch()
+        totals["sources_processed"] += 1
+        totals["documents"] += len(docs)
+        totals["chunks_indexed"] += result["inserted"]
+        totals["chunks_deleted"] += result["deleted"]
 
-        flush_batch()
-    finally:
-        # Preserve coherence for earlier successful Lance batches on a later failure.
-        if published_batches:
-            publish_bm25()
+        log_step(trace_id, i, "source_indexed", {
+            "source_id": sid,
+            "docs": len(docs),
+            "chunks": result["inserted"],
+            "deleted": result["deleted"],
+        })
+        if not args.quiet:
+            print(
+                f"[{i:3d}/{len(entries)}] {sid}: "
+                f"{len(docs)} docs -> {result['inserted']} chunks "
+                f"({result['deleted']} replaced)"
+            )
 
     elapsed = time.time() - t0
     stats = index_stats()

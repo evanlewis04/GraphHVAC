@@ -11,7 +11,6 @@ Page offsets are preserved as ``metadata['page_offsets']`` — a list of
 
 from __future__ import annotations
 
-import hashlib
 from pathlib import Path
 from typing import Any
 
@@ -48,24 +47,14 @@ def _extract_with_pdfplumber(path: Path) -> tuple[str, list[tuple[int, int]]]:
 
 
 def load(path: Path, source_id: str, manifest_entry: dict[str, Any]) -> list[Document]:
-    initial = path.stat()
     try:
         content, offsets = _extract_with_pymupdf(path)
     except Exception:
         content, offsets = _extract_with_pdfplumber(path)
 
-    with path.open("rb") as pdf_file:
-        source_sha256 = hashlib.file_digest(pdf_file, "sha256").hexdigest()
-    final = path.stat()
-    if (initial.st_ino, initial.st_size, initial.st_mtime_ns, initial.st_ctime_ns) != (
-        final.st_ino, final.st_size, final.st_mtime_ns, final.st_ctime_ns
-    ):
-        raise ValueError("PDF changed during extraction")
-
     metadata = {
         "source_path": str(path),
         "source_type": "pdf",
-        "source_sha256": source_sha256,
         "bucket": manifest_entry.get("bucket"),
         "title": manifest_entry.get("title"),
         "issuer": manifest_entry.get("issuer"),

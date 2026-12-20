@@ -9,10 +9,9 @@ performance, and native support for filters on metadata columns. BM25
 is built via ``rank_bm25`` and pickled to disk for fast cold-start.
 
 The store is **whole-source idempotent**: when chunks for a given
-``source_id`` are passed in, a single merge replaces existing chunks and
-deletes members of that source missing from the new set. File replacement
-of BM25 is atomic on the same filesystem, but LanceDB and BM25 are separate
-artifacts; bulk writes belong in an unpublished index, not behind live readers.
+``source_id`` are passed in, every previously-indexed chunk for that
+source is removed first, then the new set written. This guarantees that
+re-ingesting a changed source doesn't leave orphan chunks.
 """
 
 from __future__ import annotations
@@ -21,7 +20,6 @@ import json
 import os
 import pickle
 import shutil
-import tempfile
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -103,11 +101,7 @@ def _rebuild_bm25(bm25_path: Path, *, lancedb_path: Path) -> int:
             bm25_path.unlink()
         return 0
     table = db.open_table(TABLE_NAME)
-    row_count = table.count_rows()
-    rows = (
-        table.search().select(["chunk_id", "content"]).limit(row_count).to_arrow().to_pylist()
-        if row_count else []
-    )
+    rows = table.to_arrow().to_pylist()
     if not rows:
         if bm25_path.exists():
             bm25_path.unlink()
@@ -116,19 +110,8 @@ def _rebuild_bm25(bm25_path: Path, *, lancedb_path: Path) -> int:
     tokenized = [_tokenize(r["content"]) for r in rows]
     bm25 = BM25Okapi(tokenized)
     bm25_path.parent.mkdir(parents=True, exist_ok=True)
-    staged = None
-    try:
-        with tempfile.NamedTemporaryFile(dir=bm25_path.parent, prefix=".bm25-",
-                                         suffix=".tmp", delete=False) as f:
-            staged = Path(f.name)
-            pickle.dump({"bm25": bm25, "chunk_ids": corpus_ids,
-                         "lance_version": table.version}, f)
-            f.flush()
-            os.fsync(f.fileno())
-        os.replace(staged, bm25_path)
-    finally:
-        if staged is not None:
-            staged.unlink(missing_ok=True)
+    with bm25_path.open("wb") as f:
+        pickle.dump({"bm25": bm25, "chunk_ids": corpus_ids}, f)
     return len(rows)
 
 
@@ -138,66 +121,53 @@ def _tokenize(text: str) -> list[str]:
     return re.findall(r"\w+", text.lower())
 
 
-def publish_bm25(
-    *, lancedb_path: Path | None = None, bm25_path: Path | None = None,
-) -> int:
-    """Rebuild the lexical counterpart once after a staged Lance write batch."""
-    return _rebuild_bm25(bm25_path or DEFAULT_BM25_PATH,
-                         lancedb_path=lancedb_path or DEFAULT_LANCEDB_PATH)
-
-
-def _source_predicate(source_ids: list[str]) -> str:
-    escaped = [chr(39) + sid.replace(chr(39), chr(39) * 2) + chr(39)
-               for sid in source_ids]
-    return "source_id IN (" + ", ".join(escaped) + ")"
-
-
 def index_chunks(
     chunks: Sequence[Chunk],
     embeddings: Sequence[list[float]],
     *,
     lancedb_path: Path | None = None,
     bm25_path: Path | None = None,
-    rebuild_bm25: bool = True,
 ) -> dict[str, int]:
-    """Replace touched sources, leaving unrelated source rows intact.
+    """Upsert chunks into LanceDB and rebuild BM25.
 
-    Use ``rebuild_bm25=False`` only in a staged store or offline writer and run
-    ``publish_bm25`` afterward. No BM25 size is returned for a deferred rebuild.
-    ``deleted`` counts existing rows replaced, including unchanged chunk IDs,
-    retaining the historical CLI metric. This is a single-writer API.
+    Idempotent at the source-id level: for every distinct ``source_id``
+    in ``chunks``, all existing rows with that source_id are deleted
+    before the new chunks are inserted. This ensures re-ingesting a
+    changed source doesn't leave orphan chunks behind.
+
+    Returns counts: ``{inserted, deleted, sources_touched}``.
     """
     if len(chunks) != len(embeddings):
         raise ValueError(f"chunks ({len(chunks)}) and embeddings ({len(embeddings)}) length mismatch")
-    if len({c.chunk_id for c in chunks}) != len(chunks):
-        raise ValueError("duplicate chunk IDs in index batch")
 
     lancedb_path = lancedb_path or DEFAULT_LANCEDB_PATH
     bm25_path = bm25_path or DEFAULT_BM25_PATH
-    _, table = _open_table(lancedb_path)
+
+    db, table = _open_table(lancedb_path)
+
     source_ids = sorted({c.source_id for c in chunks})
     deleted = 0
-    if chunks:
-        # Build the entire typed replacement before any source rows are removed.
-        rows = pa.Table.from_pylist([_to_row(c, e) for c, e in zip(chunks, embeddings)],
-                                    schema=_schema())
-        if not table.count_rows():
-            table.add(rows)
-        else:
-            scope = _source_predicate(source_ids)
-            deleted = table.count_rows(scope)
-            if not deleted:
-                table.add(rows)
-            else:
-                (table.merge_insert("chunk_id").when_matched_update_all()
-                 .when_not_matched_insert_all()
-                 .when_not_matched_by_source_delete(scope).execute(rows))
+    for sid in source_ids:
+        # Count before deleting for reporting.
+        existing = table.search().where(
+            f"source_id = '{sid}'", prefilter=True,
+        ).limit(10000).to_arrow().num_rows
+        if existing:
+            table.delete(f"source_id = '{sid}'")
+            deleted += existing
 
-    result = {"inserted": len(chunks), "deleted": deleted, "sources_touched": len(source_ids)}
-    if rebuild_bm25:
-        result["bm25_corpus_size"] = publish_bm25(
-            lancedb_path=lancedb_path, bm25_path=bm25_path)
-    return result
+    rows = [_to_row(c, e) for c, e in zip(chunks, embeddings)]
+    if rows:
+        table.add(rows)
+
+    bm25_count = _rebuild_bm25(bm25_path, lancedb_path=lancedb_path)
+
+    return {
+        "inserted": len(rows),
+        "deleted": deleted,
+        "sources_touched": len(source_ids),
+        "bm25_corpus_size": bm25_count,
+    }
 
 
 def drop_index(
@@ -223,8 +193,6 @@ def index_stats(*, lancedb_path: Path | None = None) -> dict[str, Any]:
     if TABLE_NAME not in db.table_names():
         return {"exists": False, "chunks": 0, "sources": 0}
     table = db.open_table(TABLE_NAME)
-    count = table.count_rows()
-    rows = (table.search().select(["source_id"]).limit(count).to_arrow().to_pylist()
-            if count else [])
+    rows = table.to_arrow().to_pylist()
     sources = {r["source_id"].split("#", 1)[0] for r in rows}
-    return {"exists": True, "chunks": count, "sources": len(sources)}
+    return {"exists": True, "chunks": len(rows), "sources": len(sources)}

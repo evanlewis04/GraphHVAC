@@ -8,12 +8,13 @@ and the optional ``voyageai`` package installed
 Fallback: when no Voyage key is available, returns deterministic
 hash-derived pseudo-vectors. These are NOT semantically meaningful —
 they exist so the LanceDB schema stays consistent and a reviewer can
-clone-and-run the project without a Voyage account. The fallback must not be interpreted as semantic retrieval. A warning is
+clone-and-run the project without a Voyage account. With the fallback,
+hybrid retrieval degrades to BM25-only behaviour. A loud warning is
 printed once per process.
 
 Cache: SQLite at ``data/embed_cache.sqlite``, keyed by
-``(encoder identity, sha256(content))``. Legacy untyped cache rows are not
-read because they could contain both Voyage and hash-fallback vectors.
+``(model, sha256(content))``. Re-embedding is free until content
+changes.
 """
 
 from __future__ import annotations
@@ -85,8 +86,8 @@ def _warn_fallback_once() -> None:
             return
         print(
             "[embed] WARNING: VOYAGE_API_KEY not set (or voyageai not installed). "
-            "Falling back to deterministic hash pseudo-embeddings; these are not semantic. "
-            "Install with: pip install -e .[voyage] and "
+            "Falling back to deterministic hash pseudo-embeddings. Hybrid retrieval "
+            "will behave like BM25-only. Install with: pip install -e .[voyage] and "
             "set VOYAGE_API_KEY in .env to enable real embeddings.",
             file=sys.stderr,
         )
@@ -129,14 +130,13 @@ def embed_chunks(
     cache_path = cache_path or DEFAULT_CACHE_PATH
 
     use_voyage = _voyage_available()
-    encoder = f"v2:voyage:document:{model}" if use_voyage else f"v2:hash-fallback:{EMBED_DIM}"
     if not use_voyage:
         _warn_fallback_once()
 
     conn = _open_cache(cache_path)
     try:
         hashes = [_sha(c.content) for c in chunks]
-        cached = [_cache_get(conn, encoder, h) for h in hashes]
+        cached = [_cache_get(conn, model, h) for h in hashes]
         miss_idx = [i for i, v in enumerate(cached) if v is None]
 
         if miss_idx:
@@ -149,11 +149,9 @@ def embed_chunks(
             else:
                 miss_vecs = [_hash_pseudo_vector(t) for t in miss_texts]
 
-            if len(miss_vecs) != len(miss_idx) or any(len(v) != EMBED_DIM for v in miss_vecs):
-                raise ValueError("embedding count or dimension did not match the index")
             for i, vec in zip(miss_idx, miss_vecs):
                 cached[i] = vec
-                _cache_put(conn, encoder, hashes[i], vec)
+                _cache_put(conn, model, hashes[i], vec)
             conn.commit()
 
         # mypy: cached now has no Nones

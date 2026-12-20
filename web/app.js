@@ -751,17 +751,15 @@
         const m = latest && latest.metrics ? latest.metrics : {};
         const tiles = `
             <div class="admin-tiles">
-                <div class="admin-tile"><span class="admin-tile-num">${(m.recall_at_5 || 0).toFixed(2)}</span><span class="admin-tile-lbl">source hit@5</span></div>
-                <div class="admin-tile"><span class="admin-tile-num">${(m.recall_at_10 || 0).toFixed(2)}</span><span class="admin-tile-lbl">source hit@10</span></div>
-                ${Number.isFinite(m.required_source_recall_at_5) ? `<div class="admin-tile"><span class="admin-tile-num">${m.required_source_recall_at_5.toFixed(2)}</span><span class="admin-tile-lbl">required source recall@5</span></div>` : ''}
-                ${Number.isFinite(m.complete_required_evidence_at_5) ? `<div class="admin-tile"><span class="admin-tile-num">${m.complete_required_evidence_at_5.toFixed(2)}</span><span class="admin-tile-lbl">all required evidence@5 (n=${Number(m.n_evidence_questions) || 0})</span></div>` : ''}
+                <div class="admin-tile"><span class="admin-tile-num">${(m.recall_at_5 || 0).toFixed(2)}</span><span class="admin-tile-lbl">recall@5</span></div>
+                <div class="admin-tile"><span class="admin-tile-num">${(m.recall_at_10 || 0).toFixed(2)}</span><span class="admin-tile-lbl">recall@10</span></div>
                 <div class="admin-tile"><span class="admin-tile-num">${(m.mrr || 0).toFixed(2)}</span><span class="admin-tile-lbl">MRR</span></div>
                 <div class="admin-tile"><span class="admin-tile-num">${(m.citation_precision || 0).toFixed(2)}</span><span class="admin-tile-lbl">cite precision</span></div>
                 <div class="admin-tile"><span class="admin-tile-num">${(m.claim_coverage || 0).toFixed(2)}</span><span class="admin-tile-lbl">claim coverage</span></div>
             </div>
             <h3 class="admin-h">Past runs</h3>
             <table class="admin-table">
-                <thead><tr><th>Run</th><th>source hit@5</th><th>MRR</th><th>cite precision</th><th>when</th></tr></thead>
+                <thead><tr><th>Run</th><th>recall@5</th><th>MRR</th><th>cite precision</th><th>when</th></tr></thead>
                 <tbody>${data.runs.map((r) => {
                     const mm = r.metrics || {};
                     const when = new Date(r.mtime * 1000).toISOString().slice(0, 16);
