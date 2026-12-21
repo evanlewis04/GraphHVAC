@@ -1,0 +1,75 @@
+{
+  "split": "dev",
+  "exploratory": true,
+  "matched": [
+    176,
+    180
+  ],
+  "all_required": [
+    164,
+    168
+  ],
+  "unsupported": [
+    0,
+    180
+  ],
+  "recommendations": 50,
+  "correct_review": [
+    94,
+    94
+  ],
+  "misses": [
+    {
+      "id": "VELDRY/model_exception",
+      "expected": "fit_denied",
+      "returned": "missing_fit",
+      "missing": [
+        [
+          "VELDRY-M",
+          1,
+          2,
+          "47"
+        ]
+      ]
+    },
+    {
+      "id": "WESTARA/model_exception",
+      "expected": "fit_denied",
+      "returned": "missing_fit",
+      "missing": [
+        [
+          "WESTARA-M",
+          1,
+          2,
+          "47"
+        ]
+      ]
+    },
+    {
+      "id": "QUILLIX/model_exception",
+      "expected": "fit_denied",
+      "returned": "missing_fit",
+      "missing": [
+        [
+          "QUILLIX-M",
+          1,
+          2,
+          "47"
+        ]
+      ]
+    },
+    {
+      "id": "SPRIGAL/model_exception",
+      "expected": "fit_denied",
+      "returned": "missing_fit",
+      "missing": [
+        [
+          "SPRIGAL-M",
+          1,
+          2,
+          "47"
+        ]
+      ]
+    }
+  ]
+}

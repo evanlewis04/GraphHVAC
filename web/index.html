@@ -6,6 +6,7 @@
     <title>Graph — Operational Intelligence for HVAC Distribution</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="parts.css" />
 </head>
 <body>
     <header class="topbar">
@@ -86,8 +87,20 @@
                     </svg>
                 </button>
             </div>
-            <div class="composer-hint">
-                Press <kbd>Enter</kbd> to send · <kbd>Shift</kbd>+<kbd>Enter</kbd> for newline
+            <div class="desk-bar">
+                <select id="chat-mode" aria-label="Search mode" autocomplete="off">
+                    <option value="agent" selected>Standard chat</option>
+                    <option value="parts_graph">Parts / Graph + hybrid</option>
+                    <option value="parts_hybrid">Parts / Compare hybrid</option>
+                </select>
+                <div id="parts-tools" hidden>
+                    <span>Fictional PDFs</span>
+                    <button id="parts-example" type="button">Use example</button>
+                    <button id="parts-upload" type="button">Upload PDFs</button>
+                </div>
+                <div class="composer-hint">
+                    Press <kbd>Enter</kbd> to send · <kbd>Shift</kbd>+<kbd>Enter</kbd> for newline
+                </div>
             </div>
         </form>
     </main>
@@ -178,6 +191,7 @@
     </aside>
     <div id="sources-scrim" class="sources-scrim" aria-hidden="true"></div>
 
+    <script src="parts.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

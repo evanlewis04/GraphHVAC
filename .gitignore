@@ -18,6 +18,10 @@ data/raw/*
 data/retrieval.lancedb/
 data/bm25.pkl
 
+# Local PDF workspaces, generated benchmark packs and optional demo files
+.graph-local/
+data/part-evidence/
+
 # Phase 3/5 caches — fully regenerable
 data/embed_cache.sqlite
 data/metadata_cache.sqlite

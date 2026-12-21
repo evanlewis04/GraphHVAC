@@ -1,0 +1,25 @@
+maker,status,reason,candidate,seller,units,required
+VELDRY,supported,complete,102,vendor,8,M1.1.32 P2.1.54 I1.1.72
+ORBITALX,blocked,fit_denied,,,,M1.1.34
+FLINTOR,review,missing_stock,,,,M1.1.35 P2.1.58 D1.1.95
+WESTARA,supported,complete,041,backup,6,M1.2.42 P2.2.65 J1.1.88
+QUILLIX,review,missing_fit,,,,
+BASALTQ,review,fit_conflict,,,,M1.2.43 F1.1.48
+AIRVINE,blocked,out_of_stock,,,,M1.2.41 P2.2.63 I1.2.80
+SPRIGAL,review,missing_policy,,,,M1.1.38 Q1.1.71
+HARVANE,supported,complete,1O2,backup,3,M1.1.33 P2.1.56 J1.1.87
+DRYFOLD,review,policy_conflict,,,,M1.1.36 P2.1.59 Q1.1.70
+NOCTERA,blocked,policy_denied,,,,M1.2.45 P2.2.67
+OSKAY,supported,complete,802,vendor,20,M1.1.39 P2.2.62 I1.1.79
+ECHOARK,supported,complete,041,backup,6,M1.2.42 P2.2.65 J1.1.88
+NORTHYL,blocked,fit_denied,,,,M1.1.34
+HYDRAVIA,review,missing_policy,,,,M1.1.38 Q1.1.71
+FERNICO,supported,complete,102,vendor,8,M1.1.32 P2.1.54 I1.1.72
+AURACOM,supported,complete,071,backup,11,M1.2.45 P2.2.67 J1.1.89
+MISTRION,blocked,out_of_stock,,,,M1.2.41 P2.2.63 I1.2.80
+NIMBEK,review,fit_conflict,,,,M1.2.43 F1.1.48
+REDLOOM,review,missing_stock,,,,M1.1.35 P2.1.58 D1.1.95
+THALOR,supported,complete,102,vendor,8,M1.1.32 P2.1.54 I1.1.72
+VENTARO,review,missing_fit,,,,
+RAINFEN,supported,complete,1O2,backup,3,M1.1.33 P2.1.56 J1.1.87
+COPPERLY,review,policy_conflict,,,,M1.1.36 P2.1.59 Q1.1.70

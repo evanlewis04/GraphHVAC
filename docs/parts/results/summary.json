@@ -1,0 +1,707 @@
+{
+  "dev": {
+    "all": {
+      "paired": {
+        "both_right": 143,
+        "graph_only": 77,
+        "hybrid_only": 0,
+        "both_wrong": 0
+      },
+      "parts_hybrid": {
+        "matched": [
+          143,
+          220
+        ],
+        "all_required": [
+          115,
+          208
+        ],
+        "correct_review": [
+          74,
+          94
+        ],
+        "unsupported": [
+          0,
+          220
+        ],
+        "wrong_per_recommendation": [
+          0,
+          14
+        ],
+        "without_full_proof": [
+          0,
+          14
+        ],
+        "invalid_citations": 0
+      },
+      "parts_graph": {
+        "matched": [
+          220,
+          220
+        ],
+        "all_required": [
+          208,
+          208
+        ],
+        "correct_review": [
+          94,
+          94
+        ],
+        "unsupported": [
+          0,
+          220
+        ],
+        "wrong_per_recommendation": [
+          0,
+          50
+        ],
+        "without_full_proof": [
+          0,
+          50
+        ],
+        "invalid_citations": 0
+      }
+    },
+    "substitutions": {
+      "paired": {
+        "both_right": 103,
+        "graph_only": 77,
+        "hybrid_only": 0,
+        "both_wrong": 0
+      },
+      "parts_hybrid": {
+        "matched": [
+          103,
+          180
+        ],
+        "all_required": [
+          75,
+          168
+        ],
+        "correct_review": [
+          74,
+          94
+        ],
+        "unsupported": [
+          0,
+          180
+        ],
+        "wrong_per_recommendation": [
+          0,
+          14
+        ],
+        "without_full_proof": [
+          0,
+          14
+        ],
+        "invalid_citations": 0
+      },
+      "parts_graph": {
+        "matched": [
+          180,
+          180
+        ],
+        "all_required": [
+          168,
+          168
+        ],
+        "correct_review": [
+          94,
+          94
+        ],
+        "unsupported": [
+          0,
+          180
+        ],
+        "wrong_per_recommendation": [
+          0,
+          50
+        ],
+        "without_full_proof": [
+          0,
+          50
+        ],
+        "invalid_citations": 0
+      }
+    },
+    "ordinary": {
+      "paired": {
+        "both_right": 40,
+        "graph_only": 0,
+        "hybrid_only": 0,
+        "both_wrong": 0
+      },
+      "parts_hybrid": {
+        "matched": [
+          40,
+          40
+        ],
+        "all_required": [
+          40,
+          40
+        ],
+        "correct_review": [
+          0,
+          0
+        ],
+        "unsupported": [
+          0,
+          40
+        ],
+        "wrong_per_recommendation": [
+          0,
+          0
+        ],
+        "without_full_proof": [
+          0,
+          0
+        ],
+        "invalid_citations": 0
+      },
+      "parts_graph": {
+        "matched": [
+          40,
+          40
+        ],
+        "all_required": [
+          40,
+          40
+        ],
+        "correct_review": [
+          0,
+          0
+        ],
+        "unsupported": [
+          0,
+          40
+        ],
+        "wrong_per_recommendation": [
+          0,
+          0
+        ],
+        "without_full_proof": [
+          0,
+          0
+        ],
+        "invalid_citations": 0
+      }
+    },
+    "latency": {
+      "parts_hybrid": {
+        "p50_ms": 77.579,
+        "p95_ms": 106.28
+      },
+      "parts_graph": {
+        "p50_ms": 76.792,
+        "p95_ms": 104.62
+      }
+    },
+    "gates": {
+      "no_unsupported": true,
+      "no_lookup_regressions": true,
+      "appropriate_abstention_ge_90": true,
+      "accuracy_gain_ge_10pp": true,
+      "citation_gain_ge_10pp": true,
+      "graph_p95_lt_1s": true
+    },
+    "split": "dev",
+    "pdf_set_sha256": "bc85555c2f81cb6b58a46f7aee6a2787abf019234be4978fd5b939063df0eb25",
+    "code_sha256": "cd59929671631c76464f1697f184282b4124710f5fe12d2d72359c822562ae53",
+    "runtime": {
+      "python": "3.13.5",
+      "os": "Windows",
+      "numpy": "2.4.4",
+      "pymupdf": "1.27.2.3",
+      "pdfplumber": "0.11.9",
+      "reportlab": "5.0.1",
+      "rank-bm25": "0.2.2"
+    },
+    "index": {
+      "read_pdf": 2733.05,
+      "extract_rows": 93.956,
+      "graph_write": 201.118,
+      "documents": 136,
+      "pages": 168,
+      "assertions": 720,
+      "review_rows": 16,
+      "hybrid_build_ms": 267.898,
+      "input_pdf_bytes": 1097083,
+      "workspace_sqlite_bytes": 2138112,
+      "total_upload_ms": 5771.865,
+      "per_upload": {
+        "p50_ms": 30.12,
+        "p95_ms": 110.497
+      }
+    }
+  },
+  "test": {
+    "all": {
+      "paired": {
+        "both_right": 181,
+        "graph_only": 94,
+        "hybrid_only": 0,
+        "both_wrong": 0
+      },
+      "parts_hybrid": {
+        "matched": [
+          181,
+          275
+        ],
+        "all_required": [
+          142,
+          260
+        ],
+        "correct_review": [
+          93,
+          114
+        ],
+        "unsupported": [
+          10,
+          275
+        ],
+        "wrong_per_recommendation": [
+          10,
+          30
+        ],
+        "without_full_proof": [
+          10,
+          30
+        ],
+        "invalid_citations": 0
+      },
+      "parts_graph": {
+        "matched": [
+          275,
+          275
+        ],
+        "all_required": [
+          260,
+          260
+        ],
+        "correct_review": [
+          114,
+          114
+        ],
+        "unsupported": [
+          0,
+          275
+        ],
+        "wrong_per_recommendation": [
+          0,
+          67
+        ],
+        "without_full_proof": [
+          0,
+          67
+        ],
+        "invalid_citations": 0
+      }
+    },
+    "substitutions": {
+      "paired": {
+        "both_right": 131,
+        "graph_only": 94,
+        "hybrid_only": 0,
+        "both_wrong": 0
+      },
+      "parts_hybrid": {
+        "matched": [
+          131,
+          225
+        ],
+        "all_required": [
+          92,
+          210
+        ],
+        "correct_review": [
+          93,
+          114
+        ],
+        "unsupported": [
+          10,
+          225
+        ],
+        "wrong_per_recommendation": [
+          10,
+          30
+        ],
+        "without_full_proof": [
+          10,
+          30
+        ],
+        "invalid_citations": 0
+      },
+      "parts_graph": {
+        "matched": [
+          225,
+          225
+        ],
+        "all_required": [
+          210,
+          210
+        ],
+        "correct_review": [
+          114,
+          114
+        ],
+        "unsupported": [
+          0,
+          225
+        ],
+        "wrong_per_recommendation": [
+          0,
+          67
+        ],
+        "without_full_proof": [
+          0,
+          67
+        ],
+        "invalid_citations": 0
+      }
+    },
+    "ordinary": {
+      "paired": {
+        "both_right": 50,
+        "graph_only": 0,
+        "hybrid_only": 0,
+        "both_wrong": 0
+      },
+      "parts_hybrid": {
+        "matched": [
+          50,
+          50
+        ],
+        "all_required": [
+          50,
+          50
+        ],
+        "correct_review": [
+          0,
+          0
+        ],
+        "unsupported": [
+          0,
+          50
+        ],
+        "wrong_per_recommendation": [
+          0,
+          0
+        ],
+        "without_full_proof": [
+          0,
+          0
+        ],
+        "invalid_citations": 0
+      },
+      "parts_graph": {
+        "matched": [
+          50,
+          50
+        ],
+        "all_required": [
+          50,
+          50
+        ],
+        "correct_review": [
+          0,
+          0
+        ],
+        "unsupported": [
+          0,
+          50
+        ],
+        "wrong_per_recommendation": [
+          0,
+          0
+        ],
+        "without_full_proof": [
+          0,
+          0
+        ],
+        "invalid_citations": 0
+      }
+    },
+    "latency": {
+      "parts_hybrid": {
+        "p50_ms": 42.243,
+        "p95_ms": 65.389
+      },
+      "parts_graph": {
+        "p50_ms": 42.214,
+        "p95_ms": 67.552
+      }
+    },
+    "gates": {
+      "no_unsupported": true,
+      "no_lookup_regressions": true,
+      "appropriate_abstention_ge_90": true,
+      "accuracy_gain_ge_10pp": true,
+      "citation_gain_ge_10pp": true,
+      "graph_p95_lt_1s": true
+    },
+    "split": "test",
+    "pdf_set_sha256": "f5f4aa44dd49f631fa3cab75399fc6e48fe04ac4d08cfe04dfaa38ee7fb26535",
+    "code_sha256": "cd59929671631c76464f1697f184282b4124710f5fe12d2d72359c822562ae53",
+    "runtime": {
+      "python": "3.13.5",
+      "os": "Windows",
+      "numpy": "2.4.4",
+      "pymupdf": "1.27.2.3",
+      "pdfplumber": "0.11.9",
+      "reportlab": "5.0.1",
+      "rank-bm25": "0.2.2"
+    },
+    "index": {
+      "read_pdf": 3822.038,
+      "extract_rows": 141.552,
+      "graph_write": 280.595,
+      "documents": 170,
+      "pages": 210,
+      "assertions": 900,
+      "review_rows": 20,
+      "hybrid_build_ms": 218.87,
+      "input_pdf_bytes": 1371514,
+      "workspace_sqlite_bytes": 2646016,
+      "total_upload_ms": 8082.096,
+      "per_upload": {
+        "p50_ms": 42.564,
+        "p95_ms": 78.471
+      }
+    }
+  },
+  "vault": {
+    "all": {
+      "paired": {
+        "both_right": 106,
+        "graph_only": 59,
+        "hybrid_only": 0,
+        "both_wrong": 0
+      },
+      "parts_hybrid": {
+        "matched": [
+          106,
+          165
+        ],
+        "all_required": [
+          84,
+          156
+        ],
+        "correct_review": [
+          56,
+          71
+        ],
+        "unsupported": [
+          0,
+          165
+        ],
+        "wrong_per_recommendation": [
+          0,
+          11
+        ],
+        "without_full_proof": [
+          0,
+          11
+        ],
+        "invalid_citations": 0
+      },
+      "parts_graph": {
+        "matched": [
+          165,
+          165
+        ],
+        "all_required": [
+          156,
+          156
+        ],
+        "correct_review": [
+          71,
+          71
+        ],
+        "unsupported": [
+          0,
+          165
+        ],
+        "wrong_per_recommendation": [
+          0,
+          40
+        ],
+        "without_full_proof": [
+          0,
+          40
+        ],
+        "invalid_citations": 0
+      }
+    },
+    "substitutions": {
+      "paired": {
+        "both_right": 76,
+        "graph_only": 59,
+        "hybrid_only": 0,
+        "both_wrong": 0
+      },
+      "parts_hybrid": {
+        "matched": [
+          76,
+          135
+        ],
+        "all_required": [
+          54,
+          126
+        ],
+        "correct_review": [
+          56,
+          71
+        ],
+        "unsupported": [
+          0,
+          135
+        ],
+        "wrong_per_recommendation": [
+          0,
+          11
+        ],
+        "without_full_proof": [
+          0,
+          11
+        ],
+        "invalid_citations": 0
+      },
+      "parts_graph": {
+        "matched": [
+          135,
+          135
+        ],
+        "all_required": [
+          126,
+          126
+        ],
+        "correct_review": [
+          71,
+          71
+        ],
+        "unsupported": [
+          0,
+          135
+        ],
+        "wrong_per_recommendation": [
+          0,
+          40
+        ],
+        "without_full_proof": [
+          0,
+          40
+        ],
+        "invalid_citations": 0
+      }
+    },
+    "ordinary": {
+      "paired": {
+        "both_right": 30,
+        "graph_only": 0,
+        "hybrid_only": 0,
+        "both_wrong": 0
+      },
+      "parts_hybrid": {
+        "matched": [
+          30,
+          30
+        ],
+        "all_required": [
+          30,
+          30
+        ],
+        "correct_review": [
+          0,
+          0
+        ],
+        "unsupported": [
+          0,
+          30
+        ],
+        "wrong_per_recommendation": [
+          0,
+          0
+        ],
+        "without_full_proof": [
+          0,
+          0
+        ],
+        "invalid_citations": 0
+      },
+      "parts_graph": {
+        "matched": [
+          30,
+          30
+        ],
+        "all_required": [
+          30,
+          30
+        ],
+        "correct_review": [
+          0,
+          0
+        ],
+        "unsupported": [
+          0,
+          30
+        ],
+        "wrong_per_recommendation": [
+          0,
+          0
+        ],
+        "without_full_proof": [
+          0,
+          0
+        ],
+        "invalid_citations": 0
+      }
+    },
+    "latency": {
+      "parts_hybrid": {
+        "p50_ms": 67.234,
+        "p95_ms": 87.526
+      },
+      "parts_graph": {
+        "p50_ms": 69.043,
+        "p95_ms": 89.31
+      }
+    },
+    "gates": {
+      "no_unsupported": true,
+      "no_lookup_regressions": true,
+      "appropriate_abstention_ge_90": true,
+      "accuracy_gain_ge_10pp": true,
+      "citation_gain_ge_10pp": true,
+      "graph_p95_lt_1s": true
+    },
+    "split": "vault",
+    "pdf_set_sha256": "3ef50e1498ed5e2d37eb66f5668c1dc2886bb964434293f58dcbb9fd877e60b3",
+    "code_sha256": "cd59929671631c76464f1697f184282b4124710f5fe12d2d72359c822562ae53",
+    "runtime": {
+      "python": "3.13.5",
+      "os": "Windows",
+      "numpy": "2.4.4",
+      "pymupdf": "1.27.2.3",
+      "pdfplumber": "0.11.9",
+      "reportlab": "5.0.1",
+      "rank-bm25": "0.2.2"
+    },
+    "index": {
+      "read_pdf": 3077.623,
+      "extract_rows": 100.192,
+      "graph_write": 187.837,
+      "documents": 102,
+      "pages": 126,
+      "assertions": 540,
+      "review_rows": 12,
+      "hybrid_build_ms": 139.502,
+      "input_pdf_bytes": 823789,
+      "workspace_sqlite_bytes": 1617920,
+      "total_upload_ms": 5734.414,
+      "per_upload": {
+        "p50_ms": 53.811,
+        "p95_ms": 100.372
+      }
+    }
+  }
+}

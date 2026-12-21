@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "corpus.py": "a424bb6a522d5d33465ecb20fb02fa53b8f1edeaf9a63ed20ed416c027a0eaa4",
+    "fixtures.py": "fe05e0b2f75fd8dd8688f1cfc83d0c7b8ae107ebafc0e246ff0293d01e951a08",
+    "families.csv": "595ef19b512ba498178f7197ba9a346de62f225f19c12da3801be8f38064acfb",
+    "cases.csv": "f31346699ae75fc66cee9c925429da111bb0a9c97f31236f1e2f676906bd1ce8",
+    "questions.py": "68a0bdfe5b4f9d9a95f7d04e5b31f13404272a19852094afa7cacb514cbd286a",
+    "PROTOCOL.md": "b718273401d3c3f342cfd7b485127c53c82c93a2f2e7ea6b88957a3fa2fa0b1f",
+    "shared.csv": "006e2b0e5ec399cc3b265e5b68d8056f68dbc3a8b38a994a8333dcf41355cdda"
+  },
+  "pdf_sets": {
+    "dev": "bc85555c2f81cb6b58a46f7aee6a2787abf019234be4978fd5b939063df0eb25",
+    "test": "f5f4aa44dd49f631fa3cab75399fc6e48fe04ac4d08cfe04dfaa38ee7fb26535",
+    "vault": "3ef50e1498ed5e2d37eb66f5668c1dc2886bb964434293f58dcbb9fd877e60b3"
+  }
+}

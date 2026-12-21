@@ -89,7 +89,8 @@
                     ${head ? `<div class="cite-card-heading">${escapeHTML(head)}${pageBit}</div>` : ""}
                     <div class="cite-card-snippet">${escapeHTML(c.snippet || "")}</div>
                     <div class="cite-card-footer">
-                        <span class="cite-card-score">score ${(c.score || 0).toFixed(2)}</span>
+                        ${c.record ? desk.proof(c.record) :
+                            `<span class="cite-card-score">score ${(c.score || 0).toFixed(2)}</span>`}
                         <button type="button" class="cite-open-source">Open source</button>
                     </div>
                     <pre class="cite-card-expand" hidden></pre>
@@ -116,6 +117,8 @@
                 hideCitationPopover();
                 const target = root.querySelector(`.cite-card[data-cid="${cid}"]`);
                 if (!target) return;
+                const disclosure = target.closest(".desk-citations");
+                if (disclosure) disclosure.open = true;
                 target.scrollIntoView({ behavior: "smooth", block: "center" });
                 target.classList.add("flash");
                 setTimeout(() => target.classList.remove("flash"), 1500);
@@ -137,7 +140,12 @@
                 btn.disabled = true;
                 try {
                     const sid = card.dataset.sourceId;
-                    const res = await fetch(`/admin/source/${encodeURIComponent(sid)}`);
+                    const record = byId.get(card.dataset.cid)?.record;
+                    const url = record
+                        ? `/parts/uploads/${record.source.sha256}?page=${record.page}`
+                        : `/admin/source/${encodeURIComponent(sid)}`;
+                    const res = await fetch(url);
+                    if (!res.ok) throw new Error(res.statusText);
                     const data = await res.json();
                     expand.textContent = data.content || "(empty)";
                     expand.dataset.loaded = "1";
@@ -264,6 +272,11 @@
     };
     input.addEventListener("input", autosize);
 
+    const desk = window.createPartsDesk({
+        input, form, autosize, escapeHTML,
+        openAdmin: () => openAdmin("ingest"), closeAdmin: () => closeAdmin(),
+    });
+
     /* ---- Empty state suggestions ---- */
     document.querySelectorAll(".suggested-card").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -288,7 +301,7 @@
         inFlight = true;
         sendBtn.disabled = true;
 
-        const renderer = createStreamingRenderer();
+        const renderer = createStreamingRenderer(question);
         try {
             await streamChat(question, renderer);
         } catch (err) {
@@ -351,13 +364,14 @@
     };
 
     const streamChat = (question, renderer) =>
-        streamSSE("/chat/stream", { question }, renderer);
+        streamSSE("/chat/stream", desk.mode.value === "agent"
+            ? { question } : { question, mode: desk.mode.value }, renderer);
 
     const streamWorkflow = (slug, params, renderer) =>
         streamSSE(`/workflows/${encodeURIComponent(slug)}/stream`, { params }, renderer);
 
     /* ---- Streaming renderer: builds the assistant message in-place ---- */
-    const createStreamingRenderer = () => {
+    const createStreamingRenderer = (question) => {
         const wrap = document.createElement("div");
         wrap.className = "msg msg-assistant streaming";
         wrap.innerHTML = `
@@ -429,17 +443,28 @@
                         body.hidden = false;
                         meta.hidden = false;
                         const citations = Array.isArray(ev.citations) ? ev.citations : [];
-                        let rendered = renderMarkdown(ev.answer || "(no answer)");
+                        let rendered = ev.evidence ? desk.render(ev, question)
+                            : renderMarkdown(ev.answer || "(no answer)");
                         rendered = decorateCitations(rendered, citations);
                         body.innerHTML = rendered;
                         if (citations.length) {
                             const list = document.createElement("div");
                             list.className = "citations-list";
                             list.innerHTML = renderCitationCards(citations);
-                            body.appendChild(list);
+                            if (ev.evidence) {
+                                const disclosure = document.createElement("details");
+                                disclosure.className = "desk-citations";
+                                const summary = document.createElement("summary");
+                                summary.textContent = `Inspect evidence (${citations.length})`;
+                                disclosure.append(summary, list);
+                                body.appendChild(disclosure);
+                            } else {
+                                body.appendChild(list);
+                            }
                             wireCitationLinks(body, citations);
                         }
                         iterBadge.textContent = `${ev.iterations} step${ev.iterations === 1 ? "" : "s"} · ${citations.length} citation${citations.length === 1 ? "" : "s"} · trace ${(ev.trace_id || traceId || "").slice(-8)}`;
+                        if (ev.evidence) meta.append(desk.rerun({ question, mode: ev.evidence.mode }));
                         sourcesBtn.addEventListener("click", () => openSources(ev.trace_id || traceId));
                         scrollToBottom();
                         break;
@@ -627,9 +652,12 @@
             if (!res.ok) throw new Error(await res.text());
             data = await res.json();
         } catch (err) {
+            if (adminActiveTab !== "ingest") return;
             adminBody.innerHTML = `<p class="brief-empty">Failed to load sources: ${escapeHTML(String(err))}</p>`;
+            desk.mount(adminBody);
             return;
         }
+        if (adminActiveTab !== "ingest") return;
         const s = data.summary || {};
         const tiles = `
             <div class="admin-tiles">
@@ -666,6 +694,7 @@
                 <tbody>${rows}</tbody>
             </table>
         `;
+        desk.mount(adminBody);
     };
 
     const renderKVRow = (obj) => {

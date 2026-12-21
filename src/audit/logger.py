@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import uuid
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -32,7 +33,7 @@ def new_trace_id() -> str:
 
 
 def log_step(trace_id: str, iteration: int, kind: str, payload: dict[str, Any]) -> None:
-    with _connect() as conn:
+    with closing(_connect()) as conn, conn:
         conn.execute(
             "INSERT INTO trace_steps (trace_id, iteration, kind, payload_json) "
             "VALUES (?, ?, ?, ?)",
@@ -41,7 +42,7 @@ def log_step(trace_id: str, iteration: int, kind: str, payload: dict[str, Any]) 
 
 
 def fetch_trace(trace_id: str) -> list[dict[str, Any]]:
-    with _connect() as conn:
+    with closing(_connect()) as conn:
         rows = conn.execute(
             "SELECT iteration, kind, payload_json, created_at FROM trace_steps "
             "WHERE trace_id = ? ORDER BY id",

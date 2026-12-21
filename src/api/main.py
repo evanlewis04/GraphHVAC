@@ -13,7 +13,7 @@ from fastapi import FastAPI
 from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from src.api import admin, audit, briefs, chat, workflows
+from src.api import admin, audit, briefs, chat, parts, workflows
 from src.api.security import BasicAuthMiddleware, RateLimitMiddleware
 
 WEB_DIR = Path(__file__).resolve().parents[2] / "web"
@@ -30,6 +30,7 @@ def create_app() -> FastAPI:
     app.include_router(briefs.router)
     app.include_router(workflows.router)
     app.include_router(admin.router)
+    app.include_router(parts.router)
 
     # Browsers auto-request /favicon.ico; point it at the SVG so it's a 200,
     # not a 404. Registered before the catch-all static mount.

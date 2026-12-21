@@ -17,6 +17,18 @@ admin UI → measurable evals.
 
 ---
 
+## Try a fictional backorder
+
+[Run the local PDF-to-graph walkthrough](docs/parts/README.md) with
+`python -m bench.parts.demo` after installing the dev dependencies. Upload a new
+bulletin, inspect the printed rows and rerun the same question. Standard chat
+and the original corpus stay in place. The parts workspace is opt-in and offline.
+
+The [paired evaluation](docs/parts/EVALUATION.md) compares hybrid ranking,
+graph-assisted selection and a follow-up exact-ID check on fictional documents.
+It scores decisions and required evidence separately from the historical retrieval
+numbers below.
+
 ## How well does it work
 
 Real numbers from a 30-question hand-authored golden set covering refrigerant
