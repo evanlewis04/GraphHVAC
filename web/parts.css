@@ -55,6 +55,7 @@
     margin-top: 8px;
     max-width: 520px;
 }
+.desk-node, .desk-line, .desk-scope { font-variant-numeric: slashed-zero; }
 .desk-node {
     background: var(--accent-soft);
     color: var(--accent);

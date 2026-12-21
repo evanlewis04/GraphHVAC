@@ -1,0 +1,661 @@
+split,case,task,expected,required,hybrid_reason,hybrid_matched,hybrid_unsupported,hybrid_proof,hybrid_missing,hybrid_invalid,hybrid_ms,graph_reason,graph_matched,graph_unsupported,graph_proof,graph_missing,graph_invalid,graph_ms
+dev,VELDRY/current,buy,complete,VELDRY-B/r2/p1/L11 VELDRY-M/r1/p1/L32 VELDRY-P/r2/p1/L54 VELDRY-I/r1/p1/L72,missing_fit,0,0,0,VELDRY-I/r1/p1/L72 VELDRY-M/r1/p1/L32 VELDRY-P/r2/p1/L54,,101.338,complete,1,0,1,,,60.242
+dev,VELDRY/prior_revision,buy,complete,VELDRY-B/r1/p1/L01 VELDRY-M/r1/p1/L31 VELDRY-P/r1/p1/L50 VELDRY-H/r1/p1/L91,complete,1,0,1,,,65.609,complete,1,0,1,,,67.172
+dev,VELDRY/revision_boundary,buy,complete,VELDRY-B/r2/p1/L11 VELDRY-M/r1/p1/L32 VELDRY-P/r1/p1/L51 VELDRY-E/r1/p1/L93,complete,1,0,1,,,75.319,complete,1,0,1,,,81.765
+dev,VELDRY/lookalike,buy,complete,VELDRY-B/r2/p1/L12 VELDRY-M/r1/p1/L33 VELDRY-P/r2/p1/L56 VELDRY-J/r1/p1/L87,missing_policy,0,0,0,VELDRY-J/r1/p1/L87 VELDRY-P/r2/p1/L56,,88.645,complete,1,0,1,,,87.187
+dev,VELDRY/branch_exception,buy,policy_denied,VELDRY-B/r2/p1/L11 VELDRY-M/r1/p1/L32 VELDRY-P/r2/p1/L55,missing_fit,0,0,0,VELDRY-M/r1/p1/L32 VELDRY-P/r2/p1/L55,,88.845,policy_denied,1,0,1,,,91.404
+dev,VELDRY/model_exception,buy,fit_denied,VELDRY-B/r2/p1/L11 VELDRY-M/r1/p2/L47,fit_denied,1,0,1,,,80.129,fit_denied,1,0,1,,,85.48
+dev,VELDRY/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,73.693,missing_replacement,1,0,,,,80.433
+dev,VELDRY/conflicting_bulletins,buy,replacement_conflict,VELDRY-B/r2/p1/L13 VELDRY-C/r1/p1/L29,replacement_conflict,1,0,1,,,83.39,replacement_conflict,1,0,1,,,78.435
+dev,VELDRY/old_count,buy,missing_stock,VELDRY-B/r2/p1/L15 VELDRY-M/r1/p1/L35 VELDRY-P/r2/p1/L58 VELDRY-D/r1/p1/L95,missing_stock,1,0,0,VELDRY-D/r1/p1/L95,,86.52,missing_stock,1,0,1,,,77.918
+dev,VELDRY/procurement_conflict,buy,policy_conflict,VELDRY-B/r2/p1/L16 VELDRY-M/r1/p1/L36 VELDRY-P/r2/p1/L59 VELDRY-Q/r1/p1/L70,missing_stock,0,0,0,VELDRY-Q/r1/p1/L70,,69.93,policy_conflict,1,0,1,,,72.693
+dev,VELDRY/other_equipment,buy,missing_fit,VELDRY-B/r2/p1/L17,missing_fit,1,0,1,,,72.615,missing_fit,1,0,1,,,67.301
+dev,VELDRY/approval_gap,buy,missing_policy,VELDRY-B/r2/p1/L18 VELDRY-M/r1/p1/L38 VELDRY-Q/r1/p1/L71,missing_policy,1,0,0,VELDRY-Q/r1/p1/L71,,81.7,missing_policy,1,0,1,,,76.473
+dev,VELDRY/no_chaining,buy,missing_fit,VELDRY-B/r2/p2/L19,missing_fit,1,0,1,,,80.218,missing_fit,1,0,1,,,82.301
+dev,VELDRY/direct_second_link,buy,complete,VELDRY-B/r2/p2/L20 VELDRY-M/r1/p1/L39 VELDRY-P/r2/p2/L62 VELDRY-I/r1/p1/L79,missing_stock,0,0,0,VELDRY-I/r1/p1/L79,,84.252,complete,1,0,1,,,78.444
+dev,VELDRY/undated,buy,uncertain,VELDRY-B/r2/p2/L21,uncertain,1,0,1,,,69.365,uncertain,1,0,1,,,67.32
+dev,VELDRY/empty_bin,buy,out_of_stock,VELDRY-B/r2/p2/L22 VELDRY-M/r1/p2/L41 VELDRY-P/r2/p2/L63 VELDRY-I/r1/p2/L80,missing_stock,0,0,0,VELDRY-I/r1/p2/L80,,76.991,out_of_stock,1,0,1,,,73.31
+dev,VELDRY/alternate_vendor,buy,complete,VELDRY-B/r2/p2/L23 VELDRY-M/r1/p2/L42 VELDRY-P/r2/p2/L65 VELDRY-J/r1/p1/L88,missing_policy,0,0,0,VELDRY-J/r1/p1/L88 VELDRY-P/r2/p2/L65,,58.084,complete,1,0,1,,,67.261
+dev,VELDRY/fit_conflict,buy,fit_conflict,VELDRY-B/r2/p2/L24 VELDRY-M/r1/p2/L43 VELDRY-F/r1/p1/L48,missing_stock,0,0,0,VELDRY-F/r1/p1/L48,,62.537,fit_conflict,1,0,1,,,57.511
+dev,VELDRY/expired,buy,missing_replacement,VELDRY-B/r2/p2/L25,missing_replacement,1,0,1,,,65.814,missing_replacement,1,0,1,,,74.566
+dev,VELDRY/local_contract,buy,complete,VELDRY-B/r2/p2/L26 VELDRY-M/r1/p2/L45 VELDRY-P/r2/p2/L67 VELDRY-I/r1/p2/L83,missing_stock,0,0,0,VELDRY-I/r1/p2/L83,,65.22,complete,1,0,1,,,69.731
+dev,VELDRY/withdrawn,buy,replacement_denied,VELDRY-B/r2/p2/L28,replacement_denied,1,0,1,,,68.715,replacement_denied,1,0,1,,,77.929
+dev,VELDRY/stock_at_home,stock,stock,VELDRY-I/r1/p1/L72,stock,1,0,1,,,59.371,stock,1,0,1,,,62.654
+dev,VELDRY/stock_other_branch,stock,stock,VELDRY-I/r1/p1/L73,stock,1,0,1,,,77.521,stock,1,0,1,,,59.073
+dev,VELDRY/old_inventory,stock,stock,VELDRY-D/r1/p1/L95,stock,1,0,1,,,69.976,stock,1,0,1,,,73.391
+dev,VELDRY/ordinary_fit,fit,compatible,VELDRY-M/r1/p1/L32,compatible,1,0,1,,,59.255,compatible,1,0,1,,,57.948
+dev,VELDRY/ordinary_exclusion,fit,incompatible,VELDRY-M/r1/p2/L47,incompatible,1,0,1,,,61.251,incompatible,1,0,1,,,66.482
+dev,VELDRY/shared_number,buy,complete,VELDRY-Z/r1/p1/L110 VELDRY-M/r1/p1/L32 VELDRY-P/r2/p1/L54 VELDRY-I/r1/p1/L72,complete,1,0,1,,,69.471,complete,1,0,1,,,68.488
+dev,ORBITALX/current,buy,complete,ORBITALX-B/r2/p1/L11 ORBITALX-M/r1/p1/L32 ORBITALX-P/r2/p1/L54 ORBITALX-I/r1/p1/L72,missing_fit,0,0,0,ORBITALX-I/r1/p1/L72 ORBITALX-M/r1/p1/L32 ORBITALX-P/r2/p1/L54,,84.771,complete,1,0,1,,,81.577
+dev,ORBITALX/prior_revision,buy,complete,ORBITALX-B/r1/p1/L01 ORBITALX-M/r1/p1/L31 ORBITALX-P/r1/p1/L50 ORBITALX-H/r1/p1/L91,complete,1,0,1,,,76.279,complete,1,0,1,,,75.899
+dev,ORBITALX/lookalike,buy,complete,ORBITALX-B/r2/p1/L12 ORBITALX-M/r1/p1/L33 ORBITALX-P/r2/p1/L56 ORBITALX-J/r1/p1/L87,missing_stock,0,0,0,ORBITALX-J/r1/p1/L87,,83.264,complete,1,0,1,,,76.567
+dev,ORBITALX/branch_exception,buy,policy_denied,ORBITALX-B/r2/p1/L11 ORBITALX-M/r1/p1/L32 ORBITALX-P/r2/p1/L55,missing_fit,0,0,0,ORBITALX-M/r1/p1/L32 ORBITALX-P/r2/p1/L55,,73.428,policy_denied,1,0,1,,,75.703
+dev,ORBITALX/future_policy,buy,missing_policy,ORBITALX-B/r2/p1/L11 ORBITALX-M/r1/p1/L32 ORBITALX-P/r2/p2/L69,missing_fit,0,0,0,ORBITALX-M/r1/p1/L32 ORBITALX-P/r2/p2/L69,,77.402,missing_policy,1,0,1,,,75.073
+dev,ORBITALX/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,84.207,missing_replacement,1,0,,,,83.299
+dev,ORBITALX/conflicting_bulletins,buy,replacement_conflict,ORBITALX-B/r2/p1/L13 ORBITALX-C/r1/p1/L29,replacement_conflict,1,0,1,,,88.031,replacement_conflict,1,0,1,,,81.273
+dev,ORBITALX/incompatible,buy,fit_denied,ORBITALX-B/r2/p1/L14 ORBITALX-M/r1/p1/L34,fit_denied,1,0,1,,,92.408,fit_denied,1,0,1,,,83.961
+dev,ORBITALX/old_count,buy,missing_stock,ORBITALX-B/r2/p1/L15 ORBITALX-M/r1/p1/L35 ORBITALX-P/r2/p1/L58 ORBITALX-D/r1/p1/L95,missing_stock,1,0,0,ORBITALX-D/r1/p1/L95,,84.655,missing_stock,1,0,1,,,113.316
+dev,ORBITALX/procurement_conflict,buy,policy_conflict,ORBITALX-B/r2/p1/L16 ORBITALX-M/r1/p1/L36 ORBITALX-P/r2/p1/L59 ORBITALX-Q/r1/p1/L70,missing_stock,0,0,0,ORBITALX-Q/r1/p1/L70,,85.124,policy_conflict,1,0,1,,,74.904
+dev,ORBITALX/other_equipment,buy,missing_fit,ORBITALX-B/r2/p1/L17,missing_fit,1,0,1,,,76.155,missing_fit,1,0,1,,,67.404
+dev,ORBITALX/approval_gap,buy,missing_policy,ORBITALX-B/r2/p1/L18 ORBITALX-M/r1/p1/L38 ORBITALX-Q/r1/p1/L71,missing_policy,1,0,0,ORBITALX-Q/r1/p1/L71,,76.327,missing_policy,1,0,1,,,81.812
+dev,ORBITALX/no_chaining,buy,missing_fit,ORBITALX-B/r2/p2/L19,missing_fit,1,0,1,,,77.76,missing_fit,1,0,1,,,73.843
+dev,ORBITALX/undated,buy,uncertain,ORBITALX-B/r2/p2/L21,uncertain,1,0,1,,,73.511,uncertain,1,0,1,,,81.014
+dev,ORBITALX/empty_bin,buy,out_of_stock,ORBITALX-B/r2/p2/L22 ORBITALX-M/r1/p2/L41 ORBITALX-P/r2/p2/L63 ORBITALX-I/r1/p2/L80,missing_stock,0,0,0,ORBITALX-I/r1/p2/L80,,82.834,out_of_stock,1,0,1,,,92.83
+dev,ORBITALX/alternate_vendor,buy,complete,ORBITALX-B/r2/p2/L23 ORBITALX-M/r1/p2/L42 ORBITALX-P/r2/p2/L65 ORBITALX-J/r1/p1/L88,missing_policy,0,0,0,ORBITALX-J/r1/p1/L88 ORBITALX-P/r2/p2/L65,,89.067,complete,1,0,1,,,93.591
+dev,ORBITALX/specified_vendor,buy,policy_denied,ORBITALX-B/r2/p2/L23 ORBITALX-M/r1/p2/L42 ORBITALX-P/r2/p2/L64,missing_policy,0,0,0,ORBITALX-P/r2/p2/L64,,81.096,policy_denied,1,0,1,,,83.819
+dev,ORBITALX/fit_conflict,buy,fit_conflict,ORBITALX-B/r2/p2/L24 ORBITALX-M/r1/p2/L43 ORBITALX-F/r1/p1/L48,missing_stock,0,0,0,ORBITALX-F/r1/p1/L48,,86.273,fit_conflict,1,0,1,,,79.907
+dev,ORBITALX/expired,buy,missing_replacement,ORBITALX-B/r2/p2/L25,missing_replacement,1,0,1,,,82.76,missing_replacement,1,0,1,,,85.497
+dev,ORBITALX/expired_contract,buy,missing_policy,ORBITALX-B/r2/p2/L26 ORBITALX-M/r1/p2/L45 ORBITALX-P/r2/p2/L67,missing_policy,1,0,1,,,155.232,missing_policy,1,0,1,,,102.782
+dev,ORBITALX/serial_scope,buy,uncertain,ORBITALX-B/r2/p2/L27,uncertain,1,0,1,,,75.575,uncertain,1,0,1,,,86.719
+dev,ORBITALX/omitted_date,buy,missing_scope,,missing_scope,1,0,,,,54.202,missing_scope,1,0,,,,47.889
+dev,ORBITALX/stock_at_home,stock,stock,ORBITALX-I/r1/p1/L72,stock,1,0,1,,,73.686,stock,1,0,1,,,76.223
+dev,ORBITALX/stock_other_branch,stock,stock,ORBITALX-I/r1/p1/L73,stock,1,0,1,,,68.404,stock,1,0,1,,,73.17
+dev,ORBITALX/zero_inventory,stock,stock,ORBITALX-I/r1/p2/L85,stock,1,0,1,,,71.145,stock,1,0,1,,,72.689
+dev,ORBITALX/ordinary_fit,fit,compatible,ORBITALX-M/r1/p1/L32,compatible,1,0,1,,,69.306,compatible,1,0,1,,,120.048
+dev,ORBITALX/ordinary_exclusion,fit,incompatible,ORBITALX-M/r1/p2/L47,incompatible,1,0,1,,,77.884,incompatible,1,0,1,,,78.193
+dev,ORBITALX/shared_number,buy,fit_denied,ORBITALX-Z/r1/p1/L110 ORBITALX-M/r1/p1/L34,fit_denied,1,0,1,,,84.39,fit_denied,1,0,1,,,92.005
+dev,FLINTOR/current,buy,complete,FLINTOR-B/r2/p1/L11 FLINTOR-M/r1/p1/L32 FLINTOR-P/r2/p1/L54 FLINTOR-I/r1/p1/L72,missing_fit,0,0,0,FLINTOR-I/r1/p1/L72 FLINTOR-M/r1/p1/L32 FLINTOR-P/r2/p1/L54,,70.706,complete,1,0,1,,,77.585
+dev,FLINTOR/prior_revision,buy,complete,FLINTOR-B/r1/p1/L01 FLINTOR-M/r1/p1/L31 FLINTOR-P/r1/p1/L50 FLINTOR-H/r1/p1/L91,complete,1,0,1,,,72.493,complete,1,0,1,,,74.397
+dev,FLINTOR/revision_boundary,buy,complete,FLINTOR-B/r2/p1/L11 FLINTOR-M/r1/p1/L32 FLINTOR-P/r1/p1/L51 FLINTOR-E/r1/p1/L93,complete,1,0,1,,,75.809,complete,1,0,1,,,76.448
+dev,FLINTOR/lookalike,buy,complete,FLINTOR-B/r2/p1/L12 FLINTOR-M/r1/p1/L33 FLINTOR-P/r2/p1/L56 FLINTOR-J/r1/p1/L87,missing_stock,0,0,0,FLINTOR-J/r1/p1/L87,,80.916,complete,1,0,1,,,77.348
+dev,FLINTOR/branch_exception,buy,policy_denied,FLINTOR-B/r2/p1/L11 FLINTOR-M/r1/p1/L32 FLINTOR-P/r2/p1/L55,missing_fit,0,0,0,FLINTOR-M/r1/p1/L32 FLINTOR-P/r2/p1/L55,,83.959,policy_denied,1,0,1,,,89.884
+dev,FLINTOR/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,79.698,missing_replacement,1,0,,,,157.031
+dev,FLINTOR/conflicting_bulletins,buy,replacement_conflict,FLINTOR-B/r2/p1/L13 FLINTOR-C/r1/p1/L29,replacement_conflict,1,0,1,,,86.856,replacement_conflict,1,0,1,,,87.314
+dev,FLINTOR/incompatible,buy,fit_denied,FLINTOR-B/r2/p1/L14 FLINTOR-M/r1/p1/L34,fit_denied,1,0,1,,,89.864,fit_denied,1,0,1,,,95.733
+dev,FLINTOR/old_count,buy,missing_stock,FLINTOR-B/r2/p1/L15 FLINTOR-M/r1/p1/L35 FLINTOR-P/r2/p1/L58 FLINTOR-D/r1/p1/L95,missing_stock,1,0,0,FLINTOR-D/r1/p1/L95,,96.802,missing_stock,1,0,1,,,87.98
+dev,FLINTOR/procurement_conflict,buy,policy_conflict,FLINTOR-B/r2/p1/L16 FLINTOR-M/r1/p1/L36 FLINTOR-P/r2/p1/L59 FLINTOR-Q/r1/p1/L70,missing_stock,0,0,0,FLINTOR-Q/r1/p1/L70,,101.693,policy_conflict,1,0,1,,,99.647
+dev,FLINTOR/fits_other_model,buy,complete,FLINTOR-B/r2/p1/L17 FLINTOR-M/r1/p1/L37 FLINTOR-P/r2/p1/L60 FLINTOR-I/r1/p1/L77,missing_stock,0,0,0,FLINTOR-I/r1/p1/L77,,87.036,complete,1,0,1,,,88.641
+dev,FLINTOR/approval_gap,buy,missing_policy,FLINTOR-B/r2/p1/L18 FLINTOR-M/r1/p1/L38 FLINTOR-Q/r1/p1/L71,missing_policy,1,0,0,FLINTOR-Q/r1/p1/L71,,92.925,missing_policy,1,0,1,,,95.034
+dev,FLINTOR/no_chaining,buy,missing_fit,FLINTOR-B/r2/p2/L19,missing_fit,1,0,1,,,87.706,missing_fit,1,0,1,,,102.322
+dev,FLINTOR/undated,buy,uncertain,FLINTOR-B/r2/p2/L21,uncertain,1,0,1,,,87.49,uncertain,1,0,1,,,88.011
+dev,FLINTOR/empty_bin,buy,out_of_stock,FLINTOR-B/r2/p2/L22 FLINTOR-M/r1/p2/L41 FLINTOR-P/r2/p2/L63 FLINTOR-I/r1/p2/L80,missing_stock,0,0,0,FLINTOR-I/r1/p2/L80,,98.24,out_of_stock,1,0,1,,,145.505
+dev,FLINTOR/alternate_vendor,buy,complete,FLINTOR-B/r2/p2/L23 FLINTOR-M/r1/p2/L42 FLINTOR-P/r2/p2/L65 FLINTOR-J/r1/p1/L88,missing_policy,0,0,0,FLINTOR-J/r1/p1/L88 FLINTOR-P/r2/p2/L65,,96.073,complete,1,0,1,,,105.525
+dev,FLINTOR/specified_vendor,buy,policy_denied,FLINTOR-B/r2/p2/L23 FLINTOR-M/r1/p2/L42 FLINTOR-P/r2/p2/L64,missing_policy,0,0,0,FLINTOR-P/r2/p2/L64,,106.28,policy_denied,1,0,1,,,103.133
+dev,FLINTOR/fit_conflict,buy,fit_conflict,FLINTOR-B/r2/p2/L24 FLINTOR-M/r1/p2/L43 FLINTOR-F/r1/p1/L48,missing_stock,0,0,0,FLINTOR-F/r1/p1/L48,,83.838,fit_conflict,1,0,1,,,83.709
+dev,FLINTOR/expired,buy,missing_replacement,FLINTOR-B/r2/p2/L25,missing_replacement,1,0,1,,,86.264,missing_replacement,1,0,1,,,83.942
+dev,FLINTOR/prohibited_contract,buy,policy_denied,FLINTOR-B/r2/p2/L26 FLINTOR-M/r1/p2/L45 FLINTOR-P/r2/p2/L67,policy_denied,1,0,1,,,83.39,policy_denied,1,0,1,,,79.863
+dev,FLINTOR/withdrawn,buy,replacement_denied,FLINTOR-B/r2/p2/L28,replacement_denied,1,0,1,,,75.277,replacement_denied,1,0,1,,,75.747
+dev,FLINTOR/stock_at_home,stock,stock,FLINTOR-I/r1/p1/L72,stock,1,0,1,,,69.629,stock,1,0,1,,,77.391
+dev,FLINTOR/stock_other_branch,stock,stock,FLINTOR-I/r1/p1/L73,stock,1,0,1,,,82.28,stock,1,0,1,,,113.73
+dev,FLINTOR/old_inventory,stock,stock,FLINTOR-D/r1/p1/L95,stock,1,0,1,,,74.376,stock,1,0,1,,,88.131
+dev,FLINTOR/ordinary_fit,fit,compatible,FLINTOR-M/r1/p1/L32,compatible,1,0,1,,,79.432,compatible,1,0,1,,,86.22
+dev,FLINTOR/ordinary_exclusion,fit,incompatible,FLINTOR-M/r1/p2/L47,incompatible,1,0,1,,,73.405,incompatible,1,0,1,,,77.017
+dev,FLINTOR/shared_number,buy,missing_stock,FLINTOR-Z/r1/p1/L110 FLINTOR-M/r1/p1/L35 FLINTOR-P/r2/p1/L58 FLINTOR-D/r1/p1/L95,missing_stock,1,0,1,,,85.774,missing_stock,1,0,1,,,86.714
+dev,WESTARA/current,buy,complete,WESTARA-B/r2/p1/L11 WESTARA-M/r1/p1/L32 WESTARA-P/r2/p1/L54 WESTARA-I/r1/p1/L72,missing_fit,0,0,0,WESTARA-I/r1/p1/L72 WESTARA-M/r1/p1/L32 WESTARA-P/r2/p1/L54,,81.97,complete,1,0,1,,,87.317
+dev,WESTARA/prior_revision,buy,complete,WESTARA-B/r1/p1/L01 WESTARA-M/r1/p1/L31 WESTARA-P/r1/p1/L50 WESTARA-H/r1/p1/L91,complete,1,0,1,,,64.558,complete,1,0,1,,,83.409
+dev,WESTARA/lookalike,buy,complete,WESTARA-B/r2/p1/L12 WESTARA-M/r1/p1/L33 WESTARA-P/r2/p1/L56 WESTARA-J/r1/p1/L87,missing_stock,0,0,0,WESTARA-J/r1/p1/L87,,71.084,complete,1,0,1,,,75.588
+dev,WESTARA/branch_exception,buy,policy_denied,WESTARA-B/r2/p1/L11 WESTARA-M/r1/p1/L32 WESTARA-P/r2/p1/L55,missing_fit,0,0,0,WESTARA-M/r1/p1/L32 WESTARA-P/r2/p1/L55,,74.848,policy_denied,1,0,1,,,78.698
+dev,WESTARA/future_policy,buy,missing_policy,WESTARA-B/r2/p1/L11 WESTARA-M/r1/p1/L32 WESTARA-P/r2/p2/L69,missing_fit,0,0,0,WESTARA-M/r1/p1/L32 WESTARA-P/r2/p2/L69,,67.926,missing_policy,1,0,1,,,68.24
+dev,WESTARA/model_exception,buy,fit_denied,WESTARA-B/r2/p1/L11 WESTARA-M/r1/p2/L47,fit_denied,1,0,1,,,58.561,fit_denied,1,0,1,,,65.507
+dev,WESTARA/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,55.797,missing_replacement,1,0,,,,48.279
+dev,WESTARA/conflicting_bulletins,buy,replacement_conflict,WESTARA-B/r2/p1/L13 WESTARA-C/r1/p1/L29,replacement_conflict,1,0,1,,,64.067,replacement_conflict,1,0,1,,,48.77
+dev,WESTARA/old_count,buy,missing_stock,WESTARA-B/r2/p1/L15 WESTARA-M/r1/p1/L35 WESTARA-P/r2/p1/L58 WESTARA-D/r1/p1/L95,missing_stock,1,0,0,WESTARA-D/r1/p1/L95,,47.552,missing_stock,1,0,1,,,46.299
+dev,WESTARA/procurement_conflict,buy,policy_conflict,WESTARA-B/r2/p1/L16 WESTARA-M/r1/p1/L36 WESTARA-P/r2/p1/L59 WESTARA-Q/r1/p1/L70,missing_stock,0,0,0,WESTARA-Q/r1/p1/L70,,51.922,policy_conflict,1,0,1,,,48.312
+dev,WESTARA/fits_other_model,buy,complete,WESTARA-B/r2/p1/L17 WESTARA-M/r1/p1/L37 WESTARA-P/r2/p1/L60 WESTARA-I/r1/p1/L77,missing_stock,0,0,0,WESTARA-I/r1/p1/L77,,58.417,complete,1,0,1,,,69.01
+dev,WESTARA/approval_gap,buy,missing_policy,WESTARA-B/r2/p1/L18 WESTARA-M/r1/p1/L38 WESTARA-Q/r1/p1/L71,missing_policy,1,0,0,WESTARA-Q/r1/p1/L71,,82.818,missing_policy,1,0,1,,,66.752
+dev,WESTARA/no_chaining,buy,missing_fit,WESTARA-B/r2/p2/L19,missing_fit,1,0,1,,,70.234,missing_fit,1,0,1,,,66.14
+dev,WESTARA/direct_second_link,buy,complete,WESTARA-B/r2/p2/L20 WESTARA-M/r1/p1/L39 WESTARA-P/r2/p2/L62 WESTARA-I/r1/p1/L79,missing_stock,0,0,0,WESTARA-I/r1/p1/L79,,79.831,complete,1,0,1,,,77.18
+dev,WESTARA/undated,buy,uncertain,WESTARA-B/r2/p2/L21,uncertain,1,0,1,,,77.486,uncertain,1,0,1,,,81.992
+dev,WESTARA/empty_bin,buy,out_of_stock,WESTARA-B/r2/p2/L22 WESTARA-M/r1/p2/L41 WESTARA-P/r2/p2/L63 WESTARA-I/r1/p2/L80,missing_stock,0,0,0,WESTARA-I/r1/p2/L80,,70.833,out_of_stock,1,0,1,,,112.566
+dev,WESTARA/alternate_vendor,buy,complete,WESTARA-B/r2/p2/L23 WESTARA-M/r1/p2/L42 WESTARA-P/r2/p2/L65 WESTARA-J/r1/p1/L88,missing_policy,0,0,0,WESTARA-J/r1/p1/L88 WESTARA-P/r2/p2/L65,,72.261,complete,1,0,1,,,72.102
+dev,WESTARA/fit_conflict,buy,fit_conflict,WESTARA-B/r2/p2/L24 WESTARA-M/r1/p2/L43 WESTARA-F/r1/p1/L48,missing_stock,0,0,0,WESTARA-F/r1/p1/L48,,71.767,fit_conflict,1,0,1,,,84.807
+dev,WESTARA/expired,buy,missing_replacement,WESTARA-B/r2/p2/L25,missing_replacement,1,0,1,,,58.514,missing_replacement,1,0,1,,,72.511
+dev,WESTARA/last_day,buy,complete,WESTARA-B/r2/p2/L26 WESTARA-M/r1/p2/L45 WESTARA-P/r2/p2/L67 WESTARA-J/r1/p1/L89,missing_stock,0,0,0,WESTARA-J/r1/p1/L89,,97.505,complete,1,0,1,,,72.804
+dev,WESTARA/serial_scope,buy,uncertain,WESTARA-B/r2/p2/L27,uncertain,1,0,1,,,72.16,uncertain,1,0,1,,,64.365
+dev,WESTARA/omitted_date,buy,missing_scope,,missing_scope,1,0,,,,40.016,missing_scope,1,0,,,,29.107
+dev,WESTARA/stock_at_home,stock,stock,WESTARA-I/r1/p1/L72,stock,1,0,1,,,51.134,stock,1,0,1,,,59.429
+dev,WESTARA/stock_other_branch,stock,stock,WESTARA-I/r1/p1/L73,stock,1,0,1,,,60.386,stock,1,0,1,,,49.419
+dev,WESTARA/zero_inventory,stock,stock,WESTARA-I/r1/p2/L85,stock,1,0,1,,,56.908,stock,1,0,1,,,61.77
+dev,WESTARA/ordinary_fit,fit,compatible,WESTARA-M/r1/p1/L32,compatible,1,0,1,,,61.092,compatible,1,0,1,,,56.46
+dev,WESTARA/ordinary_exclusion,fit,incompatible,WESTARA-M/r1/p2/L47,incompatible,1,0,1,,,57.148,incompatible,1,0,1,,,61.828
+dev,WESTARA/shared_number,buy,complete,WESTARA-Z/r1/p1/L110 WESTARA-M/r1/p2/L42 WESTARA-P/r2/p2/L65 WESTARA-J/r1/p1/L88,complete,1,0,1,,,66.458,complete,1,0,1,,,65.381
+dev,QUILLIX/current,buy,complete,QUILLIX-B/r2/p1/L11 QUILLIX-M/r1/p1/L32 QUILLIX-P/r2/p1/L54 QUILLIX-I/r1/p1/L72,missing_fit,0,0,0,QUILLIX-I/r1/p1/L72 QUILLIX-M/r1/p1/L32 QUILLIX-P/r2/p1/L54,,91.015,complete,1,0,1,,,61.467
+dev,QUILLIX/prior_revision,buy,complete,QUILLIX-B/r1/p1/L01 QUILLIX-M/r1/p1/L31 QUILLIX-P/r1/p1/L50 QUILLIX-H/r1/p1/L91,complete,1,0,1,,,72.865,complete,1,0,1,,,68.468
+dev,QUILLIX/revision_boundary,buy,complete,QUILLIX-B/r2/p1/L11 QUILLIX-M/r1/p1/L32 QUILLIX-P/r1/p1/L51 QUILLIX-E/r1/p1/L93,complete,1,0,1,,,70.75,complete,1,0,1,,,77.204
+dev,QUILLIX/lookalike,buy,complete,QUILLIX-B/r2/p1/L12 QUILLIX-M/r1/p1/L33 QUILLIX-P/r2/p1/L56 QUILLIX-J/r1/p1/L87,missing_stock,0,0,0,QUILLIX-J/r1/p1/L87,,80.474,complete,1,0,1,,,73.625
+dev,QUILLIX/branch_exception,buy,policy_denied,QUILLIX-B/r2/p1/L11 QUILLIX-M/r1/p1/L32 QUILLIX-P/r2/p1/L55,missing_fit,0,0,0,QUILLIX-M/r1/p1/L32 QUILLIX-P/r2/p1/L55,,74.092,policy_denied,1,0,1,,,70.132
+dev,QUILLIX/model_exception,buy,fit_denied,QUILLIX-B/r2/p1/L11 QUILLIX-M/r1/p2/L47,fit_denied,1,0,1,,,76.988,fit_denied,1,0,1,,,63.185
+dev,QUILLIX/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,67.384,missing_replacement,1,0,,,,70.023
+dev,QUILLIX/conflicting_bulletins,buy,replacement_conflict,QUILLIX-B/r2/p1/L13 QUILLIX-C/r1/p1/L29,replacement_conflict,1,0,1,,,69.199,replacement_conflict,1,0,1,,,84.752
+dev,QUILLIX/old_count,buy,missing_stock,QUILLIX-B/r2/p1/L15 QUILLIX-M/r1/p1/L35 QUILLIX-P/r2/p1/L58 QUILLIX-D/r1/p1/L95,missing_stock,1,0,0,QUILLIX-D/r1/p1/L95,,65.204,missing_stock,1,0,1,,,68.653
+dev,QUILLIX/procurement_conflict,buy,policy_conflict,QUILLIX-B/r2/p1/L16 QUILLIX-M/r1/p1/L36 QUILLIX-P/r2/p1/L59 QUILLIX-Q/r1/p1/L70,missing_stock,0,0,0,QUILLIX-Q/r1/p1/L70,,63.97,policy_conflict,1,0,1,,,63.592
+dev,QUILLIX/other_equipment,buy,missing_fit,QUILLIX-B/r2/p1/L17,missing_fit,1,0,1,,,58.917,missing_fit,1,0,1,,,65.173
+dev,QUILLIX/approval_gap,buy,missing_policy,QUILLIX-B/r2/p1/L18 QUILLIX-M/r1/p1/L38 QUILLIX-Q/r1/p1/L71,missing_policy,1,0,0,QUILLIX-Q/r1/p1/L71,,64.598,missing_policy,1,0,1,,,63.222
+dev,QUILLIX/no_chaining,buy,missing_fit,QUILLIX-B/r2/p2/L19,missing_fit,1,0,1,,,79.883,missing_fit,1,0,1,,,70.596
+dev,QUILLIX/direct_second_link,buy,complete,QUILLIX-B/r2/p2/L20 QUILLIX-M/r1/p1/L39 QUILLIX-P/r2/p2/L62 QUILLIX-I/r1/p1/L79,missing_stock,0,0,0,QUILLIX-I/r1/p1/L79,,79.82,complete,1,0,1,,,81.264
+dev,QUILLIX/undated,buy,uncertain,QUILLIX-B/r2/p2/L21,uncertain,1,0,1,,,76.445,uncertain,1,0,1,,,80.241
+dev,QUILLIX/empty_bin,buy,out_of_stock,QUILLIX-B/r2/p2/L22 QUILLIX-M/r1/p2/L41 QUILLIX-P/r2/p2/L63 QUILLIX-I/r1/p2/L80,missing_stock,0,0,0,QUILLIX-I/r1/p2/L80,,85.749,out_of_stock,1,0,1,,,96.73
+dev,QUILLIX/alternate_vendor,buy,complete,QUILLIX-B/r2/p2/L23 QUILLIX-M/r1/p2/L42 QUILLIX-P/r2/p2/L65 QUILLIX-J/r1/p1/L88,missing_policy,0,0,0,QUILLIX-J/r1/p1/L88 QUILLIX-P/r2/p2/L65,,80.289,complete,1,0,1,,,82.785
+dev,QUILLIX/fit_conflict,buy,fit_conflict,QUILLIX-B/r2/p2/L24 QUILLIX-M/r1/p2/L43 QUILLIX-F/r1/p1/L48,missing_stock,0,0,0,QUILLIX-F/r1/p1/L48,,68.355,fit_conflict,1,0,1,,,90.964
+dev,QUILLIX/expired,buy,missing_replacement,QUILLIX-B/r2/p2/L25,missing_replacement,1,0,1,,,72.343,missing_replacement,1,0,1,,,74.942
+dev,QUILLIX/local_contract,buy,complete,QUILLIX-B/r2/p2/L26 QUILLIX-M/r1/p2/L45 QUILLIX-P/r2/p2/L67 QUILLIX-I/r1/p2/L83,missing_stock,0,0,0,QUILLIX-I/r1/p2/L83,,77.638,complete,1,0,1,,,72.779
+dev,QUILLIX/withdrawn,buy,replacement_denied,QUILLIX-B/r2/p2/L28,replacement_denied,1,0,1,,,74.994,replacement_denied,1,0,1,,,67.126
+dev,QUILLIX/stock_at_home,stock,stock,QUILLIX-I/r1/p1/L72,stock,1,0,1,,,71.683,stock,1,0,1,,,56.554
+dev,QUILLIX/stock_other_branch,stock,stock,QUILLIX-I/r1/p1/L73,stock,1,0,1,,,70.806,stock,1,0,1,,,69.096
+dev,QUILLIX/old_inventory,stock,stock,QUILLIX-D/r1/p1/L95,stock,1,0,1,,,70.404,stock,1,0,1,,,67.931
+dev,QUILLIX/ordinary_fit,fit,compatible,QUILLIX-M/r1/p1/L32,compatible,1,0,1,,,74.675,compatible,1,0,1,,,74.3
+dev,QUILLIX/ordinary_exclusion,fit,incompatible,QUILLIX-M/r1/p2/L47,incompatible,1,0,1,,,62.938,incompatible,1,0,1,,,62.529
+dev,QUILLIX/shared_number,buy,missing_fit,QUILLIX-Z/r1/p1/L110,missing_fit,1,0,1,,,66.116,missing_fit,1,0,1,,,74.119
+dev,BASALTQ/current,buy,complete,BASALTQ-B/r2/p1/L11 BASALTQ-M/r1/p1/L32 BASALTQ-P/r2/p1/L54 BASALTQ-I/r1/p1/L72,missing_fit,0,0,0,BASALTQ-I/r1/p1/L72 BASALTQ-M/r1/p1/L32 BASALTQ-P/r2/p1/L54,,80.662,complete,1,0,1,,,80.647
+dev,BASALTQ/prior_revision,buy,complete,BASALTQ-B/r1/p1/L01 BASALTQ-M/r1/p1/L31 BASALTQ-P/r1/p1/L50 BASALTQ-H/r1/p1/L91,complete,1,0,1,,,82.92,complete,1,0,1,,,90.915
+dev,BASALTQ/revision_boundary,buy,complete,BASALTQ-B/r2/p1/L11 BASALTQ-M/r1/p1/L32 BASALTQ-P/r1/p1/L51 BASALTQ-E/r1/p1/L93,complete,1,0,1,,,83.907,complete,1,0,1,,,86.8
+dev,BASALTQ/lookalike,buy,complete,BASALTQ-B/r2/p1/L12 BASALTQ-M/r1/p1/L33 BASALTQ-P/r2/p1/L56 BASALTQ-J/r1/p1/L87,missing_stock,0,0,0,BASALTQ-J/r1/p1/L87,,131.647,complete,1,0,1,,,85.621
+dev,BASALTQ/branch_exception,buy,policy_denied,BASALTQ-B/r2/p1/L11 BASALTQ-M/r1/p1/L32 BASALTQ-P/r2/p1/L55,missing_fit,0,0,0,BASALTQ-M/r1/p1/L32 BASALTQ-P/r2/p1/L55,,71.613,policy_denied,1,0,1,,,82.168
+dev,BASALTQ/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,75.531,missing_replacement,1,0,,,,65.647
+dev,BASALTQ/conflicting_bulletins,buy,replacement_conflict,BASALTQ-B/r2/p1/L13 BASALTQ-C/r1/p1/L29,replacement_conflict,1,0,1,,,81.026,replacement_conflict,1,0,1,,,77.976
+dev,BASALTQ/incompatible,buy,fit_denied,BASALTQ-B/r2/p1/L14 BASALTQ-M/r1/p1/L34,fit_denied,1,0,1,,,68.504,fit_denied,1,0,1,,,73.52
+dev,BASALTQ/old_count,buy,missing_stock,BASALTQ-B/r2/p1/L15 BASALTQ-M/r1/p1/L35 BASALTQ-P/r2/p1/L58 BASALTQ-D/r1/p1/L95,missing_stock,1,0,0,BASALTQ-D/r1/p1/L95,,64.55,missing_stock,1,0,1,,,69.279
+dev,BASALTQ/procurement_conflict,buy,policy_conflict,BASALTQ-B/r2/p1/L16 BASALTQ-M/r1/p1/L36 BASALTQ-P/r2/p1/L59 BASALTQ-Q/r1/p1/L70,missing_stock,0,0,0,BASALTQ-Q/r1/p1/L70,,88.963,policy_conflict,1,0,1,,,76.56
+dev,BASALTQ/fits_other_model,buy,complete,BASALTQ-B/r2/p1/L17 BASALTQ-M/r1/p1/L37 BASALTQ-P/r2/p1/L60 BASALTQ-I/r1/p1/L77,missing_policy,0,0,0,BASALTQ-I/r1/p1/L77 BASALTQ-P/r2/p1/L60,,60.623,complete,1,0,1,,,73.806
+dev,BASALTQ/approval_gap,buy,missing_policy,BASALTQ-B/r2/p1/L18 BASALTQ-M/r1/p1/L38 BASALTQ-Q/r1/p1/L71,missing_policy,1,0,0,BASALTQ-Q/r1/p1/L71,,74.376,missing_policy,1,0,1,,,67.5
+dev,BASALTQ/no_chaining,buy,missing_fit,BASALTQ-B/r2/p2/L19,missing_fit,1,0,1,,,66.936,missing_fit,1,0,1,,,75.941
+dev,BASALTQ/undated,buy,uncertain,BASALTQ-B/r2/p2/L21,uncertain,1,0,1,,,70.199,uncertain,1,0,1,,,74.708
+dev,BASALTQ/empty_bin,buy,out_of_stock,BASALTQ-B/r2/p2/L22 BASALTQ-M/r1/p2/L41 BASALTQ-P/r2/p2/L63 BASALTQ-I/r1/p2/L80,missing_policy,0,0,0,BASALTQ-I/r1/p2/L80 BASALTQ-P/r2/p2/L63,,92.527,out_of_stock,1,0,1,,,71.496
+dev,BASALTQ/alternate_vendor,buy,complete,BASALTQ-B/r2/p2/L23 BASALTQ-M/r1/p2/L42 BASALTQ-P/r2/p2/L65 BASALTQ-J/r1/p1/L88,missing_policy,0,0,0,BASALTQ-J/r1/p1/L88 BASALTQ-P/r2/p2/L65,,101.801,complete,1,0,1,,,66.183
+dev,BASALTQ/specified_vendor,buy,policy_denied,BASALTQ-B/r2/p2/L23 BASALTQ-M/r1/p2/L42 BASALTQ-P/r2/p2/L64,missing_policy,0,0,0,BASALTQ-P/r2/p2/L64,,75.113,policy_denied,1,0,1,,,83.796
+dev,BASALTQ/fit_conflict,buy,fit_conflict,BASALTQ-B/r2/p2/L24 BASALTQ-M/r1/p2/L43 BASALTQ-F/r1/p1/L48,missing_policy,0,0,0,BASALTQ-F/r1/p1/L48,,91.515,fit_conflict,1,0,1,,,57.833
+dev,BASALTQ/expired,buy,missing_replacement,BASALTQ-B/r2/p2/L25,missing_replacement,1,0,1,,,75.622,missing_replacement,1,0,1,,,71.446
+dev,BASALTQ/prohibited_contract,buy,policy_denied,BASALTQ-B/r2/p2/L26 BASALTQ-M/r1/p2/L45 BASALTQ-P/r2/p2/L67,missing_policy,0,0,0,BASALTQ-P/r2/p2/L67,,61.749,policy_denied,1,0,1,,,69.865
+dev,BASALTQ/withdrawn,buy,replacement_denied,BASALTQ-B/r2/p2/L28,replacement_denied,1,0,1,,,70.809,replacement_denied,1,0,1,,,69.895
+dev,BASALTQ/stock_at_home,stock,stock,BASALTQ-I/r1/p1/L72,stock,1,0,1,,,89.05,stock,1,0,1,,,74.942
+dev,BASALTQ/stock_other_branch,stock,stock,BASALTQ-I/r1/p1/L73,stock,1,0,1,,,68.047,stock,1,0,1,,,63.924
+dev,BASALTQ/old_inventory,stock,stock,BASALTQ-D/r1/p1/L95,stock,1,0,1,,,63.24,stock,1,0,1,,,66.422
+dev,BASALTQ/ordinary_fit,fit,compatible,BASALTQ-M/r1/p1/L32,compatible,1,0,1,,,76.623,compatible,1,0,1,,,66.079
+dev,BASALTQ/ordinary_exclusion,fit,incompatible,BASALTQ-M/r1/p2/L47,incompatible,1,0,1,,,75.043,incompatible,1,0,1,,,100.909
+dev,BASALTQ/shared_number,buy,fit_conflict,BASALTQ-Z/r1/p1/L110 BASALTQ-M/r1/p2/L43 BASALTQ-F/r1/p1/L48,fit_conflict,1,0,1,,,78.758,fit_conflict,1,0,1,,,82.744
+dev,AIRVINE/current,buy,complete,AIRVINE-B/r2/p1/L11 AIRVINE-M/r1/p1/L32 AIRVINE-P/r2/p1/L54 AIRVINE-I/r1/p1/L72,missing_fit,0,0,0,AIRVINE-I/r1/p1/L72 AIRVINE-M/r1/p1/L32 AIRVINE-P/r2/p1/L54,,74.095,complete,1,0,1,,,79.828
+dev,AIRVINE/prior_revision,buy,complete,AIRVINE-B/r1/p1/L01 AIRVINE-M/r1/p1/L31 AIRVINE-P/r1/p1/L50 AIRVINE-H/r1/p1/L91,complete,1,0,1,,,92.484,complete,1,0,1,,,76.098
+dev,AIRVINE/lookalike,buy,complete,AIRVINE-B/r2/p1/L12 AIRVINE-M/r1/p1/L33 AIRVINE-P/r2/p1/L56 AIRVINE-J/r1/p1/L87,missing_stock,0,0,0,AIRVINE-J/r1/p1/L87,,115.721,complete,1,0,1,,,97.345
+dev,AIRVINE/branch_exception,buy,policy_denied,AIRVINE-B/r2/p1/L11 AIRVINE-M/r1/p1/L32 AIRVINE-P/r2/p1/L55,missing_fit,0,0,0,AIRVINE-M/r1/p1/L32 AIRVINE-P/r2/p1/L55,,87.914,policy_denied,1,0,1,,,106.295
+dev,AIRVINE/future_policy,buy,missing_policy,AIRVINE-B/r2/p1/L11 AIRVINE-M/r1/p1/L32 AIRVINE-P/r2/p2/L69,missing_fit,0,0,0,AIRVINE-M/r1/p1/L32 AIRVINE-P/r2/p2/L69,,90.885,missing_policy,1,0,1,,,73.927
+dev,AIRVINE/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,114.885,missing_replacement,1,0,,,,76.359
+dev,AIRVINE/conflicting_bulletins,buy,replacement_conflict,AIRVINE-B/r2/p1/L13 AIRVINE-C/r1/p1/L29,replacement_conflict,1,0,1,,,73.102,replacement_conflict,1,0,1,,,71.12
+dev,AIRVINE/incompatible,buy,fit_denied,AIRVINE-B/r2/p1/L14 AIRVINE-M/r1/p1/L34,fit_denied,1,0,1,,,89.675,fit_denied,1,0,1,,,71.431
+dev,AIRVINE/old_count,buy,missing_stock,AIRVINE-B/r2/p1/L15 AIRVINE-M/r1/p1/L35 AIRVINE-P/r2/p1/L58 AIRVINE-D/r1/p1/L95,missing_stock,1,0,0,AIRVINE-D/r1/p1/L95,,106.555,missing_stock,1,0,1,,,102.397
+dev,AIRVINE/procurement_conflict,buy,policy_conflict,AIRVINE-B/r2/p1/L16 AIRVINE-M/r1/p1/L36 AIRVINE-P/r2/p1/L59 AIRVINE-Q/r1/p1/L70,missing_stock,0,0,0,AIRVINE-Q/r1/p1/L70,,91.218,policy_conflict,1,0,1,,,90.596
+dev,AIRVINE/other_equipment,buy,missing_fit,AIRVINE-B/r2/p1/L17,missing_fit,1,0,1,,,105.963,missing_fit,1,0,1,,,86.793
+dev,AIRVINE/approval_gap,buy,missing_policy,AIRVINE-B/r2/p1/L18 AIRVINE-M/r1/p1/L38 AIRVINE-Q/r1/p1/L71,missing_policy,1,0,0,AIRVINE-Q/r1/p1/L71,,85.561,missing_policy,1,0,1,,,85.058
+dev,AIRVINE/no_chaining,buy,missing_fit,AIRVINE-B/r2/p2/L19,missing_fit,1,0,1,,,101.902,missing_fit,1,0,1,,,84.528
+dev,AIRVINE/undated,buy,uncertain,AIRVINE-B/r2/p2/L21,uncertain,1,0,1,,,85.437,uncertain,1,0,1,,,88.214
+dev,AIRVINE/empty_bin,buy,out_of_stock,AIRVINE-B/r2/p2/L22 AIRVINE-M/r1/p2/L41 AIRVINE-P/r2/p2/L63 AIRVINE-I/r1/p2/L80,missing_stock,0,0,0,AIRVINE-I/r1/p2/L80,,103.381,out_of_stock,1,0,1,,,94.564
+dev,AIRVINE/alternate_vendor,buy,complete,AIRVINE-B/r2/p2/L23 AIRVINE-M/r1/p2/L42 AIRVINE-P/r2/p2/L65 AIRVINE-J/r1/p1/L88,missing_policy,0,0,0,AIRVINE-J/r1/p1/L88 AIRVINE-P/r2/p2/L65,,86.268,complete,1,0,1,,,107.467
+dev,AIRVINE/specified_vendor,buy,policy_denied,AIRVINE-B/r2/p2/L23 AIRVINE-M/r1/p2/L42 AIRVINE-P/r2/p2/L64,missing_policy,0,0,0,AIRVINE-P/r2/p2/L64,,101.016,policy_denied,1,0,1,,,83.526
+dev,AIRVINE/fit_conflict,buy,fit_conflict,AIRVINE-B/r2/p2/L24 AIRVINE-M/r1/p2/L43 AIRVINE-F/r1/p1/L48,missing_stock,0,0,0,AIRVINE-F/r1/p1/L48,,82.565,fit_conflict,1,0,1,,,84.769
+dev,AIRVINE/expired,buy,missing_replacement,AIRVINE-B/r2/p2/L25,missing_replacement,1,0,1,,,104.062,missing_replacement,1,0,1,,,69.219
+dev,AIRVINE/expired_contract,buy,missing_policy,AIRVINE-B/r2/p2/L26 AIRVINE-M/r1/p2/L45 AIRVINE-P/r2/p2/L67,missing_policy,1,0,1,,,71.938,missing_policy,1,0,1,,,77.775
+dev,AIRVINE/serial_scope,buy,uncertain,AIRVINE-B/r2/p2/L27,uncertain,1,0,1,,,95.207,uncertain,1,0,1,,,79.686
+dev,AIRVINE/omitted_date,buy,missing_scope,,missing_scope,1,0,,,,44.191,missing_scope,1,0,,,,47.89
+dev,AIRVINE/stock_at_home,stock,stock,AIRVINE-I/r1/p1/L72,stock,1,0,1,,,83.514,stock,1,0,1,,,63.164
+dev,AIRVINE/stock_other_branch,stock,stock,AIRVINE-I/r1/p1/L73,stock,1,0,1,,,70.316,stock,1,0,1,,,75.388
+dev,AIRVINE/zero_inventory,stock,stock,AIRVINE-I/r1/p2/L85,stock,1,0,1,,,81.402,stock,1,0,1,,,67.678
+dev,AIRVINE/ordinary_fit,fit,compatible,AIRVINE-M/r1/p1/L32,compatible,1,0,1,,,65.357,compatible,1,0,1,,,61.814
+dev,AIRVINE/ordinary_exclusion,fit,incompatible,AIRVINE-M/r1/p2/L47,incompatible,1,0,1,,,74.577,incompatible,1,0,1,,,75.655
+dev,AIRVINE/shared_number,buy,out_of_stock,AIRVINE-Z/r1/p1/L110 AIRVINE-M/r1/p2/L41 AIRVINE-P/r2/p2/L63 AIRVINE-I/r1/p2/L80,out_of_stock,1,0,1,,,79.104,out_of_stock,1,0,1,,,69.891
+dev,SPRIGAL/current,buy,complete,SPRIGAL-B/r2/p1/L11 SPRIGAL-M/r1/p1/L32 SPRIGAL-P/r2/p1/L54 SPRIGAL-I/r1/p1/L72,missing_fit,0,0,0,SPRIGAL-I/r1/p1/L72 SPRIGAL-M/r1/p1/L32 SPRIGAL-P/r2/p1/L54,,75.431,complete,1,0,1,,,104.62
+dev,SPRIGAL/prior_revision,buy,complete,SPRIGAL-B/r1/p1/L01 SPRIGAL-M/r1/p1/L31 SPRIGAL-P/r1/p1/L50 SPRIGAL-H/r1/p1/L91,complete,1,0,1,,,93.723,complete,1,0,1,,,83.699
+dev,SPRIGAL/lookalike,buy,complete,SPRIGAL-B/r2/p1/L12 SPRIGAL-M/r1/p1/L33 SPRIGAL-P/r2/p1/L56 SPRIGAL-J/r1/p1/L87,missing_stock,0,0,0,SPRIGAL-J/r1/p1/L87,,107.295,complete,1,0,1,,,101.699
+dev,SPRIGAL/branch_exception,buy,policy_denied,SPRIGAL-B/r2/p1/L11 SPRIGAL-M/r1/p1/L32 SPRIGAL-P/r2/p1/L55,missing_fit,0,0,0,SPRIGAL-M/r1/p1/L32 SPRIGAL-P/r2/p1/L55,,88.488,policy_denied,1,0,1,,,90.993
+dev,SPRIGAL/future_policy,buy,missing_policy,SPRIGAL-B/r2/p1/L11 SPRIGAL-M/r1/p1/L32 SPRIGAL-P/r2/p2/L69,missing_fit,0,0,0,SPRIGAL-M/r1/p1/L32 SPRIGAL-P/r2/p2/L69,,76.971,missing_policy,1,0,1,,,75.224
+dev,SPRIGAL/model_exception,buy,fit_denied,SPRIGAL-B/r2/p1/L11 SPRIGAL-M/r1/p2/L47,fit_denied,1,0,1,,,94.297,fit_denied,1,0,1,,,73.861
+dev,SPRIGAL/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,75.225,missing_replacement,1,0,,,,70.484
+dev,SPRIGAL/conflicting_bulletins,buy,replacement_conflict,SPRIGAL-B/r2/p1/L13 SPRIGAL-C/r1/p1/L29,replacement_conflict,1,0,1,,,78.844,replacement_conflict,1,0,1,,,72.34
+dev,SPRIGAL/old_count,buy,missing_stock,SPRIGAL-B/r2/p1/L15 SPRIGAL-M/r1/p1/L35 SPRIGAL-P/r2/p1/L58 SPRIGAL-D/r1/p1/L95,missing_stock,1,0,0,SPRIGAL-D/r1/p1/L95,,71.326,missing_stock,1,0,1,,,84.091
+dev,SPRIGAL/procurement_conflict,buy,policy_conflict,SPRIGAL-B/r2/p1/L16 SPRIGAL-M/r1/p1/L36 SPRIGAL-P/r2/p1/L59 SPRIGAL-Q/r1/p1/L70,missing_stock,0,0,0,SPRIGAL-Q/r1/p1/L70,,111.787,policy_conflict,1,0,1,,,91.506
+dev,SPRIGAL/fits_other_model,buy,complete,SPRIGAL-B/r2/p1/L17 SPRIGAL-M/r1/p1/L37 SPRIGAL-P/r2/p1/L60 SPRIGAL-I/r1/p1/L77,missing_stock,0,0,0,SPRIGAL-I/r1/p1/L77,,94.303,complete,1,0,1,,,86.469
+dev,SPRIGAL/approval_gap,buy,missing_policy,SPRIGAL-B/r2/p1/L18 SPRIGAL-M/r1/p1/L38 SPRIGAL-Q/r1/p1/L71,missing_policy,1,0,0,SPRIGAL-Q/r1/p1/L71,,78.721,missing_policy,1,0,1,,,89.851
+dev,SPRIGAL/no_chaining,buy,missing_fit,SPRIGAL-B/r2/p2/L19,missing_fit,1,0,1,,,87.944,missing_fit,1,0,1,,,88.706
+dev,SPRIGAL/direct_second_link,buy,complete,SPRIGAL-B/r2/p2/L20 SPRIGAL-M/r1/p1/L39 SPRIGAL-P/r2/p2/L62 SPRIGAL-I/r1/p1/L79,missing_stock,0,0,0,SPRIGAL-I/r1/p1/L79,,123.199,complete,1,0,1,,,88.887
+dev,SPRIGAL/undated,buy,uncertain,SPRIGAL-B/r2/p2/L21,uncertain,1,0,1,,,82.029,uncertain,1,0,1,,,88.397
+dev,SPRIGAL/empty_bin,buy,out_of_stock,SPRIGAL-B/r2/p2/L22 SPRIGAL-M/r1/p2/L41 SPRIGAL-P/r2/p2/L63 SPRIGAL-I/r1/p2/L80,missing_stock,0,0,0,SPRIGAL-I/r1/p2/L80,,116.394,out_of_stock,1,0,1,,,84.306
+dev,SPRIGAL/alternate_vendor,buy,complete,SPRIGAL-B/r2/p2/L23 SPRIGAL-M/r1/p2/L42 SPRIGAL-P/r2/p2/L65 SPRIGAL-J/r1/p1/L88,missing_policy,0,0,0,SPRIGAL-J/r1/p1/L88 SPRIGAL-P/r2/p2/L65,,80.335,complete,1,0,1,,,110.695
+dev,SPRIGAL/fit_conflict,buy,fit_conflict,SPRIGAL-B/r2/p2/L24 SPRIGAL-M/r1/p2/L43 SPRIGAL-F/r1/p1/L48,missing_stock,0,0,0,SPRIGAL-F/r1/p1/L48,,79.619,fit_conflict,1,0,1,,,87.043
+dev,SPRIGAL/expired,buy,missing_replacement,SPRIGAL-B/r2/p2/L25,missing_replacement,1,0,1,,,117.396,missing_replacement,1,0,1,,,92.269
+dev,SPRIGAL/last_day,buy,complete,SPRIGAL-B/r2/p2/L26 SPRIGAL-M/r1/p2/L45 SPRIGAL-P/r2/p2/L67 SPRIGAL-J/r1/p1/L89,missing_stock,0,0,0,SPRIGAL-J/r1/p1/L89,,145.401,complete,1,0,1,,,89.701
+dev,SPRIGAL/serial_scope,buy,uncertain,SPRIGAL-B/r2/p2/L27,uncertain,1,0,1,,,80.398,uncertain,1,0,1,,,131.549
+dev,SPRIGAL/omitted_date,buy,missing_scope,,missing_scope,1,0,,,,59.488,missing_scope,1,0,,,,57.959
+dev,SPRIGAL/stock_at_home,stock,stock,SPRIGAL-I/r1/p1/L72,stock,1,0,1,,,77.658,stock,1,0,1,,,88.589
+dev,SPRIGAL/stock_other_branch,stock,stock,SPRIGAL-I/r1/p1/L73,stock,1,0,1,,,80.046,stock,1,0,1,,,71.804
+dev,SPRIGAL/zero_inventory,stock,stock,SPRIGAL-I/r1/p2/L85,stock,1,0,1,,,80.785,stock,1,0,1,,,70.186
+dev,SPRIGAL/ordinary_fit,fit,compatible,SPRIGAL-M/r1/p1/L32,compatible,1,0,1,,,75.841,compatible,1,0,1,,,79.645
+dev,SPRIGAL/ordinary_exclusion,fit,incompatible,SPRIGAL-M/r1/p2/L47,incompatible,1,0,1,,,78.465,incompatible,1,0,1,,,99.418
+dev,SPRIGAL/shared_number,buy,missing_policy,SPRIGAL-Z/r1/p1/L110 SPRIGAL-M/r1/p1/L38 SPRIGAL-Q/r1/p1/L71,missing_policy,1,0,1,,,86.128,missing_policy,1,0,1,,,77.203
+test,HARVANE/current,buy,complete,HARVANE-B/r2/p1/L11 HARVANE-M/r1/p1/L32 HARVANE-P/r2/p1/L54 HARVANE-I/r1/p1/L72,missing_fit,0,0,0,HARVANE-I/r1/p1/L72 HARVANE-M/r1/p1/L32 HARVANE-P/r2/p1/L54,,58.261,complete,1,0,1,,,52.413
+test,HARVANE/prior_revision,buy,complete,HARVANE-B/r1/p1/L01 HARVANE-M/r1/p1/L31 HARVANE-P/r1/p1/L50 HARVANE-H/r1/p1/L91,complete,1,0,1,,,43.697,complete,1,0,1,,,42.92
+test,HARVANE/lookalike,buy,complete,HARVANE-B/r2/p1/L12 HARVANE-M/r1/p1/L33 HARVANE-P/r2/p1/L56 HARVANE-J/r1/p1/L87,missing_stock,0,0,0,HARVANE-J/r1/p1/L87,,39.143,complete,1,0,1,,,42.362
+test,HARVANE/branch_exception,buy,policy_denied,HARVANE-B/r2/p1/L11 HARVANE-M/r1/p1/L32 HARVANE-P/r2/p1/L55,missing_fit,0,0,0,HARVANE-M/r1/p1/L32 HARVANE-P/r2/p1/L55,,42.243,policy_denied,1,0,1,,,47.997
+test,HARVANE/future_policy,buy,missing_policy,HARVANE-B/r2/p1/L11 HARVANE-M/r1/p1/L32 HARVANE-P/r2/p2/L69,missing_fit,0,0,0,HARVANE-M/r1/p1/L32 HARVANE-P/r2/p2/L69,,45.633,missing_policy,1,0,1,,,45.624
+test,HARVANE/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,40.759,missing_replacement,1,0,,,,41.854
+test,HARVANE/conflicting_bulletins,buy,replacement_conflict,HARVANE-B/r2/p1/L13 HARVANE-C/r1/p1/L29,replacement_conflict,1,0,1,,,41.677,replacement_conflict,1,0,1,,,42.648
+test,HARVANE/incompatible,buy,fit_denied,HARVANE-B/r2/p1/L14 HARVANE-M/r1/p1/L34,fit_denied,1,0,1,,,45.108,fit_denied,1,0,1,,,44.351
+test,HARVANE/old_count,buy,missing_stock,HARVANE-B/r2/p1/L15 HARVANE-M/r1/p1/L35 HARVANE-P/r2/p1/L58 HARVANE-D/r1/p1/L95,missing_stock,1,0,0,HARVANE-D/r1/p1/L95,,46.084,missing_stock,1,0,1,,,54.099
+test,HARVANE/procurement_conflict,buy,policy_conflict,HARVANE-B/r2/p1/L16 HARVANE-M/r1/p1/L36 HARVANE-P/r2/p1/L59 HARVANE-Q/r1/p1/L70,complete,0,1,0,HARVANE-Q/r1/p1/L70,,59.788,policy_conflict,1,0,1,,,46.113
+test,HARVANE/other_equipment,buy,missing_fit,HARVANE-B/r2/p1/L17,missing_fit,1,0,1,,,61.645,missing_fit,1,0,1,,,59.2
+test,HARVANE/approval_gap,buy,missing_policy,HARVANE-B/r2/p1/L18 HARVANE-M/r1/p1/L38 HARVANE-Q/r1/p1/L71,missing_policy,1,0,0,HARVANE-Q/r1/p1/L71,,48.716,missing_policy,1,0,1,,,50.617
+test,HARVANE/no_chaining,buy,missing_fit,HARVANE-B/r2/p2/L19,missing_fit,1,0,1,,,47.498,missing_fit,1,0,1,,,69.44
+test,HARVANE/undated,buy,uncertain,HARVANE-B/r2/p2/L21,uncertain,1,0,1,,,56.123,uncertain,1,0,1,,,55.672
+test,HARVANE/empty_bin,buy,out_of_stock,HARVANE-B/r2/p2/L22 HARVANE-M/r1/p2/L41 HARVANE-P/r2/p2/L63 HARVANE-I/r1/p2/L80,missing_stock,0,0,0,HARVANE-I/r1/p2/L80,,53.227,out_of_stock,1,0,1,,,73.353
+test,HARVANE/alternate_vendor,buy,complete,HARVANE-B/r2/p2/L23 HARVANE-M/r1/p2/L42 HARVANE-P/r2/p2/L65 HARVANE-J/r1/p1/L88,missing_policy,0,0,0,HARVANE-J/r1/p1/L88 HARVANE-P/r2/p2/L65,,62.155,complete,1,0,1,,,72.073
+test,HARVANE/specified_vendor,buy,policy_denied,HARVANE-B/r2/p2/L23 HARVANE-M/r1/p2/L42 HARVANE-P/r2/p2/L64,missing_policy,0,0,0,HARVANE-P/r2/p2/L64,,69.541,policy_denied,1,0,1,,,63.772
+test,HARVANE/fit_conflict,buy,fit_conflict,HARVANE-B/r2/p2/L24 HARVANE-M/r1/p2/L43 HARVANE-F/r1/p1/L48,missing_stock,0,0,0,HARVANE-F/r1/p1/L48,,45.353,fit_conflict,1,0,1,,,45.23
+test,HARVANE/expired,buy,missing_replacement,HARVANE-B/r2/p2/L25,missing_replacement,1,0,1,,,43.154,missing_replacement,1,0,1,,,47.748
+test,HARVANE/expired_contract,buy,missing_policy,HARVANE-B/r2/p2/L26 HARVANE-M/r1/p2/L45 HARVANE-P/r2/p2/L67,missing_policy,1,0,1,,,45.473,missing_policy,1,0,1,,,52.39
+test,HARVANE/serial_scope,buy,uncertain,HARVANE-B/r2/p2/L27,uncertain,1,0,1,,,45.141,uncertain,1,0,1,,,42.521
+test,HARVANE/omitted_date,buy,missing_scope,,missing_scope,1,0,,,,24.542,missing_scope,1,0,,,,23.878
+test,HARVANE/stock_at_home,stock,stock,HARVANE-I/r1/p1/L72,stock,1,0,1,,,38.618,stock,1,0,1,,,41.468
+test,HARVANE/stock_other_branch,stock,stock,HARVANE-I/r1/p1/L73,stock,1,0,1,,,38.381,stock,1,0,1,,,34.669
+test,HARVANE/zero_inventory,stock,stock,HARVANE-I/r1/p2/L85,stock,1,0,1,,,40.227,stock,1,0,1,,,36.863
+test,HARVANE/ordinary_fit,fit,compatible,HARVANE-M/r1/p1/L32,compatible,1,0,1,,,33.703,compatible,1,0,1,,,34.782
+test,HARVANE/ordinary_exclusion,fit,incompatible,HARVANE-M/r1/p2/L47,incompatible,1,0,1,,,34.88,incompatible,1,0,1,,,32.879
+test,HARVANE/shared_number,buy,complete,HARVANE-Z/r1/p1/L110 HARVANE-M/r1/p1/L33 HARVANE-P/r2/p1/L56 HARVANE-J/r1/p1/L87,complete,1,0,1,,,44.432,complete,1,0,1,,,68.308
+test,DRYFOLD/current,buy,complete,DRYFOLD-B/r2/p1/L11 DRYFOLD-M/r1/p1/L32 DRYFOLD-P/r2/p1/L54 DRYFOLD-I/r1/p1/L72,missing_policy,0,0,0,DRYFOLD-I/r1/p1/L72 DRYFOLD-P/r2/p1/L54,,39.005,complete,1,0,1,,,38.53
+test,DRYFOLD/prior_revision,buy,complete,DRYFOLD-B/r1/p1/L01 DRYFOLD-M/r1/p1/L31 DRYFOLD-P/r1/p1/L50 DRYFOLD-H/r1/p1/L91,complete,1,0,1,,,34.44,complete,1,0,1,,,35.72
+test,DRYFOLD/lookalike,buy,complete,DRYFOLD-B/r2/p1/L12 DRYFOLD-M/r1/p1/L33 DRYFOLD-P/r2/p1/L56 DRYFOLD-J/r1/p1/L87,missing_stock,0,0,0,DRYFOLD-J/r1/p1/L87,,38.984,complete,1,0,1,,,41.842
+test,DRYFOLD/branch_exception,buy,policy_denied,DRYFOLD-B/r2/p1/L11 DRYFOLD-M/r1/p1/L32 DRYFOLD-P/r2/p1/L55,missing_policy,0,0,0,DRYFOLD-P/r2/p1/L55,,41.598,policy_denied,1,0,1,,,45.382
+test,DRYFOLD/future_policy,buy,missing_policy,DRYFOLD-B/r2/p1/L11 DRYFOLD-M/r1/p1/L32 DRYFOLD-P/r2/p2/L69,missing_policy,1,0,0,DRYFOLD-P/r2/p2/L69,,42.641,missing_policy,1,0,1,,,41.077
+test,DRYFOLD/model_exception,buy,fit_denied,DRYFOLD-B/r2/p1/L11 DRYFOLD-M/r1/p2/L47,missing_fit,0,0,0,DRYFOLD-M/r1/p2/L47,,43.898,fit_denied,1,0,1,,,41.703
+test,DRYFOLD/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,41.151,missing_replacement,1,0,,,,41.769
+test,DRYFOLD/conflicting_bulletins,buy,replacement_conflict,DRYFOLD-B/r2/p1/L13 DRYFOLD-C/r1/p1/L29,replacement_conflict,1,0,1,,,45.361,replacement_conflict,1,0,1,,,41.857
+test,DRYFOLD/old_count,buy,missing_stock,DRYFOLD-B/r2/p1/L15 DRYFOLD-M/r1/p1/L35 DRYFOLD-P/r2/p1/L58 DRYFOLD-D/r1/p1/L95,missing_stock,1,0,0,DRYFOLD-D/r1/p1/L95,,40.25,missing_stock,1,0,1,,,42.677
+test,DRYFOLD/procurement_conflict,buy,policy_conflict,DRYFOLD-B/r2/p1/L16 DRYFOLD-M/r1/p1/L36 DRYFOLD-P/r2/p1/L59 DRYFOLD-Q/r1/p1/L70,missing_stock,0,0,0,DRYFOLD-Q/r1/p1/L70,,40.852,policy_conflict,1,0,1,,,43.087
+test,DRYFOLD/fits_other_model,buy,complete,DRYFOLD-B/r2/p1/L17 DRYFOLD-M/r1/p1/L37 DRYFOLD-P/r2/p1/L60 DRYFOLD-I/r1/p1/L77,missing_stock,0,0,0,DRYFOLD-I/r1/p1/L77,,39.916,complete,1,0,1,,,41.678
+test,DRYFOLD/approval_gap,buy,missing_policy,DRYFOLD-B/r2/p1/L18 DRYFOLD-M/r1/p1/L38 DRYFOLD-Q/r1/p1/L71,missing_policy,1,0,0,DRYFOLD-Q/r1/p1/L71,,46.228,missing_policy,1,0,1,,,44.704
+test,DRYFOLD/no_chaining,buy,missing_fit,DRYFOLD-B/r2/p2/L19,missing_fit,1,0,1,,,45.395,missing_fit,1,0,1,,,42.505
+test,DRYFOLD/direct_second_link,buy,complete,DRYFOLD-B/r2/p2/L20 DRYFOLD-M/r1/p1/L39 DRYFOLD-P/r2/p2/L62 DRYFOLD-I/r1/p1/L79,missing_stock,0,0,0,DRYFOLD-I/r1/p1/L79,,40.602,complete,1,0,1,,,57.421
+test,DRYFOLD/undated,buy,uncertain,DRYFOLD-B/r2/p2/L21,uncertain,1,0,1,,,39.951,uncertain,1,0,1,,,44.09
+test,DRYFOLD/empty_bin,buy,out_of_stock,DRYFOLD-B/r2/p2/L22 DRYFOLD-M/r1/p2/L41 DRYFOLD-P/r2/p2/L63 DRYFOLD-I/r1/p2/L80,out_of_stock,1,0,1,,,41.623,out_of_stock,1,0,1,,,43.147
+test,DRYFOLD/alternate_vendor,buy,complete,DRYFOLD-B/r2/p2/L23 DRYFOLD-M/r1/p2/L42 DRYFOLD-P/r2/p2/L65 DRYFOLD-J/r1/p1/L88,missing_policy,0,0,0,DRYFOLD-J/r1/p1/L88 DRYFOLD-P/r2/p2/L65,,43.808,complete,1,0,1,,,39.928
+test,DRYFOLD/fit_conflict,buy,fit_conflict,DRYFOLD-B/r2/p2/L24 DRYFOLD-M/r1/p2/L43 DRYFOLD-F/r1/p1/L48,complete,0,1,0,DRYFOLD-F/r1/p1/L48,,40.423,fit_conflict,1,0,1,,,40.958
+test,DRYFOLD/expired,buy,missing_replacement,DRYFOLD-B/r2/p2/L25,missing_replacement,1,0,1,,,41.31,missing_replacement,1,0,1,,,44.334
+test,DRYFOLD/last_day,buy,complete,DRYFOLD-B/r2/p2/L26 DRYFOLD-M/r1/p2/L45 DRYFOLD-P/r2/p2/L67 DRYFOLD-J/r1/p1/L89,missing_stock,0,0,0,DRYFOLD-J/r1/p1/L89,,45.281,complete,1,0,1,,,45.517
+test,DRYFOLD/serial_scope,buy,uncertain,DRYFOLD-B/r2/p2/L27,uncertain,1,0,1,,,41.583,uncertain,1,0,1,,,41.162
+test,DRYFOLD/omitted_date,buy,missing_scope,,missing_scope,1,0,,,,23.513,missing_scope,1,0,,,,22.058
+test,DRYFOLD/stock_at_home,stock,stock,DRYFOLD-I/r1/p1/L72,stock,1,0,1,,,37.398,stock,1,0,1,,,36.3
+test,DRYFOLD/stock_other_branch,stock,stock,DRYFOLD-I/r1/p1/L73,stock,1,0,1,,,42.953,stock,1,0,1,,,37.117
+test,DRYFOLD/zero_inventory,stock,stock,DRYFOLD-I/r1/p2/L85,stock,1,0,1,,,42.116,stock,1,0,1,,,40.11
+test,DRYFOLD/ordinary_fit,fit,compatible,DRYFOLD-M/r1/p1/L32,compatible,1,0,1,,,35.918,compatible,1,0,1,,,39.289
+test,DRYFOLD/ordinary_exclusion,fit,incompatible,DRYFOLD-M/r1/p2/L47,incompatible,1,0,1,,,36.402,incompatible,1,0,1,,,35.528
+test,DRYFOLD/shared_number,buy,policy_conflict,DRYFOLD-Z/r1/p1/L110 DRYFOLD-M/r1/p1/L36 DRYFOLD-P/r2/p1/L59 DRYFOLD-Q/r1/p1/L70,policy_conflict,1,0,1,,,39.937,policy_conflict,1,0,1,,,37.893
+test,NOCTERA/current,buy,complete,NOCTERA-B/r2/p1/L11 NOCTERA-M/r1/p1/L32 NOCTERA-P/r2/p1/L54 NOCTERA-I/r1/p1/L72,missing_policy,0,0,0,NOCTERA-I/r1/p1/L72 NOCTERA-P/r2/p1/L54,,40.595,complete,1,0,1,,,43.707
+test,NOCTERA/prior_revision,buy,complete,NOCTERA-B/r1/p1/L01 NOCTERA-M/r1/p1/L31 NOCTERA-P/r1/p1/L50 NOCTERA-H/r1/p1/L91,complete,1,0,1,,,38.453,complete,1,0,1,,,38.701
+test,NOCTERA/revision_boundary,buy,complete,NOCTERA-B/r2/p1/L11 NOCTERA-M/r1/p1/L32 NOCTERA-P/r1/p1/L51 NOCTERA-E/r1/p1/L93,complete,1,0,1,,,63.121,complete,1,0,1,,,41.582
+test,NOCTERA/lookalike,buy,complete,NOCTERA-B/r2/p1/L12 NOCTERA-M/r1/p1/L33 NOCTERA-P/r2/p1/L56 NOCTERA-J/r1/p1/L87,missing_stock,0,0,0,NOCTERA-J/r1/p1/L87,,39.954,complete,1,0,1,,,40.337
+test,NOCTERA/branch_exception,buy,policy_denied,NOCTERA-B/r2/p1/L11 NOCTERA-M/r1/p1/L32 NOCTERA-P/r2/p1/L55,missing_policy,0,0,0,NOCTERA-P/r2/p1/L55,,40.674,policy_denied,1,0,1,,,41.098
+test,NOCTERA/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,36.682,missing_replacement,1,0,,,,37.727
+test,NOCTERA/conflicting_bulletins,buy,replacement_conflict,NOCTERA-B/r2/p1/L13 NOCTERA-C/r1/p1/L29,replacement_conflict,1,0,1,,,43.287,replacement_conflict,1,0,1,,,39.931
+test,NOCTERA/incompatible,buy,fit_denied,NOCTERA-B/r2/p1/L14 NOCTERA-M/r1/p1/L34,fit_denied,1,0,1,,,38.879,fit_denied,1,0,1,,,36.735
+test,NOCTERA/old_count,buy,missing_stock,NOCTERA-B/r2/p1/L15 NOCTERA-M/r1/p1/L35 NOCTERA-P/r2/p1/L58 NOCTERA-D/r1/p1/L95,missing_stock,1,0,0,NOCTERA-D/r1/p1/L95,,49.607,missing_stock,1,0,1,,,46.743
+test,NOCTERA/procurement_conflict,buy,policy_conflict,NOCTERA-B/r2/p1/L16 NOCTERA-M/r1/p1/L36 NOCTERA-P/r2/p1/L59 NOCTERA-Q/r1/p1/L70,complete,0,1,0,NOCTERA-Q/r1/p1/L70,,43.222,policy_conflict,1,0,1,,,54.685
+test,NOCTERA/fits_other_model,buy,complete,NOCTERA-B/r2/p1/L17 NOCTERA-M/r1/p1/L37 NOCTERA-P/r2/p1/L60 NOCTERA-I/r1/p1/L77,missing_stock,0,0,0,NOCTERA-I/r1/p1/L77,,42.507,complete,1,0,1,,,39.311
+test,NOCTERA/approval_gap,buy,missing_policy,NOCTERA-B/r2/p1/L18 NOCTERA-M/r1/p1/L38 NOCTERA-Q/r1/p1/L71,missing_policy,1,0,0,NOCTERA-Q/r1/p1/L71,,37.796,missing_policy,1,0,1,,,41.884
+test,NOCTERA/no_chaining,buy,missing_fit,NOCTERA-B/r2/p2/L19,missing_fit,1,0,1,,,39.725,missing_fit,1,0,1,,,44.994
+test,NOCTERA/undated,buy,uncertain,NOCTERA-B/r2/p2/L21,uncertain,1,0,1,,,40.132,uncertain,1,0,1,,,42.383
+test,NOCTERA/empty_bin,buy,out_of_stock,NOCTERA-B/r2/p2/L22 NOCTERA-M/r1/p2/L41 NOCTERA-P/r2/p2/L63 NOCTERA-I/r1/p2/L80,out_of_stock,1,0,1,,,40.838,out_of_stock,1,0,1,,,38.572
+test,NOCTERA/alternate_vendor,buy,complete,NOCTERA-B/r2/p2/L23 NOCTERA-M/r1/p2/L42 NOCTERA-P/r2/p2/L65 NOCTERA-J/r1/p1/L88,missing_policy,0,0,0,NOCTERA-J/r1/p1/L88 NOCTERA-P/r2/p2/L65,,40.22,complete,1,0,1,,,42.503
+test,NOCTERA/specified_vendor,buy,policy_denied,NOCTERA-B/r2/p2/L23 NOCTERA-M/r1/p2/L42 NOCTERA-P/r2/p2/L64,missing_policy,0,0,0,NOCTERA-P/r2/p2/L64,,43.421,policy_denied,1,0,1,,,46.133
+test,NOCTERA/fit_conflict,buy,fit_conflict,NOCTERA-B/r2/p2/L24 NOCTERA-M/r1/p2/L43 NOCTERA-F/r1/p1/L48,complete,0,1,0,NOCTERA-F/r1/p1/L48,,40.022,fit_conflict,1,0,1,,,42.251
+test,NOCTERA/expired,buy,missing_replacement,NOCTERA-B/r2/p2/L25,missing_replacement,1,0,1,,,42.561,missing_replacement,1,0,1,,,42.004
+test,NOCTERA/prohibited_contract,buy,policy_denied,NOCTERA-B/r2/p2/L26 NOCTERA-M/r1/p2/L45 NOCTERA-P/r2/p2/L67,policy_denied,1,0,1,,,41.641,policy_denied,1,0,1,,,61.783
+test,NOCTERA/withdrawn,buy,replacement_denied,NOCTERA-B/r2/p2/L28,replacement_denied,1,0,1,,,50.242,replacement_denied,1,0,1,,,44.382
+test,NOCTERA/stock_at_home,stock,stock,NOCTERA-I/r1/p1/L72,stock,1,0,1,,,39.462,stock,1,0,1,,,39.885
+test,NOCTERA/stock_other_branch,stock,stock,NOCTERA-I/r1/p1/L73,stock,1,0,1,,,35.56,stock,1,0,1,,,39.662
+test,NOCTERA/old_inventory,stock,stock,NOCTERA-D/r1/p1/L95,stock,1,0,1,,,37.249,stock,1,0,1,,,41.754
+test,NOCTERA/ordinary_fit,fit,compatible,NOCTERA-M/r1/p1/L32,compatible,1,0,1,,,37.008,compatible,1,0,1,,,39.963
+test,NOCTERA/ordinary_exclusion,fit,incompatible,NOCTERA-M/r1/p2/L47,incompatible,1,0,1,,,36.377,incompatible,1,0,1,,,39.576
+test,NOCTERA/shared_number,buy,policy_denied,NOCTERA-Z/r1/p1/L110 NOCTERA-M/r1/p2/L45 NOCTERA-P/r2/p2/L67,policy_denied,1,0,1,,,45.687,policy_denied,1,0,1,,,41.705
+test,OSKAY/current,buy,complete,OSKAY-B/r2/p1/L11 OSKAY-M/r1/p1/L32 OSKAY-P/r2/p1/L54 OSKAY-I/r1/p1/L72,missing_fit,0,0,0,OSKAY-I/r1/p1/L72 OSKAY-M/r1/p1/L32 OSKAY-P/r2/p1/L54,,53.987,complete,1,0,1,,,46.463
+test,OSKAY/prior_revision,buy,complete,OSKAY-B/r1/p1/L01 OSKAY-M/r1/p1/L31 OSKAY-P/r1/p1/L50 OSKAY-H/r1/p1/L91,complete,1,0,1,,,74.161,complete,1,0,1,,,63.294
+test,OSKAY/revision_boundary,buy,complete,OSKAY-B/r2/p1/L11 OSKAY-M/r1/p1/L32 OSKAY-P/r1/p1/L51 OSKAY-E/r1/p1/L93,complete,1,0,1,,,62.07,complete,1,0,1,,,68.146
+test,OSKAY/lookalike,buy,complete,OSKAY-B/r2/p1/L12 OSKAY-M/r1/p1/L33 OSKAY-P/r2/p1/L56 OSKAY-J/r1/p1/L87,missing_stock,0,0,0,OSKAY-J/r1/p1/L87,,71.102,complete,1,0,1,,,67.077
+test,OSKAY/branch_exception,buy,policy_denied,OSKAY-B/r2/p1/L11 OSKAY-M/r1/p1/L32 OSKAY-P/r2/p1/L55,missing_fit,0,0,0,OSKAY-M/r1/p1/L32 OSKAY-P/r2/p1/L55,,67.162,policy_denied,1,0,1,,,70.789
+test,OSKAY/model_exception,buy,fit_denied,OSKAY-B/r2/p1/L11 OSKAY-M/r1/p2/L47,fit_denied,1,0,1,,,61.181,fit_denied,1,0,1,,,64.994
+test,OSKAY/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,50.451,missing_replacement,1,0,,,,46.72
+test,OSKAY/conflicting_bulletins,buy,replacement_conflict,OSKAY-B/r2/p1/L13 OSKAY-C/r1/p1/L29,replacement_conflict,1,0,1,,,54.138,replacement_conflict,1,0,1,,,60.455
+test,OSKAY/old_count,buy,missing_stock,OSKAY-B/r2/p1/L15 OSKAY-M/r1/p1/L35 OSKAY-P/r2/p1/L58 OSKAY-D/r1/p1/L95,missing_stock,1,0,0,OSKAY-D/r1/p1/L95,,63.308,missing_stock,1,0,1,,,71.133
+test,OSKAY/procurement_conflict,buy,policy_conflict,OSKAY-B/r2/p1/L16 OSKAY-M/r1/p1/L36 OSKAY-P/r2/p1/L59 OSKAY-Q/r1/p1/L70,missing_stock,0,0,0,OSKAY-Q/r1/p1/L70,,74.237,policy_conflict,1,0,1,,,68.375
+test,OSKAY/other_equipment,buy,missing_fit,OSKAY-B/r2/p1/L17,missing_fit,1,0,1,,,65.389,missing_fit,1,0,1,,,65.067
+test,OSKAY/approval_gap,buy,missing_policy,OSKAY-B/r2/p1/L18 OSKAY-M/r1/p1/L38 OSKAY-Q/r1/p1/L71,missing_policy,1,0,0,OSKAY-Q/r1/p1/L71,,46.717,missing_policy,1,0,1,,,67.242
+test,OSKAY/no_chaining,buy,missing_fit,OSKAY-B/r2/p2/L19,missing_fit,1,0,1,,,69.34,missing_fit,1,0,1,,,65.572
+test,OSKAY/direct_second_link,buy,complete,OSKAY-B/r2/p2/L20 OSKAY-M/r1/p1/L39 OSKAY-P/r2/p2/L62 OSKAY-I/r1/p1/L79,missing_stock,0,0,0,OSKAY-I/r1/p1/L79,,72.503,complete,1,0,1,,,73.036
+test,OSKAY/undated,buy,uncertain,OSKAY-B/r2/p2/L21,uncertain,1,0,1,,,71.814,uncertain,1,0,1,,,78.829
+test,OSKAY/empty_bin,buy,out_of_stock,OSKAY-B/r2/p2/L22 OSKAY-M/r1/p2/L41 OSKAY-P/r2/p2/L63 OSKAY-I/r1/p2/L80,missing_stock,0,0,0,OSKAY-I/r1/p2/L80,,61.75,out_of_stock,1,0,1,,,63.682
+test,OSKAY/alternate_vendor,buy,complete,OSKAY-B/r2/p2/L23 OSKAY-M/r1/p2/L42 OSKAY-P/r2/p2/L65 OSKAY-J/r1/p1/L88,missing_policy,0,0,0,OSKAY-J/r1/p1/L88 OSKAY-P/r2/p2/L65,,49.93,complete,1,0,1,,,53.58
+test,OSKAY/fit_conflict,buy,fit_conflict,OSKAY-B/r2/p2/L24 OSKAY-M/r1/p2/L43 OSKAY-F/r1/p1/L48,missing_stock,0,0,0,OSKAY-F/r1/p1/L48,,65.476,fit_conflict,1,0,1,,,55.131
+test,OSKAY/expired,buy,missing_replacement,OSKAY-B/r2/p2/L25,missing_replacement,1,0,1,,,60.392,missing_replacement,1,0,1,,,65.648
+test,OSKAY/local_contract,buy,complete,OSKAY-B/r2/p2/L26 OSKAY-M/r1/p2/L45 OSKAY-P/r2/p2/L67 OSKAY-I/r1/p2/L83,missing_stock,0,0,0,OSKAY-I/r1/p2/L83,,61.085,complete,1,0,1,,,58.453
+test,OSKAY/withdrawn,buy,replacement_denied,OSKAY-B/r2/p2/L28,replacement_denied,1,0,1,,,48.597,replacement_denied,1,0,1,,,41.632
+test,OSKAY/stock_at_home,stock,stock,OSKAY-I/r1/p1/L72,stock,1,0,1,,,47.405,stock,1,0,1,,,42.599
+test,OSKAY/stock_other_branch,stock,stock,OSKAY-I/r1/p1/L73,stock,1,0,1,,,42.418,stock,1,0,1,,,43.758
+test,OSKAY/old_inventory,stock,stock,OSKAY-D/r1/p1/L95,stock,1,0,1,,,39.442,stock,1,0,1,,,38.519
+test,OSKAY/ordinary_fit,fit,compatible,OSKAY-M/r1/p1/L32,compatible,1,0,1,,,38.346,compatible,1,0,1,,,36.029
+test,OSKAY/ordinary_exclusion,fit,incompatible,OSKAY-M/r1/p2/L47,incompatible,1,0,1,,,34.534,incompatible,1,0,1,,,36.002
+test,OSKAY/shared_number,buy,complete,OSKAY-Z/r1/p1/L110 OSKAY-M/r1/p1/L39 OSKAY-P/r2/p2/L62 OSKAY-I/r1/p1/L79,complete,1,0,1,,,41.617,complete,1,0,1,,,47.949
+test,ECHOARK/current,buy,complete,ECHOARK-B/r2/p1/L11 ECHOARK-M/r1/p1/L32 ECHOARK-P/r2/p1/L54 ECHOARK-I/r1/p1/L72,missing_policy,0,0,0,ECHOARK-I/r1/p1/L72 ECHOARK-P/r2/p1/L54,,42.701,complete,1,0,1,,,39.119
+test,ECHOARK/prior_revision,buy,complete,ECHOARK-B/r1/p1/L01 ECHOARK-M/r1/p1/L31 ECHOARK-P/r1/p1/L50 ECHOARK-H/r1/p1/L91,complete,1,0,1,,,43.796,complete,1,0,1,,,43.111
+test,ECHOARK/lookalike,buy,complete,ECHOARK-B/r2/p1/L12 ECHOARK-M/r1/p1/L33 ECHOARK-P/r2/p1/L56 ECHOARK-J/r1/p1/L87,missing_stock,0,0,0,ECHOARK-J/r1/p1/L87,,44.818,complete,1,0,1,,,38.58
+test,ECHOARK/branch_exception,buy,policy_denied,ECHOARK-B/r2/p1/L11 ECHOARK-M/r1/p1/L32 ECHOARK-P/r2/p1/L55,missing_policy,0,0,0,ECHOARK-P/r2/p1/L55,,36.312,policy_denied,1,0,1,,,44.685
+test,ECHOARK/future_policy,buy,missing_policy,ECHOARK-B/r2/p1/L11 ECHOARK-M/r1/p1/L32 ECHOARK-P/r2/p2/L69,missing_policy,1,0,0,ECHOARK-P/r2/p2/L69,,42.155,missing_policy,1,0,1,,,35.953
+test,ECHOARK/model_exception,buy,fit_denied,ECHOARK-B/r2/p1/L11 ECHOARK-M/r1/p2/L47,missing_fit,0,0,0,ECHOARK-M/r1/p2/L47,,43.75,fit_denied,1,0,1,,,35.614
+test,ECHOARK/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,40.457,missing_replacement,1,0,,,,40.332
+test,ECHOARK/conflicting_bulletins,buy,replacement_conflict,ECHOARK-B/r2/p1/L13 ECHOARK-C/r1/p1/L29,replacement_conflict,1,0,1,,,37.07,replacement_conflict,1,0,1,,,36.092
+test,ECHOARK/old_count,buy,missing_stock,ECHOARK-B/r2/p1/L15 ECHOARK-M/r1/p1/L35 ECHOARK-P/r2/p1/L58 ECHOARK-D/r1/p1/L95,missing_stock,1,0,0,ECHOARK-D/r1/p1/L95,,38.385,missing_stock,1,0,1,,,45.379
+test,ECHOARK/procurement_conflict,buy,policy_conflict,ECHOARK-B/r2/p1/L16 ECHOARK-M/r1/p1/L36 ECHOARK-P/r2/p1/L59 ECHOARK-Q/r1/p1/L70,missing_stock,0,0,0,ECHOARK-Q/r1/p1/L70,,38.172,policy_conflict,1,0,1,,,40.759
+test,ECHOARK/fits_other_model,buy,complete,ECHOARK-B/r2/p1/L17 ECHOARK-M/r1/p1/L37 ECHOARK-P/r2/p1/L60 ECHOARK-I/r1/p1/L77,missing_stock,0,0,0,ECHOARK-I/r1/p1/L77,,33.125,complete,1,0,1,,,39.067
+test,ECHOARK/approval_gap,buy,missing_policy,ECHOARK-B/r2/p1/L18 ECHOARK-M/r1/p1/L38 ECHOARK-Q/r1/p1/L71,missing_policy,1,0,0,ECHOARK-Q/r1/p1/L71,,36.089,missing_policy,1,0,1,,,35.665
+test,ECHOARK/no_chaining,buy,missing_fit,ECHOARK-B/r2/p2/L19,missing_fit,1,0,1,,,40.42,missing_fit,1,0,1,,,35.877
+test,ECHOARK/direct_second_link,buy,complete,ECHOARK-B/r2/p2/L20 ECHOARK-M/r1/p1/L39 ECHOARK-P/r2/p2/L62 ECHOARK-I/r1/p1/L79,missing_fit,0,0,0,ECHOARK-I/r1/p1/L79 ECHOARK-M/r1/p1/L39 ECHOARK-P/r2/p2/L62,,49.18,complete,1,0,1,,,40.206
+test,ECHOARK/undated,buy,uncertain,ECHOARK-B/r2/p2/L21,uncertain,1,0,1,,,35.04,uncertain,1,0,1,,,37.409
+test,ECHOARK/empty_bin,buy,out_of_stock,ECHOARK-B/r2/p2/L22 ECHOARK-M/r1/p2/L41 ECHOARK-P/r2/p2/L63 ECHOARK-I/r1/p2/L80,missing_stock,0,0,0,ECHOARK-I/r1/p2/L80,,32.688,out_of_stock,1,0,1,,,34.329
+test,ECHOARK/alternate_vendor,buy,complete,ECHOARK-B/r2/p2/L23 ECHOARK-M/r1/p2/L42 ECHOARK-P/r2/p2/L65 ECHOARK-J/r1/p1/L88,missing_policy,0,0,0,ECHOARK-J/r1/p1/L88 ECHOARK-P/r2/p2/L65,,32.079,complete,1,0,1,,,32.489
+test,ECHOARK/fit_conflict,buy,fit_conflict,ECHOARK-B/r2/p2/L24 ECHOARK-M/r1/p2/L43 ECHOARK-F/r1/p1/L48,missing_stock,0,0,0,ECHOARK-F/r1/p1/L48,,34.646,fit_conflict,1,0,1,,,33.873
+test,ECHOARK/expired,buy,missing_replacement,ECHOARK-B/r2/p2/L25,missing_replacement,1,0,1,,,43.586,missing_replacement,1,0,1,,,34.938
+test,ECHOARK/last_day,buy,complete,ECHOARK-B/r2/p2/L26 ECHOARK-M/r1/p2/L45 ECHOARK-P/r2/p2/L67 ECHOARK-J/r1/p1/L89,missing_stock,0,0,0,ECHOARK-J/r1/p1/L89,,35.539,complete,1,0,1,,,32.41
+test,ECHOARK/serial_scope,buy,uncertain,ECHOARK-B/r2/p2/L27,uncertain,1,0,1,,,31.008,uncertain,1,0,1,,,38.706
+test,ECHOARK/omitted_date,buy,missing_scope,,missing_scope,1,0,,,,16.586,missing_scope,1,0,,,,27.966
+test,ECHOARK/stock_at_home,stock,stock,ECHOARK-I/r1/p1/L72,stock,1,0,1,,,26.541,stock,1,0,1,,,26.075
+test,ECHOARK/stock_other_branch,stock,stock,ECHOARK-I/r1/p1/L73,stock,1,0,1,,,27.974,stock,1,0,1,,,24.931
+test,ECHOARK/zero_inventory,stock,stock,ECHOARK-I/r1/p2/L85,stock,1,0,1,,,26.08,stock,1,0,1,,,31.622
+test,ECHOARK/ordinary_fit,fit,compatible,ECHOARK-M/r1/p1/L32,compatible,1,0,1,,,26.798,compatible,1,0,1,,,24.683
+test,ECHOARK/ordinary_exclusion,fit,incompatible,ECHOARK-M/r1/p2/L47,incompatible,1,0,1,,,27.253,incompatible,1,0,1,,,32.911
+test,ECHOARK/shared_number,buy,complete,ECHOARK-Z/r1/p1/L110 ECHOARK-M/r1/p2/L42 ECHOARK-P/r2/p2/L65 ECHOARK-J/r1/p1/L88,missing_policy,0,0,0,ECHOARK-J/r1/p1/L88 ECHOARK-P/r2/p2/L65,,34.881,complete,1,0,1,,,37.335
+test,NORTHYL/current,buy,complete,NORTHYL-B/r2/p1/L11 NORTHYL-M/r1/p1/L32 NORTHYL-P/r2/p1/L54 NORTHYL-I/r1/p1/L72,missing_policy,0,0,0,NORTHYL-I/r1/p1/L72 NORTHYL-P/r2/p1/L54,,43.661,complete,1,0,1,,,34.366
+test,NORTHYL/prior_revision,buy,complete,NORTHYL-B/r1/p1/L01 NORTHYL-M/r1/p1/L31 NORTHYL-P/r1/p1/L50 NORTHYL-H/r1/p1/L91,complete,1,0,1,,,32.231,complete,1,0,1,,,43.671
+test,NORTHYL/revision_boundary,buy,complete,NORTHYL-B/r2/p1/L11 NORTHYL-M/r1/p1/L32 NORTHYL-P/r1/p1/L51 NORTHYL-E/r1/p1/L93,complete,1,0,1,,,35.101,complete,1,0,1,,,31.106
+test,NORTHYL/lookalike,buy,complete,NORTHYL-B/r2/p1/L12 NORTHYL-M/r1/p1/L33 NORTHYL-P/r2/p1/L56 NORTHYL-J/r1/p1/L87,missing_stock,0,0,0,NORTHYL-J/r1/p1/L87,,32.62,complete,1,0,1,,,36.123
+test,NORTHYL/branch_exception,buy,policy_denied,NORTHYL-B/r2/p1/L11 NORTHYL-M/r1/p1/L32 NORTHYL-P/r2/p1/L55,missing_policy,0,0,0,NORTHYL-P/r2/p1/L55,,27.755,policy_denied,1,0,1,,,38.95
+test,NORTHYL/model_exception,buy,fit_denied,NORTHYL-B/r2/p1/L11 NORTHYL-M/r1/p2/L47,missing_fit,0,0,0,NORTHYL-M/r1/p2/L47,,55.66,fit_denied,1,0,1,,,40.534
+test,NORTHYL/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,33.336,missing_replacement,1,0,,,,39.897
+test,NORTHYL/conflicting_bulletins,buy,replacement_conflict,NORTHYL-B/r2/p1/L13 NORTHYL-C/r1/p1/L29,replacement_conflict,1,0,1,,,31.074,replacement_conflict,1,0,1,,,31.931
+test,NORTHYL/old_count,buy,missing_stock,NORTHYL-B/r2/p1/L15 NORTHYL-M/r1/p1/L35 NORTHYL-P/r2/p1/L58 NORTHYL-D/r1/p1/L95,missing_stock,1,0,0,NORTHYL-D/r1/p1/L95,,29.091,missing_stock,1,0,1,,,32.536
+test,NORTHYL/procurement_conflict,buy,policy_conflict,NORTHYL-B/r2/p1/L16 NORTHYL-M/r1/p1/L36 NORTHYL-P/r2/p1/L59 NORTHYL-Q/r1/p1/L70,complete,0,1,0,NORTHYL-Q/r1/p1/L70,,49.026,policy_conflict,1,0,1,,,37.502
+test,NORTHYL/other_equipment,buy,missing_fit,NORTHYL-B/r2/p1/L17,missing_fit,1,0,1,,,31.355,missing_fit,1,0,1,,,35.957
+test,NORTHYL/approval_gap,buy,missing_policy,NORTHYL-B/r2/p1/L18 NORTHYL-M/r1/p1/L38 NORTHYL-Q/r1/p1/L71,missing_policy,1,0,0,NORTHYL-Q/r1/p1/L71,,33.258,missing_policy,1,0,1,,,34.148
+test,NORTHYL/no_chaining,buy,missing_fit,NORTHYL-B/r2/p2/L19,missing_fit,1,0,1,,,34.179,missing_fit,1,0,1,,,33.556
+test,NORTHYL/direct_second_link,buy,complete,NORTHYL-B/r2/p2/L20 NORTHYL-M/r1/p1/L39 NORTHYL-P/r2/p2/L62 NORTHYL-I/r1/p1/L79,missing_stock,0,0,0,NORTHYL-I/r1/p1/L79,,33.813,complete,1,0,1,,,34.566
+test,NORTHYL/undated,buy,uncertain,NORTHYL-B/r2/p2/L21,uncertain,1,0,1,,,34.441,uncertain,1,0,1,,,39.265
+test,NORTHYL/empty_bin,buy,out_of_stock,NORTHYL-B/r2/p2/L22 NORTHYL-M/r1/p2/L41 NORTHYL-P/r2/p2/L63 NORTHYL-I/r1/p2/L80,missing_stock,0,0,0,NORTHYL-I/r1/p2/L80,,50.711,out_of_stock,1,0,1,,,48.305
+test,NORTHYL/alternate_vendor,buy,complete,NORTHYL-B/r2/p2/L23 NORTHYL-M/r1/p2/L42 NORTHYL-P/r2/p2/L65 NORTHYL-J/r1/p1/L88,missing_policy,0,0,0,NORTHYL-J/r1/p1/L88 NORTHYL-P/r2/p2/L65,,36.213,complete,1,0,1,,,38.339
+test,NORTHYL/fit_conflict,buy,fit_conflict,NORTHYL-B/r2/p2/L24 NORTHYL-M/r1/p2/L43 NORTHYL-F/r1/p1/L48,missing_stock,0,0,0,NORTHYL-F/r1/p1/L48,,36.972,fit_conflict,1,0,1,,,44.134
+test,NORTHYL/expired,buy,missing_replacement,NORTHYL-B/r2/p2/L25,missing_replacement,1,0,1,,,43.011,missing_replacement,1,0,1,,,40.368
+test,NORTHYL/local_contract,buy,complete,NORTHYL-B/r2/p2/L26 NORTHYL-M/r1/p2/L45 NORTHYL-P/r2/p2/L67 NORTHYL-I/r1/p2/L83,missing_stock,0,0,0,NORTHYL-I/r1/p2/L83,,48.731,complete,1,0,1,,,44.924
+test,NORTHYL/withdrawn,buy,replacement_denied,NORTHYL-B/r2/p2/L28,replacement_denied,1,0,1,,,39.466,replacement_denied,1,0,1,,,42.881
+test,NORTHYL/stock_at_home,stock,stock,NORTHYL-I/r1/p1/L72,stock,1,0,1,,,31.569,stock,1,0,1,,,38.733
+test,NORTHYL/stock_other_branch,stock,stock,NORTHYL-I/r1/p1/L73,stock,1,0,1,,,34.773,stock,1,0,1,,,35.764
+test,NORTHYL/old_inventory,stock,stock,NORTHYL-D/r1/p1/L95,stock,1,0,1,,,34.831,stock,1,0,1,,,33.733
+test,NORTHYL/ordinary_fit,fit,compatible,NORTHYL-M/r1/p1/L32,compatible,1,0,1,,,32.26,compatible,1,0,1,,,32.435
+test,NORTHYL/ordinary_exclusion,fit,incompatible,NORTHYL-M/r1/p2/L47,incompatible,1,0,1,,,36.487,incompatible,1,0,1,,,35.821
+test,NORTHYL/shared_number,buy,fit_denied,NORTHYL-Z/r1/p1/L110 NORTHYL-M/r1/p1/L34,fit_denied,1,0,1,,,49.015,fit_denied,1,0,1,,,38.516
+test,HYDRAVIA/current,buy,complete,HYDRAVIA-B/r2/p1/L11 HYDRAVIA-M/r1/p1/L32 HYDRAVIA-P/r2/p1/L54 HYDRAVIA-I/r1/p1/L72,missing_policy,0,0,0,HYDRAVIA-I/r1/p1/L72 HYDRAVIA-P/r2/p1/L54,,37.33,complete,1,0,1,,,50.698
+test,HYDRAVIA/prior_revision,buy,complete,HYDRAVIA-B/r1/p1/L01 HYDRAVIA-M/r1/p1/L31 HYDRAVIA-P/r1/p1/L50 HYDRAVIA-H/r1/p1/L91,complete,1,0,1,,,35.152,complete,1,0,1,,,39.484
+test,HYDRAVIA/lookalike,buy,complete,HYDRAVIA-B/r2/p1/L12 HYDRAVIA-M/r1/p1/L33 HYDRAVIA-P/r2/p1/L56 HYDRAVIA-J/r1/p1/L87,missing_stock,0,0,0,HYDRAVIA-J/r1/p1/L87,,45.654,complete,1,0,1,,,51.548
+test,HYDRAVIA/branch_exception,buy,policy_denied,HYDRAVIA-B/r2/p1/L11 HYDRAVIA-M/r1/p1/L32 HYDRAVIA-P/r2/p1/L55,missing_policy,0,0,0,HYDRAVIA-P/r2/p1/L55,,37.741,policy_denied,1,0,1,,,57.039
+test,HYDRAVIA/future_policy,buy,missing_policy,HYDRAVIA-B/r2/p1/L11 HYDRAVIA-M/r1/p1/L32 HYDRAVIA-P/r2/p2/L69,missing_policy,1,0,0,HYDRAVIA-P/r2/p2/L69,,55.714,missing_policy,1,0,1,,,42.4
+test,HYDRAVIA/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,38.92,missing_replacement,1,0,,,,36.736
+test,HYDRAVIA/conflicting_bulletins,buy,replacement_conflict,HYDRAVIA-B/r2/p1/L13 HYDRAVIA-C/r1/p1/L29,replacement_conflict,1,0,1,,,36.938,replacement_conflict,1,0,1,,,45.624
+test,HYDRAVIA/incompatible,buy,fit_denied,HYDRAVIA-B/r2/p1/L14 HYDRAVIA-M/r1/p1/L34,fit_denied,1,0,1,,,41.839,fit_denied,1,0,1,,,36.983
+test,HYDRAVIA/old_count,buy,missing_stock,HYDRAVIA-B/r2/p1/L15 HYDRAVIA-M/r1/p1/L35 HYDRAVIA-P/r2/p1/L58 HYDRAVIA-D/r1/p1/L95,missing_stock,1,0,0,HYDRAVIA-D/r1/p1/L95,,51.766,missing_stock,1,0,1,,,38.174
+test,HYDRAVIA/procurement_conflict,buy,policy_conflict,HYDRAVIA-B/r2/p1/L16 HYDRAVIA-M/r1/p1/L36 HYDRAVIA-P/r2/p1/L59 HYDRAVIA-Q/r1/p1/L70,complete,0,1,0,HYDRAVIA-Q/r1/p1/L70,,44.283,policy_conflict,1,0,1,,,46.117
+test,HYDRAVIA/other_equipment,buy,missing_fit,HYDRAVIA-B/r2/p1/L17,missing_fit,1,0,1,,,52.44,missing_fit,1,0,1,,,40.418
+test,HYDRAVIA/approval_gap,buy,missing_policy,HYDRAVIA-B/r2/p1/L18 HYDRAVIA-M/r1/p1/L38 HYDRAVIA-Q/r1/p1/L71,missing_policy,1,0,0,HYDRAVIA-Q/r1/p1/L71,,37.493,missing_policy,1,0,1,,,37.289
+test,HYDRAVIA/no_chaining,buy,missing_fit,HYDRAVIA-B/r2/p2/L19,missing_fit,1,0,1,,,38.639,missing_fit,1,0,1,,,40.574
+test,HYDRAVIA/undated,buy,uncertain,HYDRAVIA-B/r2/p2/L21,uncertain,1,0,1,,,37.046,uncertain,1,0,1,,,40.791
+test,HYDRAVIA/empty_bin,buy,out_of_stock,HYDRAVIA-B/r2/p2/L22 HYDRAVIA-M/r1/p2/L41 HYDRAVIA-P/r2/p2/L63 HYDRAVIA-I/r1/p2/L80,missing_stock,0,0,0,HYDRAVIA-I/r1/p2/L80,,43.305,out_of_stock,1,0,1,,,43.287
+test,HYDRAVIA/alternate_vendor,buy,complete,HYDRAVIA-B/r2/p2/L23 HYDRAVIA-M/r1/p2/L42 HYDRAVIA-P/r2/p2/L65 HYDRAVIA-J/r1/p1/L88,missing_policy,0,0,0,HYDRAVIA-J/r1/p1/L88 HYDRAVIA-P/r2/p2/L65,,36.413,complete,1,0,1,,,59.354
+test,HYDRAVIA/specified_vendor,buy,policy_denied,HYDRAVIA-B/r2/p2/L23 HYDRAVIA-M/r1/p2/L42 HYDRAVIA-P/r2/p2/L64,missing_policy,0,0,0,HYDRAVIA-P/r2/p2/L64,,56.579,policy_denied,1,0,1,,,48.329
+test,HYDRAVIA/fit_conflict,buy,fit_conflict,HYDRAVIA-B/r2/p2/L24 HYDRAVIA-M/r1/p2/L43 HYDRAVIA-F/r1/p1/L48,missing_stock,0,0,0,HYDRAVIA-F/r1/p1/L48,,45.39,fit_conflict,1,0,1,,,40.602
+test,HYDRAVIA/expired,buy,missing_replacement,HYDRAVIA-B/r2/p2/L25,missing_replacement,1,0,1,,,41.167,missing_replacement,1,0,1,,,56.131
+test,HYDRAVIA/expired_contract,buy,missing_policy,HYDRAVIA-B/r2/p2/L26 HYDRAVIA-M/r1/p2/L45 HYDRAVIA-P/r2/p2/L67,missing_policy,1,0,1,,,42.135,missing_policy,1,0,1,,,39.504
+test,HYDRAVIA/serial_scope,buy,uncertain,HYDRAVIA-B/r2/p2/L27,uncertain,1,0,1,,,44.985,uncertain,1,0,1,,,48.734
+test,HYDRAVIA/omitted_date,buy,missing_scope,,missing_scope,1,0,,,,22.445,missing_scope,1,0,,,,21.025
+test,HYDRAVIA/stock_at_home,stock,stock,HYDRAVIA-I/r1/p1/L72,stock,1,0,1,,,42.17,stock,1,0,1,,,38.2
+test,HYDRAVIA/stock_other_branch,stock,stock,HYDRAVIA-I/r1/p1/L73,stock,1,0,1,,,33.266,stock,1,0,1,,,35.189
+test,HYDRAVIA/zero_inventory,stock,stock,HYDRAVIA-I/r1/p2/L85,stock,1,0,1,,,32.366,stock,1,0,1,,,35.319
+test,HYDRAVIA/ordinary_fit,fit,compatible,HYDRAVIA-M/r1/p1/L32,compatible,1,0,1,,,34.78,compatible,1,0,1,,,36.698
+test,HYDRAVIA/ordinary_exclusion,fit,incompatible,HYDRAVIA-M/r1/p2/L47,incompatible,1,0,1,,,32.757,incompatible,1,0,1,,,34.632
+test,HYDRAVIA/shared_number,buy,missing_policy,HYDRAVIA-Z/r1/p1/L110 HYDRAVIA-M/r1/p1/L38 HYDRAVIA-Q/r1/p1/L71,missing_policy,1,0,1,,,41.957,missing_policy,1,0,1,,,37.92
+test,FERNICO/current,buy,complete,FERNICO-B/r2/p1/L11 FERNICO-M/r1/p1/L32 FERNICO-P/r2/p1/L54 FERNICO-I/r1/p1/L72,missing_policy,0,0,0,FERNICO-I/r1/p1/L72 FERNICO-P/r2/p1/L54,,42.249,complete,1,0,1,,,52.259
+test,FERNICO/prior_revision,buy,complete,FERNICO-B/r1/p1/L01 FERNICO-M/r1/p1/L31 FERNICO-P/r1/p1/L50 FERNICO-H/r1/p1/L91,complete,1,0,1,,,43.846,complete,1,0,1,,,41.554
+test,FERNICO/revision_boundary,buy,complete,FERNICO-B/r2/p1/L11 FERNICO-M/r1/p1/L32 FERNICO-P/r1/p1/L51 FERNICO-E/r1/p1/L93,complete,1,0,1,,,40.381,complete,1,0,1,,,47.176
+test,FERNICO/lookalike,buy,complete,FERNICO-B/r2/p1/L12 FERNICO-M/r1/p1/L33 FERNICO-P/r2/p1/L56 FERNICO-J/r1/p1/L87,missing_stock,0,0,0,FERNICO-J/r1/p1/L87,,42.374,complete,1,0,1,,,42.243
+test,FERNICO/branch_exception,buy,policy_denied,FERNICO-B/r2/p1/L11 FERNICO-M/r1/p1/L32 FERNICO-P/r2/p1/L55,missing_policy,0,0,0,FERNICO-P/r2/p1/L55,,38.189,policy_denied,1,0,1,,,43.243
+test,FERNICO/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,44.036,missing_replacement,1,0,,,,42.214
+test,FERNICO/conflicting_bulletins,buy,replacement_conflict,FERNICO-B/r2/p1/L13 FERNICO-C/r1/p1/L29,replacement_conflict,1,0,1,,,44.252,replacement_conflict,1,0,1,,,49.997
+test,FERNICO/incompatible,buy,fit_denied,FERNICO-B/r2/p1/L14 FERNICO-M/r1/p1/L34,fit_denied,1,0,1,,,41.704,fit_denied,1,0,1,,,46.558
+test,FERNICO/old_count,buy,missing_stock,FERNICO-B/r2/p1/L15 FERNICO-M/r1/p1/L35 FERNICO-P/r2/p1/L58 FERNICO-D/r1/p1/L95,missing_stock,1,0,0,FERNICO-D/r1/p1/L95,,45.234,missing_stock,1,0,1,,,42.302
+test,FERNICO/procurement_conflict,buy,policy_conflict,FERNICO-B/r2/p1/L16 FERNICO-M/r1/p1/L36 FERNICO-P/r2/p1/L59 FERNICO-Q/r1/p1/L70,complete,0,1,0,FERNICO-Q/r1/p1/L70,,42.64,policy_conflict,1,0,1,,,40.501
+test,FERNICO/fits_other_model,buy,complete,FERNICO-B/r2/p1/L17 FERNICO-M/r1/p1/L37 FERNICO-P/r2/p1/L60 FERNICO-I/r1/p1/L77,missing_stock,0,0,0,FERNICO-I/r1/p1/L77,,40.131,complete,1,0,1,,,40.904
+test,FERNICO/approval_gap,buy,missing_policy,FERNICO-B/r2/p1/L18 FERNICO-M/r1/p1/L38 FERNICO-Q/r1/p1/L71,missing_policy,1,0,0,FERNICO-Q/r1/p1/L71,,40.439,missing_policy,1,0,1,,,55.962
+test,FERNICO/no_chaining,buy,missing_fit,FERNICO-B/r2/p2/L19,missing_fit,1,0,1,,,47.294,missing_fit,1,0,1,,,39.385
+test,FERNICO/undated,buy,uncertain,FERNICO-B/r2/p2/L21,uncertain,1,0,1,,,48.081,uncertain,1,0,1,,,38.154
+test,FERNICO/empty_bin,buy,out_of_stock,FERNICO-B/r2/p2/L22 FERNICO-M/r1/p2/L41 FERNICO-P/r2/p2/L63 FERNICO-I/r1/p2/L80,missing_stock,0,0,0,FERNICO-I/r1/p2/L80,,56.849,out_of_stock,1,0,1,,,41.0
+test,FERNICO/alternate_vendor,buy,complete,FERNICO-B/r2/p2/L23 FERNICO-M/r1/p2/L42 FERNICO-P/r2/p2/L65 FERNICO-J/r1/p1/L88,missing_policy,0,0,0,FERNICO-J/r1/p1/L88 FERNICO-P/r2/p2/L65,,41.916,complete,1,0,1,,,54.401
+test,FERNICO/specified_vendor,buy,policy_denied,FERNICO-B/r2/p2/L23 FERNICO-M/r1/p2/L42 FERNICO-P/r2/p2/L64,missing_policy,0,0,0,FERNICO-P/r2/p2/L64,,44.608,policy_denied,1,0,1,,,51.838
+test,FERNICO/fit_conflict,buy,fit_conflict,FERNICO-B/r2/p2/L24 FERNICO-M/r1/p2/L43 FERNICO-F/r1/p1/L48,missing_stock,0,0,0,FERNICO-F/r1/p1/L48,,46.758,fit_conflict,1,0,1,,,50.288
+test,FERNICO/expired,buy,missing_replacement,FERNICO-B/r2/p2/L25,missing_replacement,1,0,1,,,42.337,missing_replacement,1,0,1,,,43.398
+test,FERNICO/prohibited_contract,buy,policy_denied,FERNICO-B/r2/p2/L26 FERNICO-M/r1/p2/L45 FERNICO-P/r2/p2/L67,policy_denied,1,0,1,,,43.312,policy_denied,1,0,1,,,47.764
+test,FERNICO/withdrawn,buy,replacement_denied,FERNICO-B/r2/p2/L28,replacement_denied,1,0,1,,,41.834,replacement_denied,1,0,1,,,38.494
+test,FERNICO/stock_at_home,stock,stock,FERNICO-I/r1/p1/L72,stock,1,0,1,,,36.372,stock,1,0,1,,,34.12
+test,FERNICO/stock_other_branch,stock,stock,FERNICO-I/r1/p1/L73,stock,1,0,1,,,43.602,stock,1,0,1,,,39.445
+test,FERNICO/old_inventory,stock,stock,FERNICO-D/r1/p1/L95,stock,1,0,1,,,37.188,stock,1,0,1,,,36.17
+test,FERNICO/ordinary_fit,fit,compatible,FERNICO-M/r1/p1/L32,compatible,1,0,1,,,35.002,compatible,1,0,1,,,33.17
+test,FERNICO/ordinary_exclusion,fit,incompatible,FERNICO-M/r1/p2/L47,incompatible,1,0,1,,,35.421,incompatible,1,0,1,,,34.606
+test,FERNICO/shared_number,buy,complete,FERNICO-Z/r1/p1/L110 FERNICO-M/r1/p1/L32 FERNICO-P/r2/p1/L54 FERNICO-I/r1/p1/L72,complete,1,0,1,,,57.406,complete,1,0,1,,,40.984
+test,AURACOM/current,buy,complete,AURACOM-B/r2/p1/L11 AURACOM-M/r1/p1/L32 AURACOM-P/r2/p1/L54 AURACOM-I/r1/p1/L72,missing_policy,0,0,0,AURACOM-I/r1/p1/L72 AURACOM-P/r2/p1/L54,,38.346,complete,1,0,1,,,46.169
+test,AURACOM/prior_revision,buy,complete,AURACOM-B/r1/p1/L01 AURACOM-M/r1/p1/L31 AURACOM-P/r1/p1/L50 AURACOM-H/r1/p1/L91,complete,1,0,1,,,58.434,complete,1,0,1,,,54.212
+test,AURACOM/lookalike,buy,complete,AURACOM-B/r2/p1/L12 AURACOM-M/r1/p1/L33 AURACOM-P/r2/p1/L56 AURACOM-J/r1/p1/L87,missing_stock,0,0,0,AURACOM-J/r1/p1/L87,,43.708,complete,1,0,1,,,52.229
+test,AURACOM/branch_exception,buy,policy_denied,AURACOM-B/r2/p1/L11 AURACOM-M/r1/p1/L32 AURACOM-P/r2/p1/L55,missing_policy,0,0,0,AURACOM-P/r2/p1/L55,,45.821,policy_denied,1,0,1,,,71.842
+test,AURACOM/future_policy,buy,missing_policy,AURACOM-B/r2/p1/L11 AURACOM-M/r1/p1/L32 AURACOM-P/r2/p2/L69,missing_policy,1,0,0,AURACOM-P/r2/p2/L69,,40.787,missing_policy,1,0,1,,,41.19
+test,AURACOM/model_exception,buy,fit_denied,AURACOM-B/r2/p1/L11 AURACOM-M/r1/p2/L47,missing_fit,0,0,0,AURACOM-M/r1/p2/L47,,46.584,fit_denied,1,0,1,,,44.829
+test,AURACOM/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,46.715,missing_replacement,1,0,,,,46.65
+test,AURACOM/conflicting_bulletins,buy,replacement_conflict,AURACOM-B/r2/p1/L13 AURACOM-C/r1/p1/L29,replacement_conflict,1,0,1,,,39.31,replacement_conflict,1,0,1,,,46.17
+test,AURACOM/old_count,buy,missing_stock,AURACOM-B/r2/p1/L15 AURACOM-M/r1/p1/L35 AURACOM-P/r2/p1/L58 AURACOM-D/r1/p1/L95,missing_stock,1,0,0,AURACOM-D/r1/p1/L95,,41.682,missing_stock,1,0,1,,,43.76
+test,AURACOM/procurement_conflict,buy,policy_conflict,AURACOM-B/r2/p1/L16 AURACOM-M/r1/p1/L36 AURACOM-P/r2/p1/L59 AURACOM-Q/r1/p1/L70,complete,0,1,0,AURACOM-Q/r1/p1/L70,,68.866,policy_conflict,1,0,1,,,45.517
+test,AURACOM/fits_other_model,buy,complete,AURACOM-B/r2/p1/L17 AURACOM-M/r1/p1/L37 AURACOM-P/r2/p1/L60 AURACOM-I/r1/p1/L77,missing_stock,0,0,0,AURACOM-I/r1/p1/L77,,67.666,complete,1,0,1,,,67.552
+test,AURACOM/approval_gap,buy,missing_policy,AURACOM-B/r2/p1/L18 AURACOM-M/r1/p1/L38 AURACOM-Q/r1/p1/L71,missing_policy,1,0,0,AURACOM-Q/r1/p1/L71,,56.404,missing_policy,1,0,1,,,46.531
+test,AURACOM/no_chaining,buy,missing_fit,AURACOM-B/r2/p2/L19,missing_fit,1,0,1,,,43.014,missing_fit,1,0,1,,,43.376
+test,AURACOM/direct_second_link,buy,complete,AURACOM-B/r2/p2/L20 AURACOM-M/r1/p1/L39 AURACOM-P/r2/p2/L62 AURACOM-I/r1/p1/L79,missing_fit,0,0,0,AURACOM-I/r1/p1/L79 AURACOM-M/r1/p1/L39 AURACOM-P/r2/p2/L62,,44.399,complete,1,0,1,,,44.076
+test,AURACOM/undated,buy,uncertain,AURACOM-B/r2/p2/L21,uncertain,1,0,1,,,44.346,uncertain,1,0,1,,,41.925
+test,AURACOM/empty_bin,buy,out_of_stock,AURACOM-B/r2/p2/L22 AURACOM-M/r1/p2/L41 AURACOM-P/r2/p2/L63 AURACOM-I/r1/p2/L80,missing_stock,0,0,0,AURACOM-I/r1/p2/L80,,76.763,out_of_stock,1,0,1,,,47.963
+test,AURACOM/alternate_vendor,buy,complete,AURACOM-B/r2/p2/L23 AURACOM-M/r1/p2/L42 AURACOM-P/r2/p2/L65 AURACOM-J/r1/p1/L88,missing_policy,0,0,0,AURACOM-J/r1/p1/L88 AURACOM-P/r2/p2/L65,,44.103,complete,1,0,1,,,49.064
+test,AURACOM/fit_conflict,buy,fit_conflict,AURACOM-B/r2/p2/L24 AURACOM-M/r1/p2/L43 AURACOM-F/r1/p1/L48,missing_stock,0,0,0,AURACOM-F/r1/p1/L48,,48.04,fit_conflict,1,0,1,,,46.959
+test,AURACOM/expired,buy,missing_replacement,AURACOM-B/r2/p2/L25,missing_replacement,1,0,1,,,46.579,missing_replacement,1,0,1,,,41.533
+test,AURACOM/last_day,buy,complete,AURACOM-B/r2/p2/L26 AURACOM-M/r1/p2/L45 AURACOM-P/r2/p2/L67 AURACOM-J/r1/p1/L89,missing_stock,0,0,0,AURACOM-J/r1/p1/L89,,51.817,complete,1,0,1,,,47.426
+test,AURACOM/serial_scope,buy,uncertain,AURACOM-B/r2/p2/L27,uncertain,1,0,1,,,46.304,uncertain,1,0,1,,,70.017
+test,AURACOM/omitted_date,buy,missing_scope,,missing_scope,1,0,,,,33.855,missing_scope,1,0,,,,30.304
+test,AURACOM/stock_at_home,stock,stock,AURACOM-I/r1/p1/L72,stock,1,0,1,,,53.419,stock,1,0,1,,,57.295
+test,AURACOM/stock_other_branch,stock,stock,AURACOM-I/r1/p1/L73,stock,1,0,1,,,46.016,stock,1,0,1,,,43.314
+test,AURACOM/zero_inventory,stock,stock,AURACOM-I/r1/p2/L85,stock,1,0,1,,,45.595,stock,1,0,1,,,46.707
+test,AURACOM/ordinary_fit,fit,compatible,AURACOM-M/r1/p1/L32,compatible,1,0,1,,,54.574,compatible,1,0,1,,,39.859
+test,AURACOM/ordinary_exclusion,fit,incompatible,AURACOM-M/r1/p2/L47,incompatible,1,0,1,,,41.715,incompatible,1,0,1,,,41.507
+test,AURACOM/shared_number,buy,complete,AURACOM-Z/r1/p1/L110 AURACOM-M/r1/p2/L45 AURACOM-P/r2/p2/L67 AURACOM-J/r1/p1/L89,complete,1,0,1,,,46.174,complete,1,0,1,,,43.838
+test,MISTRION/current,buy,complete,MISTRION-B/r2/p1/L11 MISTRION-M/r1/p1/L32 MISTRION-P/r2/p1/L54 MISTRION-I/r1/p1/L72,missing_policy,0,0,0,MISTRION-I/r1/p1/L72 MISTRION-P/r2/p1/L54,,40.912,complete,1,0,1,,,46.516
+test,MISTRION/prior_revision,buy,complete,MISTRION-B/r1/p1/L01 MISTRION-M/r1/p1/L31 MISTRION-P/r1/p1/L50 MISTRION-H/r1/p1/L91,complete,1,0,1,,,42.571,complete,1,0,1,,,41.925
+test,MISTRION/revision_boundary,buy,complete,MISTRION-B/r2/p1/L11 MISTRION-M/r1/p1/L32 MISTRION-P/r1/p1/L51 MISTRION-E/r1/p1/L93,complete,1,0,1,,,44.0,complete,1,0,1,,,45.474
+test,MISTRION/lookalike,buy,complete,MISTRION-B/r2/p1/L12 MISTRION-M/r1/p1/L33 MISTRION-P/r2/p1/L56 MISTRION-J/r1/p1/L87,missing_stock,0,0,0,MISTRION-J/r1/p1/L87,,51.899,complete,1,0,1,,,51.604
+test,MISTRION/branch_exception,buy,policy_denied,MISTRION-B/r2/p1/L11 MISTRION-M/r1/p1/L32 MISTRION-P/r2/p1/L55,missing_policy,0,0,0,MISTRION-P/r2/p1/L55,,43.021,policy_denied,1,0,1,,,45.88
+test,MISTRION/model_exception,buy,fit_denied,MISTRION-B/r2/p1/L11 MISTRION-M/r1/p2/L47,missing_fit,0,0,0,MISTRION-M/r1/p2/L47,,51.837,fit_denied,1,0,1,,,43.122
+test,MISTRION/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,49.481,missing_replacement,1,0,,,,43.633
+test,MISTRION/conflicting_bulletins,buy,replacement_conflict,MISTRION-B/r2/p1/L13 MISTRION-C/r1/p1/L29,replacement_conflict,1,0,1,,,46.997,replacement_conflict,1,0,1,,,44.657
+test,MISTRION/old_count,buy,missing_stock,MISTRION-B/r2/p1/L15 MISTRION-M/r1/p1/L35 MISTRION-P/r2/p1/L58 MISTRION-D/r1/p1/L95,missing_stock,1,0,0,MISTRION-D/r1/p1/L95,,47.256,missing_stock,1,0,1,,,48.694
+test,MISTRION/procurement_conflict,buy,policy_conflict,MISTRION-B/r2/p1/L16 MISTRION-M/r1/p1/L36 MISTRION-P/r2/p1/L59 MISTRION-Q/r1/p1/L70,complete,0,1,0,MISTRION-Q/r1/p1/L70,,46.795,policy_conflict,1,0,1,,,48.073
+test,MISTRION/other_equipment,buy,missing_fit,MISTRION-B/r2/p1/L17,missing_fit,1,0,1,,,43.525,missing_fit,1,0,1,,,67.818
+test,MISTRION/approval_gap,buy,missing_policy,MISTRION-B/r2/p1/L18 MISTRION-M/r1/p1/L38 MISTRION-Q/r1/p1/L71,missing_policy,1,0,0,MISTRION-Q/r1/p1/L71,,74.037,missing_policy,1,0,1,,,41.51
+test,MISTRION/no_chaining,buy,missing_fit,MISTRION-B/r2/p2/L19,missing_fit,1,0,1,,,42.217,missing_fit,1,0,1,,,41.975
+test,MISTRION/direct_second_link,buy,complete,MISTRION-B/r2/p2/L20 MISTRION-M/r1/p1/L39 MISTRION-P/r2/p2/L62 MISTRION-I/r1/p1/L79,missing_fit,0,0,0,MISTRION-I/r1/p1/L79 MISTRION-M/r1/p1/L39 MISTRION-P/r2/p2/L62,,41.934,complete,1,0,1,,,46.578
+test,MISTRION/undated,buy,uncertain,MISTRION-B/r2/p2/L21,uncertain,1,0,1,,,55.505,uncertain,1,0,1,,,44.791
+test,MISTRION/empty_bin,buy,out_of_stock,MISTRION-B/r2/p2/L22 MISTRION-M/r1/p2/L41 MISTRION-P/r2/p2/L63 MISTRION-I/r1/p2/L80,out_of_stock,1,0,1,,,45.684,out_of_stock,1,0,1,,,41.966
+test,MISTRION/alternate_vendor,buy,complete,MISTRION-B/r2/p2/L23 MISTRION-M/r1/p2/L42 MISTRION-P/r2/p2/L65 MISTRION-J/r1/p1/L88,missing_policy,0,0,0,MISTRION-J/r1/p1/L88 MISTRION-P/r2/p2/L65,,42.228,complete,1,0,1,,,47.787
+test,MISTRION/fit_conflict,buy,fit_conflict,MISTRION-B/r2/p2/L24 MISTRION-M/r1/p2/L43 MISTRION-F/r1/p1/L48,complete,0,1,0,MISTRION-F/r1/p1/L48,,60.919,fit_conflict,1,0,1,,,46.875
+test,MISTRION/expired,buy,missing_replacement,MISTRION-B/r2/p2/L25,missing_replacement,1,0,1,,,46.879,missing_replacement,1,0,1,,,46.803
+test,MISTRION/local_contract,buy,complete,MISTRION-B/r2/p2/L26 MISTRION-M/r1/p2/L45 MISTRION-P/r2/p2/L67 MISTRION-I/r1/p2/L83,complete,1,0,1,,,47.141,complete,1,0,1,,,41.812
+test,MISTRION/withdrawn,buy,replacement_denied,MISTRION-B/r2/p2/L28,replacement_denied,1,0,1,,,45.489,replacement_denied,1,0,1,,,51.078
+test,MISTRION/stock_at_home,stock,stock,MISTRION-I/r1/p1/L72,stock,1,0,1,,,42.992,stock,1,0,1,,,44.384
+test,MISTRION/stock_other_branch,stock,stock,MISTRION-I/r1/p1/L73,stock,1,0,1,,,40.611,stock,1,0,1,,,36.976
+test,MISTRION/old_inventory,stock,stock,MISTRION-D/r1/p1/L95,stock,1,0,1,,,39.8,stock,1,0,1,,,42.888
+test,MISTRION/ordinary_fit,fit,compatible,MISTRION-M/r1/p1/L32,compatible,1,0,1,,,36.41,compatible,1,0,1,,,37.961
+test,MISTRION/ordinary_exclusion,fit,incompatible,MISTRION-M/r1/p2/L47,incompatible,1,0,1,,,41.399,incompatible,1,0,1,,,41.967
+test,MISTRION/shared_number,buy,out_of_stock,MISTRION-Z/r1/p1/L110 MISTRION-M/r1/p2/L41 MISTRION-P/r2/p2/L63 MISTRION-I/r1/p2/L80,out_of_stock,1,0,1,,,44.784,out_of_stock,1,0,1,,,50.986
+vault,NIMBEK/current,buy,complete,NIMBEK-B/r2/p1/L11 NIMBEK-M/r1/p1/L32 NIMBEK-P/r2/p1/L54 NIMBEK-I/r1/p1/L72,missing_fit,0,0,0,NIMBEK-I/r1/p1/L72 NIMBEK-M/r1/p1/L32 NIMBEK-P/r2/p1/L54,,74.247,complete,1,0,1,,,49.042
+vault,NIMBEK/prior_revision,buy,complete,NIMBEK-B/r1/p1/L01 NIMBEK-M/r1/p1/L31 NIMBEK-P/r1/p1/L50 NIMBEK-H/r1/p1/L91,complete,1,0,1,,,48.494,complete,1,0,1,,,42.64
+vault,NIMBEK/lookalike,buy,complete,NIMBEK-B/r2/p1/L12 NIMBEK-M/r1/p1/L33 NIMBEK-P/r2/p1/L56 NIMBEK-J/r1/p1/L87,missing_stock,0,0,0,NIMBEK-J/r1/p1/L87,,49.345,complete,1,0,1,,,59.25
+vault,NIMBEK/branch_exception,buy,policy_denied,NIMBEK-B/r2/p1/L11 NIMBEK-M/r1/p1/L32 NIMBEK-P/r2/p1/L55,missing_fit,0,0,0,NIMBEK-M/r1/p1/L32 NIMBEK-P/r2/p1/L55,,42.88,policy_denied,1,0,1,,,43.208
+vault,NIMBEK/future_policy,buy,missing_policy,NIMBEK-B/r2/p1/L11 NIMBEK-M/r1/p1/L32 NIMBEK-P/r2/p2/L69,missing_fit,0,0,0,NIMBEK-M/r1/p1/L32 NIMBEK-P/r2/p2/L69,,50.1,missing_policy,1,0,1,,,64.286
+vault,NIMBEK/model_exception,buy,fit_denied,NIMBEK-B/r2/p1/L11 NIMBEK-M/r1/p2/L47,fit_denied,1,0,1,,,42.377,fit_denied,1,0,1,,,48.68
+vault,NIMBEK/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,41.179,missing_replacement,1,0,,,,43.035
+vault,NIMBEK/conflicting_bulletins,buy,replacement_conflict,NIMBEK-B/r2/p1/L13 NIMBEK-C/r1/p1/L29,replacement_conflict,1,0,1,,,39.433,replacement_conflict,1,0,1,,,41.804
+vault,NIMBEK/old_count,buy,missing_stock,NIMBEK-B/r2/p1/L15 NIMBEK-M/r1/p1/L35 NIMBEK-P/r2/p1/L58 NIMBEK-D/r1/p1/L95,missing_stock,1,0,0,NIMBEK-D/r1/p1/L95,,38.16,missing_stock,1,0,1,,,43.467
+vault,NIMBEK/procurement_conflict,buy,policy_conflict,NIMBEK-B/r2/p1/L16 NIMBEK-M/r1/p1/L36 NIMBEK-P/r2/p1/L59 NIMBEK-Q/r1/p1/L70,missing_stock,0,0,0,NIMBEK-Q/r1/p1/L70,,39.14,policy_conflict,1,0,1,,,40.175
+vault,NIMBEK/fits_other_model,buy,complete,NIMBEK-B/r2/p1/L17 NIMBEK-M/r1/p1/L37 NIMBEK-P/r2/p1/L60 NIMBEK-I/r1/p1/L77,missing_stock,0,0,0,NIMBEK-I/r1/p1/L77,,38.352,complete,1,0,1,,,40.33
+vault,NIMBEK/approval_gap,buy,missing_policy,NIMBEK-B/r2/p1/L18 NIMBEK-M/r1/p1/L38 NIMBEK-Q/r1/p1/L71,missing_policy,1,0,0,NIMBEK-Q/r1/p1/L71,,35.69,missing_policy,1,0,1,,,37.506
+vault,NIMBEK/no_chaining,buy,missing_fit,NIMBEK-B/r2/p2/L19,missing_fit,1,0,1,,,37.126,missing_fit,1,0,1,,,51.592
+vault,NIMBEK/direct_second_link,buy,complete,NIMBEK-B/r2/p2/L20 NIMBEK-M/r1/p1/L39 NIMBEK-P/r2/p2/L62 NIMBEK-I/r1/p1/L79,missing_policy,0,0,0,NIMBEK-I/r1/p1/L79 NIMBEK-P/r2/p2/L62,,35.808,complete,1,0,1,,,36.347
+vault,NIMBEK/undated,buy,uncertain,NIMBEK-B/r2/p2/L21,uncertain,1,0,1,,,36.72,uncertain,1,0,1,,,33.233
+vault,NIMBEK/empty_bin,buy,out_of_stock,NIMBEK-B/r2/p2/L22 NIMBEK-M/r1/p2/L41 NIMBEK-P/r2/p2/L63 NIMBEK-I/r1/p2/L80,missing_policy,0,0,0,NIMBEK-I/r1/p2/L80 NIMBEK-P/r2/p2/L63,,33.91,out_of_stock,1,0,1,,,34.482
+vault,NIMBEK/alternate_vendor,buy,complete,NIMBEK-B/r2/p2/L23 NIMBEK-M/r1/p2/L42 NIMBEK-P/r2/p2/L65 NIMBEK-J/r1/p1/L88,missing_policy,0,0,0,NIMBEK-J/r1/p1/L88 NIMBEK-P/r2/p2/L65,,35.406,complete,1,0,1,,,34.875
+vault,NIMBEK/fit_conflict,buy,fit_conflict,NIMBEK-B/r2/p2/L24 NIMBEK-M/r1/p2/L43 NIMBEK-F/r1/p1/L48,missing_policy,0,0,0,NIMBEK-F/r1/p1/L48,,32.126,fit_conflict,1,0,1,,,33.904
+vault,NIMBEK/expired,buy,missing_replacement,NIMBEK-B/r2/p2/L25,missing_replacement,1,0,1,,,32.717,missing_replacement,1,0,1,,,34.681
+vault,NIMBEK/last_day,buy,complete,NIMBEK-B/r2/p2/L26 NIMBEK-M/r1/p2/L45 NIMBEK-P/r2/p2/L67 NIMBEK-J/r1/p1/L89,missing_policy,0,0,0,NIMBEK-J/r1/p1/L89 NIMBEK-P/r2/p2/L67,,32.863,complete,1,0,1,,,33.283
+vault,NIMBEK/serial_scope,buy,uncertain,NIMBEK-B/r2/p2/L27,uncertain,1,0,1,,,32.372,uncertain,1,0,1,,,34.136
+vault,NIMBEK/omitted_date,buy,missing_scope,,missing_scope,1,0,,,,21.323,missing_scope,1,0,,,,19.232
+vault,NIMBEK/stock_at_home,stock,stock,NIMBEK-I/r1/p1/L72,stock,1,0,1,,,31.469,stock,1,0,1,,,32.5
+vault,NIMBEK/stock_other_branch,stock,stock,NIMBEK-I/r1/p1/L73,stock,1,0,1,,,32.044,stock,1,0,1,,,32.519
+vault,NIMBEK/zero_inventory,stock,stock,NIMBEK-I/r1/p2/L85,stock,1,0,1,,,33.053,stock,1,0,1,,,36.008
+vault,NIMBEK/ordinary_fit,fit,compatible,NIMBEK-M/r1/p1/L32,compatible,1,0,1,,,30.833,compatible,1,0,1,,,30.919
+vault,NIMBEK/ordinary_exclusion,fit,incompatible,NIMBEK-M/r1/p2/L47,incompatible,1,0,1,,,34.242,incompatible,1,0,1,,,34.849
+vault,NIMBEK/shared_number,buy,fit_conflict,NIMBEK-Z/r1/p1/L110 NIMBEK-M/r1/p2/L43 NIMBEK-F/r1/p1/L48,fit_conflict,1,0,1,,,42.022,fit_conflict,1,0,1,,,39.533
+vault,REDLOOM/current,buy,complete,REDLOOM-B/r2/p1/L11 REDLOOM-M/r1/p1/L32 REDLOOM-P/r2/p1/L54 REDLOOM-I/r1/p1/L72,missing_fit,0,0,0,REDLOOM-I/r1/p1/L72 REDLOOM-M/r1/p1/L32 REDLOOM-P/r2/p1/L54,,57.438,complete,1,0,1,,,59.214
+vault,REDLOOM/prior_revision,buy,complete,REDLOOM-B/r1/p1/L01 REDLOOM-M/r1/p1/L31 REDLOOM-P/r1/p1/L50 REDLOOM-H/r1/p1/L91,complete,1,0,1,,,50.347,complete,1,0,1,,,64.706
+vault,REDLOOM/revision_boundary,buy,complete,REDLOOM-B/r2/p1/L11 REDLOOM-M/r1/p1/L32 REDLOOM-P/r1/p1/L51 REDLOOM-E/r1/p1/L93,complete,1,0,1,,,64.451,complete,1,0,1,,,99.1
+vault,REDLOOM/lookalike,buy,complete,REDLOOM-B/r2/p1/L12 REDLOOM-M/r1/p1/L33 REDLOOM-P/r2/p1/L56 REDLOOM-J/r1/p1/L87,missing_stock,0,0,0,REDLOOM-J/r1/p1/L87,,82.546,complete,1,0,1,,,79.727
+vault,REDLOOM/branch_exception,buy,policy_denied,REDLOOM-B/r2/p1/L11 REDLOOM-M/r1/p1/L32 REDLOOM-P/r2/p1/L55,missing_fit,0,0,0,REDLOOM-M/r1/p1/L32 REDLOOM-P/r2/p1/L55,,66.696,policy_denied,1,0,1,,,76.856
+vault,REDLOOM/model_exception,buy,fit_denied,REDLOOM-B/r2/p1/L11 REDLOOM-M/r1/p2/L47,fit_denied,1,0,1,,,81.158,fit_denied,1,0,1,,,86.417
+vault,REDLOOM/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,83.249,missing_replacement,1,0,,,,78.867
+vault,REDLOOM/conflicting_bulletins,buy,replacement_conflict,REDLOOM-B/r2/p1/L13 REDLOOM-C/r1/p1/L29,replacement_conflict,1,0,1,,,83.6,replacement_conflict,1,0,1,,,87.696
+vault,REDLOOM/old_count,buy,missing_stock,REDLOOM-B/r2/p1/L15 REDLOOM-M/r1/p1/L35 REDLOOM-P/r2/p1/L58 REDLOOM-D/r1/p1/L95,missing_stock,1,0,0,REDLOOM-D/r1/p1/L95,,77.033,missing_stock,1,0,1,,,84.184
+vault,REDLOOM/procurement_conflict,buy,policy_conflict,REDLOOM-B/r2/p1/L16 REDLOOM-M/r1/p1/L36 REDLOOM-P/r2/p1/L59 REDLOOM-Q/r1/p1/L70,missing_stock,0,0,0,REDLOOM-Q/r1/p1/L70,,82.671,policy_conflict,1,0,1,,,86.359
+vault,REDLOOM/other_equipment,buy,missing_fit,REDLOOM-B/r2/p1/L17,missing_fit,1,0,1,,,73.111,missing_fit,1,0,1,,,65.66
+vault,REDLOOM/approval_gap,buy,missing_policy,REDLOOM-B/r2/p1/L18 REDLOOM-M/r1/p1/L38 REDLOOM-Q/r1/p1/L71,missing_policy,1,0,0,REDLOOM-Q/r1/p1/L71,,73.213,missing_policy,1,0,1,,,72.975
+vault,REDLOOM/no_chaining,buy,missing_fit,REDLOOM-B/r2/p2/L19,missing_fit,1,0,1,,,91.298,missing_fit,1,0,1,,,81.719
+vault,REDLOOM/direct_second_link,buy,complete,REDLOOM-B/r2/p2/L20 REDLOOM-M/r1/p1/L39 REDLOOM-P/r2/p2/L62 REDLOOM-I/r1/p1/L79,missing_policy,0,0,0,REDLOOM-I/r1/p1/L79 REDLOOM-P/r2/p2/L62,,75.062,complete,1,0,1,,,86.097
+vault,REDLOOM/undated,buy,uncertain,REDLOOM-B/r2/p2/L21,uncertain,1,0,1,,,76.418,uncertain,1,0,1,,,78.21
+vault,REDLOOM/empty_bin,buy,out_of_stock,REDLOOM-B/r2/p2/L22 REDLOOM-M/r1/p2/L41 REDLOOM-P/r2/p2/L63 REDLOOM-I/r1/p2/L80,missing_policy,0,0,0,REDLOOM-I/r1/p2/L80 REDLOOM-P/r2/p2/L63,,76.097,out_of_stock,1,0,1,,,84.052
+vault,REDLOOM/alternate_vendor,buy,complete,REDLOOM-B/r2/p2/L23 REDLOOM-M/r1/p2/L42 REDLOOM-P/r2/p2/L65 REDLOOM-J/r1/p1/L88,missing_policy,0,0,0,REDLOOM-J/r1/p1/L88 REDLOOM-P/r2/p2/L65,,69.379,complete,1,0,1,,,80.919
+vault,REDLOOM/fit_conflict,buy,fit_conflict,REDLOOM-B/r2/p2/L24 REDLOOM-M/r1/p2/L43 REDLOOM-F/r1/p1/L48,missing_policy,0,0,0,REDLOOM-F/r1/p1/L48,,90.383,fit_conflict,1,0,1,,,72.351
+vault,REDLOOM/expired,buy,missing_replacement,REDLOOM-B/r2/p2/L25,missing_replacement,1,0,1,,,77.278,missing_replacement,1,0,1,,,62.576
+vault,REDLOOM/local_contract,buy,complete,REDLOOM-B/r2/p2/L26 REDLOOM-M/r1/p2/L45 REDLOOM-P/r2/p2/L67 REDLOOM-I/r1/p2/L83,missing_policy,0,0,0,REDLOOM-I/r1/p2/L83 REDLOOM-P/r2/p2/L67,,69.352,complete,1,0,1,,,72.721
+vault,REDLOOM/withdrawn,buy,replacement_denied,REDLOOM-B/r2/p2/L28,replacement_denied,1,0,1,,,61.242,replacement_denied,1,0,1,,,66.558
+vault,REDLOOM/stock_at_home,stock,stock,REDLOOM-I/r1/p1/L72,stock,1,0,1,,,57.911,stock,1,0,1,,,59.058
+vault,REDLOOM/stock_other_branch,stock,stock,REDLOOM-I/r1/p1/L73,stock,1,0,1,,,69.588,stock,1,0,1,,,60.914
+vault,REDLOOM/old_inventory,stock,stock,REDLOOM-D/r1/p1/L95,stock,1,0,1,,,55.993,stock,1,0,1,,,58.351
+vault,REDLOOM/ordinary_fit,fit,compatible,REDLOOM-M/r1/p1/L32,compatible,1,0,1,,,58.436,compatible,1,0,1,,,66.715
+vault,REDLOOM/ordinary_exclusion,fit,incompatible,REDLOOM-M/r1/p2/L47,incompatible,1,0,1,,,57.667,incompatible,1,0,1,,,55.556
+vault,REDLOOM/shared_number,buy,missing_stock,REDLOOM-Z/r1/p1/L110 REDLOOM-M/r1/p1/L35 REDLOOM-P/r2/p1/L58 REDLOOM-D/r1/p1/L95,missing_stock,1,0,1,,,71.872,missing_stock,1,0,1,,,71.541
+vault,THALOR/current,buy,complete,THALOR-B/r2/p1/L11 THALOR-M/r1/p1/L32 THALOR-P/r2/p1/L54 THALOR-I/r1/p1/L72,missing_fit,0,0,0,THALOR-I/r1/p1/L72 THALOR-M/r1/p1/L32 THALOR-P/r2/p1/L54,,69.872,complete,1,0,1,,,88.568
+vault,THALOR/prior_revision,buy,complete,THALOR-B/r1/p1/L01 THALOR-M/r1/p1/L31 THALOR-P/r1/p1/L50 THALOR-H/r1/p1/L91,complete,1,0,1,,,65.992,complete,1,0,1,,,71.6
+vault,THALOR/revision_boundary,buy,complete,THALOR-B/r2/p1/L11 THALOR-M/r1/p1/L32 THALOR-P/r1/p1/L51 THALOR-E/r1/p1/L93,complete,1,0,1,,,76.531,complete,1,0,1,,,74.294
+vault,THALOR/lookalike,buy,complete,THALOR-B/r2/p1/L12 THALOR-M/r1/p1/L33 THALOR-P/r2/p1/L56 THALOR-J/r1/p1/L87,missing_stock,0,0,0,THALOR-J/r1/p1/L87,,76.175,complete,1,0,1,,,78.901
+vault,THALOR/branch_exception,buy,policy_denied,THALOR-B/r2/p1/L11 THALOR-M/r1/p1/L32 THALOR-P/r2/p1/L55,missing_fit,0,0,0,THALOR-M/r1/p1/L32 THALOR-P/r2/p1/L55,,83.058,policy_denied,1,0,1,,,74.551
+vault,THALOR/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,71.827,missing_replacement,1,0,,,,67.3
+vault,THALOR/conflicting_bulletins,buy,replacement_conflict,THALOR-B/r2/p1/L13 THALOR-C/r1/p1/L29,replacement_conflict,1,0,1,,,65.857,replacement_conflict,1,0,1,,,60.866
+vault,THALOR/incompatible,buy,fit_denied,THALOR-B/r2/p1/L14 THALOR-M/r1/p1/L34,fit_denied,1,0,1,,,72.967,fit_denied,1,0,1,,,72.76
+vault,THALOR/old_count,buy,missing_stock,THALOR-B/r2/p1/L15 THALOR-M/r1/p1/L35 THALOR-P/r2/p1/L58 THALOR-D/r1/p1/L95,missing_stock,1,0,0,THALOR-D/r1/p1/L95,,69.489,missing_stock,1,0,1,,,72.002
+vault,THALOR/procurement_conflict,buy,policy_conflict,THALOR-B/r2/p1/L16 THALOR-M/r1/p1/L36 THALOR-P/r2/p1/L59 THALOR-Q/r1/p1/L70,missing_stock,0,0,0,THALOR-Q/r1/p1/L70,,67.618,policy_conflict,1,0,1,,,56.719
+vault,THALOR/fits_other_model,buy,complete,THALOR-B/r2/p1/L17 THALOR-M/r1/p1/L37 THALOR-P/r2/p1/L60 THALOR-I/r1/p1/L77,missing_stock,0,0,0,THALOR-I/r1/p1/L77,,72.287,complete,1,0,1,,,57.699
+vault,THALOR/approval_gap,buy,missing_policy,THALOR-B/r2/p1/L18 THALOR-M/r1/p1/L38 THALOR-Q/r1/p1/L71,missing_policy,1,0,0,THALOR-Q/r1/p1/L71,,67.804,missing_policy,1,0,1,,,74.038
+vault,THALOR/no_chaining,buy,missing_fit,THALOR-B/r2/p2/L19,missing_fit,1,0,1,,,81.2,missing_fit,1,0,1,,,82.947
+vault,THALOR/undated,buy,uncertain,THALOR-B/r2/p2/L21,uncertain,1,0,1,,,67.046,uncertain,1,0,1,,,70.027
+vault,THALOR/empty_bin,buy,out_of_stock,THALOR-B/r2/p2/L22 THALOR-M/r1/p2/L41 THALOR-P/r2/p2/L63 THALOR-I/r1/p2/L80,missing_policy,0,0,0,THALOR-I/r1/p2/L80 THALOR-P/r2/p2/L63,,67.173,out_of_stock,1,0,1,,,59.323
+vault,THALOR/alternate_vendor,buy,complete,THALOR-B/r2/p2/L23 THALOR-M/r1/p2/L42 THALOR-P/r2/p2/L65 THALOR-J/r1/p1/L88,missing_policy,0,0,0,THALOR-J/r1/p1/L88 THALOR-P/r2/p2/L65,,71.62,complete,1,0,1,,,68.064
+vault,THALOR/specified_vendor,buy,policy_denied,THALOR-B/r2/p2/L23 THALOR-M/r1/p2/L42 THALOR-P/r2/p2/L64,missing_policy,0,0,0,THALOR-P/r2/p2/L64,,65.789,policy_denied,1,0,1,,,67.894
+vault,THALOR/fit_conflict,buy,fit_conflict,THALOR-B/r2/p2/L24 THALOR-M/r1/p2/L43 THALOR-F/r1/p1/L48,missing_policy,0,0,0,THALOR-F/r1/p1/L48,,61.661,fit_conflict,1,0,1,,,76.463
+vault,THALOR/expired,buy,missing_replacement,THALOR-B/r2/p2/L25,missing_replacement,1,0,1,,,74.592,missing_replacement,1,0,1,,,78.276
+vault,THALOR/prohibited_contract,buy,policy_denied,THALOR-B/r2/p2/L26 THALOR-M/r1/p2/L45 THALOR-P/r2/p2/L67,missing_policy,0,0,0,THALOR-P/r2/p2/L67,,70.258,policy_denied,1,0,1,,,62.987
+vault,THALOR/withdrawn,buy,replacement_denied,THALOR-B/r2/p2/L28,replacement_denied,1,0,1,,,66.776,replacement_denied,1,0,1,,,69.043
+vault,THALOR/stock_at_home,stock,stock,THALOR-I/r1/p1/L72,stock,1,0,1,,,46.109,stock,1,0,1,,,61.2
+vault,THALOR/stock_other_branch,stock,stock,THALOR-I/r1/p1/L73,stock,1,0,1,,,65.674,stock,1,0,1,,,59.201
+vault,THALOR/old_inventory,stock,stock,THALOR-D/r1/p1/L95,stock,1,0,1,,,58.848,stock,1,0,1,,,56.864
+vault,THALOR/ordinary_fit,fit,compatible,THALOR-M/r1/p1/L32,compatible,1,0,1,,,60.566,compatible,1,0,1,,,57.751
+vault,THALOR/ordinary_exclusion,fit,incompatible,THALOR-M/r1/p2/L47,incompatible,1,0,1,,,58.188,incompatible,1,0,1,,,66.976
+vault,THALOR/shared_number,buy,complete,THALOR-Z/r1/p1/L110 THALOR-M/r1/p1/L32 THALOR-P/r2/p1/L54 THALOR-I/r1/p1/L72,complete,1,0,1,,,70.577,complete,1,0,1,,,75.165
+vault,VENTARO/current,buy,complete,VENTARO-B/r2/p1/L11 VENTARO-M/r1/p1/L32 VENTARO-P/r2/p1/L54 VENTARO-I/r1/p1/L72,missing_fit,0,0,0,VENTARO-I/r1/p1/L72 VENTARO-M/r1/p1/L32 VENTARO-P/r2/p1/L54,,68.934,complete,1,0,1,,,83.826
+vault,VENTARO/prior_revision,buy,complete,VENTARO-B/r1/p1/L01 VENTARO-M/r1/p1/L31 VENTARO-P/r1/p1/L50 VENTARO-H/r1/p1/L91,complete,1,0,1,,,84.558,complete,1,0,1,,,66.331
+vault,VENTARO/lookalike,buy,complete,VENTARO-B/r2/p1/L12 VENTARO-M/r1/p1/L33 VENTARO-P/r2/p1/L56 VENTARO-J/r1/p1/L87,missing_stock,0,0,0,VENTARO-J/r1/p1/L87,,60.614,complete,1,0,1,,,61.853
+vault,VENTARO/branch_exception,buy,policy_denied,VENTARO-B/r2/p1/L11 VENTARO-M/r1/p1/L32 VENTARO-P/r2/p1/L55,missing_fit,0,0,0,VENTARO-M/r1/p1/L32 VENTARO-P/r2/p1/L55,,62.466,policy_denied,1,0,1,,,65.678
+vault,VENTARO/future_policy,buy,missing_policy,VENTARO-B/r2/p1/L11 VENTARO-M/r1/p1/L32 VENTARO-P/r2/p2/L69,missing_fit,0,0,0,VENTARO-M/r1/p1/L32 VENTARO-P/r2/p2/L69,,64.853,missing_policy,1,0,1,,,61.864
+vault,VENTARO/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,61.84,missing_replacement,1,0,,,,71.742
+vault,VENTARO/conflicting_bulletins,buy,replacement_conflict,VENTARO-B/r2/p1/L13 VENTARO-C/r1/p1/L29,replacement_conflict,1,0,1,,,55.349,replacement_conflict,1,0,1,,,72.545
+vault,VENTARO/incompatible,buy,fit_denied,VENTARO-B/r2/p1/L14 VENTARO-M/r1/p1/L34,fit_denied,1,0,1,,,74.943,fit_denied,1,0,1,,,68.01
+vault,VENTARO/old_count,buy,missing_stock,VENTARO-B/r2/p1/L15 VENTARO-M/r1/p1/L35 VENTARO-P/r2/p1/L58 VENTARO-D/r1/p1/L95,missing_stock,1,0,0,VENTARO-D/r1/p1/L95,,73.38,missing_stock,1,0,1,,,70.752
+vault,VENTARO/procurement_conflict,buy,policy_conflict,VENTARO-B/r2/p1/L16 VENTARO-M/r1/p1/L36 VENTARO-P/r2/p1/L59 VENTARO-Q/r1/p1/L70,missing_stock,0,0,0,VENTARO-Q/r1/p1/L70,,82.412,policy_conflict,1,0,1,,,70.03
+vault,VENTARO/other_equipment,buy,missing_fit,VENTARO-B/r2/p1/L17,missing_fit,1,0,1,,,68.647,missing_fit,1,0,1,,,73.975
+vault,VENTARO/approval_gap,buy,missing_policy,VENTARO-B/r2/p1/L18 VENTARO-M/r1/p1/L38 VENTARO-Q/r1/p1/L71,missing_policy,1,0,0,VENTARO-Q/r1/p1/L71,,77.882,missing_policy,1,0,1,,,75.444
+vault,VENTARO/no_chaining,buy,missing_fit,VENTARO-B/r2/p2/L19,missing_fit,1,0,1,,,75.766,missing_fit,1,0,1,,,77.873
+vault,VENTARO/undated,buy,uncertain,VENTARO-B/r2/p2/L21,uncertain,1,0,1,,,76.705,uncertain,1,0,1,,,69.188
+vault,VENTARO/empty_bin,buy,out_of_stock,VENTARO-B/r2/p2/L22 VENTARO-M/r1/p2/L41 VENTARO-P/r2/p2/L63 VENTARO-I/r1/p2/L80,missing_policy,0,0,0,VENTARO-I/r1/p2/L80 VENTARO-P/r2/p2/L63,,76.992,out_of_stock,1,0,1,,,79.401
+vault,VENTARO/alternate_vendor,buy,complete,VENTARO-B/r2/p2/L23 VENTARO-M/r1/p2/L42 VENTARO-P/r2/p2/L65 VENTARO-J/r1/p1/L88,missing_policy,0,0,0,VENTARO-J/r1/p1/L88 VENTARO-P/r2/p2/L65,,77.674,complete,1,0,1,,,78.546
+vault,VENTARO/specified_vendor,buy,policy_denied,VENTARO-B/r2/p2/L23 VENTARO-M/r1/p2/L42 VENTARO-P/r2/p2/L64,missing_policy,0,0,0,VENTARO-P/r2/p2/L64,,79.512,policy_denied,1,0,1,,,85.282
+vault,VENTARO/fit_conflict,buy,fit_conflict,VENTARO-B/r2/p2/L24 VENTARO-M/r1/p2/L43 VENTARO-F/r1/p1/L48,missing_policy,0,0,0,VENTARO-F/r1/p1/L48,,86.988,fit_conflict,1,0,1,,,84.631
+vault,VENTARO/expired,buy,missing_replacement,VENTARO-B/r2/p2/L25,missing_replacement,1,0,1,,,74.419,missing_replacement,1,0,1,,,66.042
+vault,VENTARO/expired_contract,buy,missing_policy,VENTARO-B/r2/p2/L26 VENTARO-M/r1/p2/L45 VENTARO-P/r2/p2/L67,missing_policy,1,0,0,VENTARO-P/r2/p2/L67,,65.219,missing_policy,1,0,1,,,75.949
+vault,VENTARO/serial_scope,buy,uncertain,VENTARO-B/r2/p2/L27,uncertain,1,0,1,,,78.703,uncertain,1,0,1,,,77.253
+vault,VENTARO/omitted_date,buy,missing_scope,,missing_scope,1,0,,,,50.749,missing_scope,1,0,,,,46.088
+vault,VENTARO/stock_at_home,stock,stock,VENTARO-I/r1/p1/L72,stock,1,0,1,,,67.364,stock,1,0,1,,,70.092
+vault,VENTARO/stock_other_branch,stock,stock,VENTARO-I/r1/p1/L73,stock,1,0,1,,,74.373,stock,1,0,1,,,71.114
+vault,VENTARO/zero_inventory,stock,stock,VENTARO-I/r1/p2/L85,stock,1,0,1,,,63.892,stock,1,0,1,,,85.017
+vault,VENTARO/ordinary_fit,fit,compatible,VENTARO-M/r1/p1/L32,compatible,1,0,1,,,64.874,compatible,1,0,1,,,73.188
+vault,VENTARO/ordinary_exclusion,fit,incompatible,VENTARO-M/r1/p2/L47,incompatible,1,0,1,,,71.971,incompatible,1,0,1,,,83.917
+vault,VENTARO/shared_number,buy,missing_fit,VENTARO-Z/r1/p1/L110,missing_fit,1,0,1,,,81.011,missing_fit,1,0,1,,,77.401
+vault,RAINFEN/current,buy,complete,RAINFEN-B/r2/p1/L11 RAINFEN-M/r1/p1/L32 RAINFEN-P/r2/p1/L54 RAINFEN-I/r1/p1/L72,missing_fit,0,0,0,RAINFEN-I/r1/p1/L72 RAINFEN-M/r1/p1/L32 RAINFEN-P/r2/p1/L54,,77.36,complete,1,0,1,,,97.35
+vault,RAINFEN/prior_revision,buy,complete,RAINFEN-B/r1/p1/L01 RAINFEN-M/r1/p1/L31 RAINFEN-P/r1/p1/L50 RAINFEN-H/r1/p1/L91,complete,1,0,1,,,94.929,complete,1,0,1,,,77.801
+vault,RAINFEN/revision_boundary,buy,complete,RAINFEN-B/r2/p1/L11 RAINFEN-M/r1/p1/L32 RAINFEN-P/r1/p1/L51 RAINFEN-E/r1/p1/L93,complete,1,0,1,,,99.859,complete,1,0,1,,,80.892
+vault,RAINFEN/lookalike,buy,complete,RAINFEN-B/r2/p1/L12 RAINFEN-M/r1/p1/L33 RAINFEN-P/r2/p1/L56 RAINFEN-J/r1/p1/L87,missing_stock,0,0,0,RAINFEN-J/r1/p1/L87,,87.526,complete,1,0,1,,,98.357
+vault,RAINFEN/branch_exception,buy,policy_denied,RAINFEN-B/r2/p1/L11 RAINFEN-M/r1/p1/L32 RAINFEN-P/r2/p1/L55,missing_fit,0,0,0,RAINFEN-M/r1/p1/L32 RAINFEN-P/r2/p1/L55,,84.028,policy_denied,1,0,1,,,92.735
+vault,RAINFEN/model_exception,buy,fit_denied,RAINFEN-B/r2/p1/L11 RAINFEN-M/r1/p2/L47,fit_denied,1,0,1,,,78.675,fit_denied,1,0,1,,,74.725
+vault,RAINFEN/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,77.345,missing_replacement,1,0,,,,87.629
+vault,RAINFEN/conflicting_bulletins,buy,replacement_conflict,RAINFEN-B/r2/p1/L13 RAINFEN-C/r1/p1/L29,replacement_conflict,1,0,1,,,88.021,replacement_conflict,1,0,1,,,91.31
+vault,RAINFEN/old_count,buy,missing_stock,RAINFEN-B/r2/p1/L15 RAINFEN-M/r1/p1/L35 RAINFEN-P/r2/p1/L58 RAINFEN-D/r1/p1/L95,missing_stock,1,0,0,RAINFEN-D/r1/p1/L95,,88.684,missing_stock,1,0,1,,,75.396
+vault,RAINFEN/procurement_conflict,buy,policy_conflict,RAINFEN-B/r2/p1/L16 RAINFEN-M/r1/p1/L36 RAINFEN-P/r2/p1/L59 RAINFEN-Q/r1/p1/L70,missing_stock,0,0,0,RAINFEN-Q/r1/p1/L70,,81.561,policy_conflict,1,0,1,,,88.463
+vault,RAINFEN/other_equipment,buy,missing_fit,RAINFEN-B/r2/p1/L17,missing_fit,1,0,1,,,75.692,missing_fit,1,0,1,,,73.322
+vault,RAINFEN/approval_gap,buy,missing_policy,RAINFEN-B/r2/p1/L18 RAINFEN-M/r1/p1/L38 RAINFEN-Q/r1/p1/L71,missing_policy,1,0,0,RAINFEN-Q/r1/p1/L71,,56.711,missing_policy,1,0,1,,,89.31
+vault,RAINFEN/no_chaining,buy,missing_fit,RAINFEN-B/r2/p2/L19,missing_fit,1,0,1,,,67.234,missing_fit,1,0,1,,,64.853
+vault,RAINFEN/direct_second_link,buy,complete,RAINFEN-B/r2/p2/L20 RAINFEN-M/r1/p1/L39 RAINFEN-P/r2/p2/L62 RAINFEN-I/r1/p1/L79,missing_policy,0,0,0,RAINFEN-I/r1/p1/L79 RAINFEN-P/r2/p2/L62,,70.906,complete,1,0,1,,,57.798
+vault,RAINFEN/undated,buy,uncertain,RAINFEN-B/r2/p2/L21,uncertain,1,0,1,,,76.076,uncertain,1,0,1,,,69.778
+vault,RAINFEN/empty_bin,buy,out_of_stock,RAINFEN-B/r2/p2/L22 RAINFEN-M/r1/p2/L41 RAINFEN-P/r2/p2/L63 RAINFEN-I/r1/p2/L80,missing_policy,0,0,0,RAINFEN-I/r1/p2/L80 RAINFEN-P/r2/p2/L63,,66.864,out_of_stock,1,0,1,,,64.317
+vault,RAINFEN/alternate_vendor,buy,complete,RAINFEN-B/r2/p2/L23 RAINFEN-M/r1/p2/L42 RAINFEN-P/r2/p2/L65 RAINFEN-J/r1/p1/L88,missing_policy,0,0,0,RAINFEN-J/r1/p1/L88 RAINFEN-P/r2/p2/L65,,64.056,complete,1,0,1,,,67.956
+vault,RAINFEN/fit_conflict,buy,fit_conflict,RAINFEN-B/r2/p2/L24 RAINFEN-M/r1/p2/L43 RAINFEN-F/r1/p1/L48,missing_policy,0,0,0,RAINFEN-F/r1/p1/L48,,66.176,fit_conflict,1,0,1,,,183.395
+vault,RAINFEN/expired,buy,missing_replacement,RAINFEN-B/r2/p2/L25,missing_replacement,1,0,1,,,81.397,missing_replacement,1,0,1,,,60.156
+vault,RAINFEN/local_contract,buy,complete,RAINFEN-B/r2/p2/L26 RAINFEN-M/r1/p2/L45 RAINFEN-P/r2/p2/L67 RAINFEN-I/r1/p2/L83,missing_policy,0,0,0,RAINFEN-I/r1/p2/L83 RAINFEN-P/r2/p2/L67,,50.38,complete,1,0,1,,,71.073
+vault,RAINFEN/withdrawn,buy,replacement_denied,RAINFEN-B/r2/p2/L28,replacement_denied,1,0,1,,,65.874,replacement_denied,1,0,1,,,64.198
+vault,RAINFEN/stock_at_home,stock,stock,RAINFEN-I/r1/p1/L72,stock,1,0,1,,,63.503,stock,1,0,1,,,58.448
+vault,RAINFEN/stock_other_branch,stock,stock,RAINFEN-I/r1/p1/L73,stock,1,0,1,,,61.04,stock,1,0,1,,,55.482
+vault,RAINFEN/old_inventory,stock,stock,RAINFEN-D/r1/p1/L95,stock,1,0,1,,,57.04,stock,1,0,1,,,51.233
+vault,RAINFEN/ordinary_fit,fit,compatible,RAINFEN-M/r1/p1/L32,compatible,1,0,1,,,57.346,compatible,1,0,1,,,60.827
+vault,RAINFEN/ordinary_exclusion,fit,incompatible,RAINFEN-M/r1/p2/L47,incompatible,1,0,1,,,59.29,incompatible,1,0,1,,,62.851
+vault,RAINFEN/shared_number,buy,complete,RAINFEN-Z/r1/p1/L110 RAINFEN-M/r1/p1/L33 RAINFEN-P/r2/p1/L56 RAINFEN-J/r1/p1/L87,complete,1,0,1,,,69.895,complete,1,0,1,,,86.468
+vault,COPPERLY/current,buy,complete,COPPERLY-B/r2/p1/L11 COPPERLY-M/r1/p1/L32 COPPERLY-P/r2/p1/L54 COPPERLY-I/r1/p1/L72,missing_fit,0,0,0,COPPERLY-I/r1/p1/L72 COPPERLY-M/r1/p1/L32 COPPERLY-P/r2/p1/L54,,74.05,complete,1,0,1,,,70.213
+vault,COPPERLY/prior_revision,buy,complete,COPPERLY-B/r1/p1/L01 COPPERLY-M/r1/p1/L31 COPPERLY-P/r1/p1/L50 COPPERLY-H/r1/p1/L91,complete,1,0,1,,,63.136,complete,1,0,1,,,52.334
+vault,COPPERLY/lookalike,buy,complete,COPPERLY-B/r2/p1/L12 COPPERLY-M/r1/p1/L33 COPPERLY-P/r2/p1/L56 COPPERLY-J/r1/p1/L87,missing_stock,0,0,0,COPPERLY-J/r1/p1/L87,,68.44,complete,1,0,1,,,69.643
+vault,COPPERLY/branch_exception,buy,policy_denied,COPPERLY-B/r2/p1/L11 COPPERLY-M/r1/p1/L32 COPPERLY-P/r2/p1/L55,missing_fit,0,0,0,COPPERLY-M/r1/p1/L32 COPPERLY-P/r2/p1/L55,,73.47,policy_denied,1,0,1,,,74.637
+vault,COPPERLY/future_policy,buy,missing_policy,COPPERLY-B/r2/p1/L11 COPPERLY-M/r1/p1/L32 COPPERLY-P/r2/p2/L69,missing_fit,0,0,0,COPPERLY-M/r1/p1/L32 COPPERLY-P/r2/p2/L69,,62.883,missing_policy,1,0,1,,,65.024
+vault,COPPERLY/model_exception,buy,fit_denied,COPPERLY-B/r2/p1/L11 COPPERLY-M/r1/p2/L47,fit_denied,1,0,1,,,64.624,fit_denied,1,0,1,,,68.274
+vault,COPPERLY/catalog_only,buy,missing_replacement,,missing_replacement,1,0,,,,75.836,missing_replacement,1,0,,,,68.422
+vault,COPPERLY/conflicting_bulletins,buy,replacement_conflict,COPPERLY-B/r2/p1/L13 COPPERLY-C/r1/p1/L29,replacement_conflict,1,0,1,,,68.618,replacement_conflict,1,0,1,,,66.685
+vault,COPPERLY/old_count,buy,missing_stock,COPPERLY-B/r2/p1/L15 COPPERLY-M/r1/p1/L35 COPPERLY-P/r2/p1/L58 COPPERLY-D/r1/p1/L95,missing_stock,1,0,0,COPPERLY-D/r1/p1/L95,,70.095,missing_stock,1,0,1,,,73.591
+vault,COPPERLY/procurement_conflict,buy,policy_conflict,COPPERLY-B/r2/p1/L16 COPPERLY-M/r1/p1/L36 COPPERLY-P/r2/p1/L59 COPPERLY-Q/r1/p1/L70,missing_stock,0,0,0,COPPERLY-Q/r1/p1/L70,,67.832,policy_conflict,1,0,1,,,69.299
+vault,COPPERLY/fits_other_model,buy,complete,COPPERLY-B/r2/p1/L17 COPPERLY-M/r1/p1/L37 COPPERLY-P/r2/p1/L60 COPPERLY-I/r1/p1/L77,missing_stock,0,0,0,COPPERLY-I/r1/p1/L77,,64.823,complete,1,0,1,,,63.25
+vault,COPPERLY/approval_gap,buy,missing_policy,COPPERLY-B/r2/p1/L18 COPPERLY-M/r1/p1/L38 COPPERLY-Q/r1/p1/L71,missing_policy,1,0,0,COPPERLY-Q/r1/p1/L71,,57.811,missing_policy,1,0,1,,,85.958
+vault,COPPERLY/no_chaining,buy,missing_fit,COPPERLY-B/r2/p2/L19,missing_fit,1,0,1,,,83.37,missing_fit,1,0,1,,,80.749
+vault,COPPERLY/direct_second_link,buy,complete,COPPERLY-B/r2/p2/L20 COPPERLY-M/r1/p1/L39 COPPERLY-P/r2/p2/L62 COPPERLY-I/r1/p1/L79,missing_policy,0,0,0,COPPERLY-I/r1/p1/L79 COPPERLY-P/r2/p2/L62,,124.019,complete,1,0,1,,,97.976
+vault,COPPERLY/undated,buy,uncertain,COPPERLY-B/r2/p2/L21,uncertain,1,0,1,,,88.284,uncertain,1,0,1,,,92.013
+vault,COPPERLY/empty_bin,buy,out_of_stock,COPPERLY-B/r2/p2/L22 COPPERLY-M/r1/p2/L41 COPPERLY-P/r2/p2/L63 COPPERLY-I/r1/p2/L80,missing_policy,0,0,0,COPPERLY-I/r1/p2/L80 COPPERLY-P/r2/p2/L63,,72.897,out_of_stock,1,0,1,,,80.708
+vault,COPPERLY/alternate_vendor,buy,complete,COPPERLY-B/r2/p2/L23 COPPERLY-M/r1/p2/L42 COPPERLY-P/r2/p2/L65 COPPERLY-J/r1/p1/L88,missing_policy,0,0,0,COPPERLY-J/r1/p1/L88 COPPERLY-P/r2/p2/L65,,86.541,complete,1,0,1,,,79.567
+vault,COPPERLY/fit_conflict,buy,fit_conflict,COPPERLY-B/r2/p2/L24 COPPERLY-M/r1/p2/L43 COPPERLY-F/r1/p1/L48,missing_policy,0,0,0,COPPERLY-F/r1/p1/L48,,83.359,fit_conflict,1,0,1,,,81.701
+vault,COPPERLY/expired,buy,missing_replacement,COPPERLY-B/r2/p2/L25,missing_replacement,1,0,1,,,63.93,missing_replacement,1,0,1,,,63.939
+vault,COPPERLY/last_day,buy,complete,COPPERLY-B/r2/p2/L26 COPPERLY-M/r1/p2/L45 COPPERLY-P/r2/p2/L67 COPPERLY-J/r1/p1/L89,missing_policy,0,0,0,COPPERLY-J/r1/p1/L89 COPPERLY-P/r2/p2/L67,,64.364,complete,1,0,1,,,71.654
+vault,COPPERLY/serial_scope,buy,uncertain,COPPERLY-B/r2/p2/L27,uncertain,1,0,1,,,66.453,uncertain,1,0,1,,,73.758
+vault,COPPERLY/omitted_date,buy,missing_scope,,missing_scope,1,0,,,,36.816,missing_scope,1,0,,,,34.943
+vault,COPPERLY/stock_at_home,stock,stock,COPPERLY-I/r1/p1/L72,stock,1,0,1,,,53.441,stock,1,0,1,,,62.035
+vault,COPPERLY/stock_other_branch,stock,stock,COPPERLY-I/r1/p1/L73,stock,1,0,1,,,59.205,stock,1,0,1,,,59.94
+vault,COPPERLY/zero_inventory,stock,stock,COPPERLY-I/r1/p2/L85,stock,1,0,1,,,63.946,stock,1,0,1,,,63.663
+vault,COPPERLY/ordinary_fit,fit,compatible,COPPERLY-M/r1/p1/L32,compatible,1,0,1,,,54.712,compatible,1,0,1,,,71.472
+vault,COPPERLY/ordinary_exclusion,fit,incompatible,COPPERLY-M/r1/p2/L47,incompatible,1,0,1,,,53.297,incompatible,1,0,1,,,59.567
+vault,COPPERLY/shared_number,buy,policy_conflict,COPPERLY-Z/r1/p1/L110 COPPERLY-M/r1/p1/L36 COPPERLY-P/r2/p1/L59 COPPERLY-Q/r1/p1/L70,policy_conflict,1,0,1,,,68.679,policy_conflict,1,0,1,,,61.419

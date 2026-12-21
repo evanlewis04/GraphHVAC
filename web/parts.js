@@ -20,7 +20,7 @@ window.createPartsDesk = ({ input, form, autosize, openAdmin, closeAdmin, escape
     document.getElementById("parts-example").addEventListener("click", () => fill(example));
     update();
 
-    const graph = (citations) => {
+    const graph = (citations, day) => {
         const node = (data) => `<span class="desk-node"><small>${escapeHTML(data.kind)}</small>
             ${escapeHTML(data.id)}</span>`;
         const edges = citations.filter(c => c.record.edge).map(c => {
@@ -30,8 +30,11 @@ window.createPartsDesk = ({ input, form, autosize, openAdmin, closeAdmin, escape
                 stock: `${value} units at ${branch}`,
             }[edge.type];
             const denial = value === "NO" ? "Denied / " : "";
+            const { start, end } = c.record;
+            const validity = start > day ? `Starts ${start} / `
+                : end !== "OPEN" && end < day ? `Expired ${end} / ` : "";
             return `<div class="desk-edge">${node(edge.from)}
-                <span class="desk-predicate">${escapeHTML(denial + predicate)} &rarr;</span>
+                <span class="desk-predicate">${escapeHTML(validity + denial + predicate)} &rarr;</span>
                 ${node(edge.to)} [${c.id}]</div>`;
         });
         return edges.length ? `<details class="desk-graph">
@@ -41,7 +44,8 @@ window.createPartsDesk = ({ input, form, autosize, openAdmin, closeAdmin, escape
     const render = (ev, question) => {
         const { evidence, citations } = ev;
         const { steps, scope, status, retrieval } = evidence;
-        const label = { supported: "Supported route", review: "Needs review",
+        const comparison = evidence.mode === "parts_hybrid" && scope?.task === "buy";
+        const label = { supported: comparison ? "Candidate from search" : "Supported route", review: "Needs review",
                         blocked: "Route blocked", lookup: "Record found" };
         const key = JSON.stringify([evidence.mode, question]);
         const prior = previous.get(key);
@@ -55,9 +59,14 @@ window.createPartsDesk = ({ input, form, autosize, openAdmin, closeAdmin, escape
         let delta = "";
         if (prior) {
             const before = prior.evidence;
+            const proofIds = (result, step) => result.citations
+                .filter(c => step.citations.includes(c.id))
+                .map(c => [c.record.source.sha256, c.record.page, c.record.line].join("/"))
+                .sort().join(",");
             const edits = steps.filter((s, i) => {
                 const prev = before.steps[i];
-                return prev && (s.detail !== prev.detail || s.state !== prev.state);
+                return prev && (s.detail !== prev.detail || s.state !== prev.state
+                    || proofIds(prior, prev) !== proofIds(ev, s));
             });
             const changed = edits.map(s => {
                 const first = citations.find(c => c.id === s.citations[0]);
@@ -82,7 +91,8 @@ window.createPartsDesk = ({ input, form, autosize, openAdmin, closeAdmin, escape
             <div class="desk-scope">${escapeHTML(context)}</div>
             ${delta}
             <ol class="desk-path">${checks}</ol>
-            ${retrieval.traversed ? graph(citations) : ""}
+            ${retrieval.traversed ? graph(citations, scope.day) : ""}
+            ${comparison ? '<div class="desk-notice">Comparison only. Hybrid search can miss conflicting records on other pages.</div>' : ""}
             <div class="desk-note">No live stock check or order. Only dated evidence from uploaded PDFs is used.</div>
         </section>`;
     };

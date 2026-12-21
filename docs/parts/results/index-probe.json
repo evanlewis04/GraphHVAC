@@ -1,0 +1,86 @@
+{
+  "split": "test",
+  "exploratory": true,
+  "pdf_set_sha256": "f5f4aa44dd49f631fa3cab75399fc6e48fe04ac4d08cfe04dfaa38ee7fb26535",
+  "documents_per_store": 170,
+  "compared_indexes": [
+    "new_part",
+    "old_part",
+    "uncertain"
+  ],
+  "paired_difference_indexed_minus_page_only": {
+    "upload_ms": {
+      "min": -960.873,
+      "median": 1714.56,
+      "max": 2099.75
+    },
+    "write_checks_ms": {
+      "min": -197.226,
+      "median": -89.447,
+      "max": -71.035
+    },
+    "sqlite_bytes": {
+      "min": 73728,
+      "median": 73728.0,
+      "max": 73728
+    }
+  },
+  "pairs_in_run_order": [
+    {
+      "page_only": {
+        "upload_ms": 7832.517,
+        "write_checks_ms": 399.132,
+        "sqlite_bytes": 2572288,
+        "records_sha256": "1a530c112042f3cb4c42bda3f33e74cb51127b08e2456e9e1fd52ca711a9dd2e"
+      },
+      "indexed": {
+        "upload_ms": 9623.118,
+        "write_checks_ms": 328.097,
+        "sqlite_bytes": 2646016,
+        "records_sha256": "1a530c112042f3cb4c42bda3f33e74cb51127b08e2456e9e1fd52ca711a9dd2e"
+      }
+    },
+    {
+      "indexed": {
+        "upload_ms": 10588.063,
+        "write_checks_ms": 345.089,
+        "sqlite_bytes": 2646016,
+        "records_sha256": "1a530c112042f3cb4c42bda3f33e74cb51127b08e2456e9e1fd52ca711a9dd2e"
+      },
+      "page_only": {
+        "upload_ms": 8488.313,
+        "write_checks_ms": 451.622,
+        "sqlite_bytes": 2572288,
+        "records_sha256": "1a530c112042f3cb4c42bda3f33e74cb51127b08e2456e9e1fd52ca711a9dd2e"
+      }
+    },
+    {
+      "page_only": {
+        "upload_ms": 9137.007,
+        "write_checks_ms": 449.633,
+        "sqlite_bytes": 2572288,
+        "records_sha256": "1a530c112042f3cb4c42bda3f33e74cb51127b08e2456e9e1fd52ca711a9dd2e"
+      },
+      "indexed": {
+        "upload_ms": 10775.526,
+        "write_checks_ms": 377.272,
+        "sqlite_bytes": 2646016,
+        "records_sha256": "1a530c112042f3cb4c42bda3f33e74cb51127b08e2456e9e1fd52ca711a9dd2e"
+      }
+    },
+    {
+      "indexed": {
+        "upload_ms": 9264.156,
+        "write_checks_ms": 323.176,
+        "sqlite_bytes": 2646016,
+        "records_sha256": "1a530c112042f3cb4c42bda3f33e74cb51127b08e2456e9e1fd52ca711a9dd2e"
+      },
+      "page_only": {
+        "upload_ms": 10225.029,
+        "write_checks_ms": 520.402,
+        "sqlite_bytes": 2572288,
+        "records_sha256": "1a530c112042f3cb4c42bda3f33e74cb51127b08e2456e9e1fd52ca711a9dd2e"
+      }
+    }
+  ]
+}

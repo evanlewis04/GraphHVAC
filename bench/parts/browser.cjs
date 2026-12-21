@@ -94,12 +94,17 @@ async function run() {
             "Page should not scroll horizontally at mobile width.");
         assert.ok(await page.locator(".desk-result").last().evaluate(el => el.scrollWidth <= el.clientWidth+1));
         await page.setViewportSize({width: 1200, height: 880});
+        await page.locator("#question").fill(requests[0].question.replace("2026-07-14","2026-07-15"));
+        await send(/Needs review/, () => page.locator("#send-button").click());
+        await last.locator(".desk-graph summary").click();
+        assert.match(await last.locator(".desk-graph").innerText(), /Expired 2026-07-14/);
         await upload("2-upload", /Already imported/);
         await page.locator("#admin-close").click();
         await page.selectOption("#chat-mode", "parts_hybrid");
         await page.locator("#parts-example").click();
         await send(/SV-170R via NORTHWAY/, () => page.locator("#question").press("Enter"));
         assert.equal(requests.at(-1).mode,"parts_hybrid");
+        assert.match(await last.locator(".desk-notice").innerText(), /Comparison only/);
         await upload("3-revise", /Supersedes revision/);
         await send(/Route blocked/, () => page.locator(".desk-feedback .desk-rerun").click());
         await page.reload();
