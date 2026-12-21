@@ -52,13 +52,15 @@ async function run() {
         };
         await page.goto(base);
         assert.equal(await page.locator("#chat-mode").inputValue(), "agent");
-        assert.equal(await page.locator(".suggested-card").count(), 4);
+        assert.equal(await page.locator(".suggested-card").count(), 6);
+        assert.ok(await page.locator("#open-about").isVisible());
         assert.equal(await page.locator("#parts-tools").isVisible(), false);
         await screenshot("standard");
         await page.selectOption("#chat-mode", "parts_graph");
         await upload("1-start", /Reference only/);
         await page.locator("#admin-close").click();
         await page.locator("#parts-example").click();
+        await page.waitForFunction(() => document.querySelector("#question").value.includes("SV-170"));
         await send(/Needs review/, () => page.locator("#send-button").click());
         assert.equal(await last.locator(".cite-card").count(), 1);
         assert.match(await last.locator(".cite-card").textContent(), /Reference only/);
@@ -102,6 +104,7 @@ async function run() {
         await page.locator("#admin-close").click();
         await page.selectOption("#chat-mode", "parts_hybrid");
         await page.locator("#parts-example").click();
+        await page.waitForFunction(() => document.querySelector("#question").value.includes("SV-170"));
         await send(/SV-170R via NORTHWAY/, () => page.locator("#question").press("Enter"));
         assert.equal(requests.at(-1).mode,"parts_hybrid");
         assert.match(await last.locator(".desk-notice").innerText(), /Comparison only/);

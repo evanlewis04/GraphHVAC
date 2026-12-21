@@ -42,6 +42,9 @@ build-backend = "setuptools.build_meta"
 where = ["."]
 include = ["src*"]
 
+[tool.setuptools.package-data]
+"src.parts" = ["example/*.pdf"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py311"

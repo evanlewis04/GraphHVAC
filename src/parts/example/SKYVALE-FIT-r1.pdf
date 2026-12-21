@@ -1,0 +1,186 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/BaseFont /Courier-Bold /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+5 0 obj
+<<
+/Contents 9 0 R /MediaBox [ 0 0 612 792 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+6 0 obj
+<<
+/PageMode /UseNone /Pages 8 0 R /Type /Catalog
+>>
+endobj
+7 0 obj
+<<
+/Author (GraphHVAC / synthetic case lab) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (unspecified) /Title (FICTIONAL - SKYVALE-FIT revision 1) /Trapped /False
+>>
+endobj
+8 0 obj
+<<
+/Count 1 /Kids [ 5 0 R ] /Type /Pages
+>>
+endobj
+9 0 obj
+<<
+/Length 3469
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.027451 .431373 .407843 rg
+n 0 784 612 8 re f*
+.027451 .431373 .407843 rg
+BT /F2 10 Tf 12 TL ET
+BT 1 0 0 1 38 744 Tm (FICTIONAL  /  TRAINING ONLY) Tj T* ET
+.266667 .368627 .443137 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 389 744 Tm (APPLICATION REGISTER) Tj T* ET
+.078431 .160784 .239216 rg
+BT /F2 25 Tf 30 TL ET
+BT 1 0 0 1 38 694 Tm (Equipment compatibility) Tj T* ET
+.266667 .368627 .443137 rg
+BT /F1 12 Tf 14.4 TL ET
+BT 1 0 0 1 38 668 Tm (SKYVALE   /   Return Fan Relay   /   Service parts) Tj T* ET
+.709804 .776471 .807843 rg
+n 38 641 536 1 re f*
+.078431 .160784 .239216 rg
+BT /F2 11 Tf 13.2 TL ET
+BT 1 0 0 1 38 618 Tm (Document SKYVALE-FIT    Revision 1    Supersedes NONE) Tj T* ET
+.078431 .160784 .239216 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 38 596 Tm (Manufacturer SKYVALE    Issuer SKYVALE    Effective 2026-06-01) Tj T* ET
+.078431 .160784 .239216 rg
+BT /F1 11 Tf 13.2 TL ET
+BT 1 0 0 1 38 544 Tm (Use the complete equipment model, including the final suffix.) Tj T* ET
+.266667 .368627 .443137 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 38 525 Tm (A listed fit does not establish a replacement or a purchasing route.) Tj T* ET
+.078431 .160784 .239216 rg
+n 38 475 536 26 re f*
+1 1 1 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 48 484 Tm (Line) Tj T* ET
+1 1 1 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 127.26 484 Tm (Part) Tj T* ET
+1 1 1 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 223.62 484 Tm (Model) Tj T* ET
+1 1 1 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 319.98 484 Tm (Status) Tj T* ET
+1 1 1 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 410.64 484 Tm (From) Tj T* ET
+1 1 1 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 524.1 484 Tm (Through) Tj T* ET
+.937255 .956863 .968627 rg
+n 38 449 536 26 re f*
+.078431 .160784 .239216 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 48 458 Tm (01) Tj T* ET
+.078431 .160784 .239216 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 127.26 458 Tm (SV-170R) Tj T* ET
+.078431 .160784 .239216 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 223.62 458 Tm (FAN-72) Tj T* ET
+.078431 .160784 .239216 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 319.98 458 Tm (YES) Tj T* ET
+.078431 .160784 .239216 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 410.64 458 Tm (2026-06-01) Tj T* ET
+.078431 .160784 .239216 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 524.1 458 Tm (OPEN) Tj T* ET
+1 1 1 rg
+n 38 423 536 26 re f*
+.078431 .160784 .239216 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 48 432 Tm (02) Tj T* ET
+.078431 .160784 .239216 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 127.26 432 Tm (SV-170R) Tj T* ET
+.078431 .160784 .239216 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 223.62 432 Tm (FAN-72H) Tj T* ET
+.078431 .160784 .239216 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 319.98 432 Tm (NO) Tj T* ET
+.078431 .160784 .239216 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 410.64 432 Tm (2026-06-01) Tj T* ET
+.078431 .160784 .239216 rg
+BT /F3 9.5 Tf 11.4 TL ET
+BT 1 0 0 1 524.1 432 Tm (OPEN) Tj T* ET
+.709804 .776471 .807843 rg
+n 38 423 536 1 re f*
+.027451 .431373 .407843 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 38 128 Tm (END OF SCHEDULE) Tj T* ET
+.266667 .368627 .443137 rg
+BT /F1 10 Tf 12 TL ET
+BT 1 0 0 1 38 105 Tm (Dates are inclusive. OPEN means no stated end. Refer uncertain entries for review.) Tj T* ET
+.709804 .776471 .807843 rg
+n 38 76 536 1 re f*
+.266667 .368627 .443137 rg
+BT /F1 9 Tf 10.8 TL ET
+BT 1 0 0 1 38 52 Tm (GraphHVAC    /    Synthetic records    /    No real parts or orders) Tj T* ET
+.078431 .160784 .239216 rg
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 510 52 Tm (Page 1 of 1) Tj T* ET
+ 
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000331 00000 n 
+0000000441 00000 n 
+0000000634 00000 n 
+0000000702 00000 n 
+0000001010 00000 n 
+0000001069 00000 n 
+trailer
+<<
+/ID 
+[<6065449862b360b2b0d5d1a78f588949><6065449862b360b2b0d5d1a78f588949>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 7 0 R
+/Root 6 0 R
+/Size 10
+>>
+startxref
+4589
+%%EOF

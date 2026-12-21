@@ -6,8 +6,16 @@ window.createPartsDesk = ({ input, form, autosize, openAdmin, closeAdmin, escape
     let last = null;
     const placeholder = input.placeholder;
     const example = "Manufacturer SKYVALE part SV-170 is backordered. What official substitute fits model FAN-72 and can branch CEDAR buy it as of 2026-07-14?";
+    const uploadButton = document.getElementById("parts-upload");
+    const exampleButton = document.getElementById("parts-example");
     const update = () => {
         tools.hidden = mode.value === "agent";
+        if (!tools.hidden) {
+            getJSON("/parts/uploads").then(({showcase, documents}) => {
+                uploadButton.textContent = showcase ? "View PDFs" : "Upload PDFs";
+                exampleButton.textContent = documents.length ? "Use example" : "Load example PDFs";
+            }).catch(() => {});
+        }
         input.placeholder = tools.hidden ? placeholder : "Enter a part check or use the example.";
     };
     mode.addEventListener("change", update);
@@ -17,8 +25,20 @@ window.createPartsDesk = ({ input, form, autosize, openAdmin, closeAdmin, escape
         autosize();
         input.focus();
     };
-    document.getElementById("parts-example").addEventListener("click", () => fill(example));
-    update();
+    exampleButton.addEventListener("click", async () => {
+        exampleButton.disabled = true;
+        try {
+            const {showcase, documents} = await getJSON("/parts/uploads");
+            if (!showcase && !documents.length) {
+                await getJSON("/parts/example", {method: "POST", headers: {"X-Graph-Example": "skyvale"}});
+            }
+            exampleButton.textContent = "Use example";
+            fill(example);
+        } catch (err) {
+            exampleButton.textContent = "Retry example";
+            exampleButton.title = err.message;
+        } finally { exampleButton.disabled = false; }
+    });
 
     const graph = (citations, day) => {
         const node = (data) => `<span class="desk-node"><small>${escapeHTML(data.kind)}</small>
@@ -163,7 +183,13 @@ window.createPartsDesk = ({ input, form, autosize, openAdmin, closeAdmin, escape
         const history = panel.querySelector(".desk-history");
         const refresh = async () => {
             try {
-                const { documents } = await getJSON("/parts/uploads");
+                const { documents, showcase } = await getJSON("/parts/uploads");
+                if (showcase) {
+                    files.hidden = true;
+                    panel.querySelector("label").textContent = "Fictional example PDFs";
+                    panel.querySelector(".desk-note").textContent = "Read-only showcase. Expand a source to inspect the printed evidence.";
+                    history.open = true;
+                }
                 history.querySelector("summary").textContent = `Uploaded documents (${documents.length})`;
                 const list = history.querySelector("div");
                 list.replaceChildren();
@@ -209,5 +235,6 @@ window.createPartsDesk = ({ input, form, autosize, openAdmin, closeAdmin, escape
         refresh();
     };
 
+    update();
     return { render, mount, proof, rerun, mode };
 };

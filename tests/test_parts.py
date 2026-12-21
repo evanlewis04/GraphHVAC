@@ -431,3 +431,44 @@ def test_independent_scorer_rejects_forged_and_incomplete_proof(desk):
     assert not score(gold, actual, truth, 1)["complete"]
     assert score({**gold, "status": "review"}, actual, truth, 1)["unsupported"]
     assert score({**gold, "supplier": "OTHER"}, actual, truth, 1)["unsupported"]
+
+
+def test_local_example_only_seeds_an_empty_desk(desk):
+    assert desk.post("/parts/example").status_code == 403
+    for _ in range(2):
+        response = desk.post("/parts/example", headers={"X-Graph-Example": "skyvale"})
+        assert len(response.json()["documents"]) == 5
+
+
+def test_protected_showcase(desk, monkeypatch):
+    from secrets import token_hex
+    from src.api.main import create_app
+
+    monkeypatch.setenv("GRAPH_PARTS_SHOWCASE", "1")
+    monkeypatch.delenv("DEMO_BASIC_AUTH_PASS", raising=False)
+    with pytest.raises(RuntimeError, match="authentication"):
+        create_app()
+    credentials = (token_hex(8), token_hex(16))
+    for key, value in zip(("USER", "PASS"), credentials):
+        monkeypatch.setenv("DEMO_BASIC_AUTH_" + key, value)
+    with TestClient(create_app()) as client:
+        for path in ("/", "/parts/uploads", "/parts.js", "/admin/sources"):
+            assert client.get(path).status_code == 401
+        client.auth = credentials
+        assert client.get("/").status_code == 200
+        result = client.get("/parts/uploads").json()
+        assert result["showcase"] and len(result["documents"]) == 5
+        assert client.post("/parts/uploads", content=b"x", headers=PDF).status_code == 403
+        assert client.post("/parts/example").status_code == 403
+        question = (
+            "Manufacturer SKYVALE part SV-170 is backordered. What official substitute "
+            "fits model FAN-72 and can branch CEDAR buy it as of 2026-07-14?"
+        )
+        payload = {"mode": "parts_graph", "question": question}
+        answer = client.post("/chat", json=payload).json()
+        assert answer["evidence"]["part"] == "SV-170R"
+        assert len(answer["citations"]) == 4
+        release = answer["citations"][0]["record"]
+        assert release["page"] == 2 and release["line"] == "02"
+        sha = release["source"]["sha256"]
+        assert "SV-170R" in client.get(f"/parts/uploads/{sha}?page=2").json()["content"]

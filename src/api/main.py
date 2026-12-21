@@ -20,6 +20,7 @@ WEB_DIR = Path(__file__).resolve().parents[2] / "web"
 
 
 def create_app() -> FastAPI:
+    parts.prepare_showcase()
     app = FastAPI(title="Graph MVP", version="0.1.0")
     # Added last so it wraps outermost — Basic Auth is checked before the
     # rate limiter, so unauthenticated requests never consume a rate-limit slot.

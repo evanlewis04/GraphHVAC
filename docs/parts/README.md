@@ -9,6 +9,23 @@ The original Graph chat remains the default. The two optional **Parts** modes us
 local PDFs and evidence rules. Everything in this exercise is fictional. No model keys,
 live inventory, customer records or ordering integrations are involved.
 
+## Try the example in the regular app
+
+Start the normal app from the repository root with
+`python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000`.
+On this Windows checkout, use the two environment lines below and replace
+`python` with `py -3.13`. The regular app reads the ignored local .env.
+Its original standard chat can use the configured providers. The parts checks
+run locally without provider calls.
+
+Select **Parts / Graph + hybrid**. On an empty workspace, **Load example PDFs**
+imports the five fictional records including the release. With existing documents,
+**Use example** only fills the question. Send it, expand **View relationships**
+and follow the first citation to page 2, line 02. The password-protected Fly
+showcase preloads the same five records and disables uploads. It requires both
+server-side sign-in settings before startup. For the before/after upload story,
+use the isolated launcher below.
+
 ## Run the 90-second demo
 
 Run this from the repository root with the project and its dev dependencies installed.
