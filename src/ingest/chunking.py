@@ -26,13 +26,13 @@ from __future__ import annotations
 import hashlib
 import re
 from dataclasses import dataclass, field
+from functools import lru_cache
 from typing import Any
 
 import tiktoken
 
 from src.ingest.loaders.base import Document
 
-_ENCODER = tiktoken.get_encoding("cl100k_base")
 _HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$", re.MULTILINE)
 
 
@@ -54,8 +54,14 @@ class Chunk:
     metadata: dict[str, Any] = field(default_factory=dict)
 
 
+@lru_cache(maxsize=1)
+def _encoder():
+    # Importing the API or reading page-sized PDFs must not fetch tokenizer data.
+    return tiktoken.get_encoding("cl100k_base")
+
+
 def _ntokens(text: str) -> int:
-    return len(_ENCODER.encode(text))
+    return len(_encoder().encode(text))
 
 
 def _short_hash(content: str) -> str:
@@ -138,10 +144,10 @@ def _section_text(section: _Section) -> str:
 def _take_tail_tokens(text: str, n: int) -> str:
     if n <= 0:
         return ""
-    tokens = _ENCODER.encode(text)
+    tokens = _encoder().encode(text)
     if len(tokens) <= n:
         return text
-    return _ENCODER.decode(tokens[-n:])
+    return _encoder().decode(tokens[-n:])
 
 
 def _split_by_paragraphs(text: str, max_tokens: int, overlap_tokens: int) -> list[str]:

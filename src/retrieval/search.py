@@ -33,7 +33,7 @@ import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, Iterable
 
 import lancedb
 import yaml
@@ -283,6 +283,26 @@ def retrieve(
     if not allowed_ids:
         return []
 
+    return rank_hybrid(
+        query, chunks, bm25, bm25_ids, allowed_ids, embed_query,
+        k=k, alpha=alpha, rerank=rerank, rerank_pool=rerank_pool,
+    )
+
+
+def rank_hybrid(
+    query: str,
+    chunks: dict[str, dict[str, Any]],
+    bm25: BM25Okapi | None,
+    bm25_ids: list[str] | None,
+    allowed_ids: Iterable[str],
+    encode_query: Callable[[str], list[float]],
+    *,
+    k: int = 5,
+    alpha: float = 0.6,
+    rerank: bool = True,
+    rerank_pool: int = 25,
+) -> list[RetrievedChunk]:
+    """Shared ranking after storage and metadata filtering, with a paired query encoder."""
     # --- BM25 over the full corpus, then filter --------------------------
     bm25_scores: dict[str, float] = {}
     if bm25 is not None and bm25_ids is not None:
@@ -294,7 +314,7 @@ def retrieve(
                     bm25_scores[cid] = float(sc)
 
     # --- Vector cosine over the (filtered) corpus -------------------------
-    q_vec = embed_query(query)
+    q_vec = encode_query(query)
     vec_scores: dict[str, float] = {}
     for cid in allowed_ids:
         row = chunks[cid]

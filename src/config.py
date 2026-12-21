@@ -9,8 +9,9 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-# override=True so values in .env beat any empty/stale shell env vars.
-load_dotenv(override=True)
+# An explicit offline launch must also work with older python-dotenv releases.
+if os.environ.get("PYTHON_DOTENV_DISABLED") != "1":
+    load_dotenv(override=True)
 
 
 @dataclass(frozen=True)
