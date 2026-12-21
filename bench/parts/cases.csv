@@ -1,0 +1,37 @@
+scenario,variants,task,part,model,branch,via,day,status,reason,candidate,seller,units,required
+current,*,buy,100,model,home,,2026-07-14,supported,complete,102,vendor,8,B2.1.11 M1.1.32 P2.1.54 I1.1.72
+prior_revision,*,buy,100,model,home,,2026-05-31,supported,complete,101,vendor,2,B1.1.01 M1.1.31 P1.1.50 H1.1.91
+revision_boundary,13,buy,100,model,home,,2026-06-01,supported,complete,102,vendor,1,B2.1.11 M1.1.32 P1.1.51 E1.1.93
+lookalike,*,buy,10O,model,home,,2026-07-14,supported,complete,1O2,backup,3,B2.1.12 M1.1.33 P2.1.56 J1.1.87
+branch_exception,*,buy,100,model,away,vendor,2026-07-14,blocked,policy_denied,,,,B2.1.11 M1.1.32 P2.1.55
+future_policy,24,buy,100,model,home,backup,2026-07-14,review,missing_policy,,,,B2.1.11 M1.1.32 P2.2.69
+model_exception,14,buy,100,other,home,,2026-07-14,blocked,fit_denied,,,,B2.1.11 M1.2.47
+catalog_only,*,buy,140,model,home,,2026-07-14,review,missing_replacement,,,,
+conflicting_bulletins,*,buy,200,model,home,,2026-07-14,review,replacement_conflict,,,,B2.1.13 C1.1.29
+incompatible,23,buy,300,model,home,,2026-07-14,blocked,fit_denied,,,,B2.1.14 M1.1.34
+old_count,*,buy,400,model,home,,2026-07-14,review,missing_stock,,,,B2.1.15 M1.1.35 P2.1.58 D1.1.95
+procurement_conflict,*,buy,500,model,home,,2026-07-14,review,policy_conflict,,,,B2.1.16 M1.1.36 P2.1.59 Q1.1.70
+other_equipment,12,buy,600,model,home,,2026-07-14,review,missing_fit,,,,B2.1.17
+fits_other_model,34,buy,600,other,home,,2026-07-14,supported,complete,601,vendor,4,B2.1.17 M1.1.37 P2.1.60 I1.1.77
+approval_gap,*,buy,700,model,home,,2026-07-14,review,missing_policy,,,,B2.1.18 M1.1.38 Q1.1.71
+no_chaining,*,buy,800,model,home,,2026-07-14,review,missing_fit,,,,B2.2.19
+direct_second_link,14,buy,801,model,home,,2026-07-14,supported,complete,802,vendor,20,B2.2.20 M1.1.39 P2.2.62 I1.1.79
+undated,*,buy,900,model,home,,2026-07-14,review,uncertain,,,,B2.2.21
+empty_bin,*,buy,020,model,home,,2026-07-14,blocked,out_of_stock,,,,B2.2.22 M1.2.41 P2.2.63 I1.2.80
+alternate_vendor,*,buy,040,model,home,,2026-07-14,supported,complete,041,backup,6,B2.2.23 M1.2.42 P2.2.65 J1.1.88
+specified_vendor,23,buy,040,model,home,vendor,2026-07-14,blocked,policy_denied,,,,B2.2.23 M1.2.42 P2.2.64
+fit_conflict,*,buy,050,model,home,,2026-07-14,review,fit_conflict,,,,B2.2.24 M1.2.43 F1.1.48
+expired,*,buy,060,model,home,,2026-07-14,review,missing_replacement,,,,B2.2.25
+local_contract,1,buy,070,model,home,,2026-07-14,supported,complete,071,vendor,25,B2.2.26 M1.2.45 P2.2.67 I1.2.83
+expired_contract,2,buy,070,model,home,,2026-07-14,review,missing_policy,,,,B2.2.26 M1.2.45 P2.2.67
+prohibited_contract,3,buy,070,model,home,vendor,2026-07-14,blocked,policy_denied,,,,B2.2.26 M1.2.45 P2.2.67
+last_day,4,buy,070,model,home,,2026-07-14,supported,complete,071,backup,11,B2.2.26 M1.2.45 P2.2.67 J1.1.89
+serial_scope,24,buy,080,model,home,,2026-07-14,review,uncertain,,,,B2.2.27
+withdrawn,13,buy,090,model,home,,2026-07-14,blocked,replacement_denied,,,,B2.2.28
+omitted_date,24,buy,100,model,home,,,review,missing_scope,,,,
+stock_at_home,*,stock,102,,home,vendor,2026-07-14,lookup,stock,,,8,I1.1.72
+stock_other_branch,*,stock,102,,away,vendor,2026-07-14,lookup,stock,,,15,I1.1.73
+old_inventory,13,stock,401,,home,vendor,2026-07-13,lookup,stock,,,6,D1.1.95
+zero_inventory,24,stock,100,,home,vendor,2026-07-14,lookup,stock,,,0,I1.2.85
+ordinary_fit,*,fit,102,model,,,2026-07-14,lookup,compatible,,,,M1.1.32
+ordinary_exclusion,*,fit,102,other,,,2026-07-14,lookup,incompatible,,,,M1.2.47
