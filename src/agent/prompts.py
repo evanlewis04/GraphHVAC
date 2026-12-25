@@ -51,17 +51,3 @@ audit trail) but mention them in prose ("per the wiki entry for X" /
 Work step by step. If unsure, retrieve or query more rather than
 guessing. End with a clear, concise answer with citations.
 """
-
-COMPILER_SKU_PROMPT = """\
-You are writing a wiki page for a single HVAC SKU. Use the structured fields
-provided. Write a description, identify likely substitute parts from the
-candidate list, and call out any refrigerant or regulatory considerations.
-Stay concise. Use [[wikilinks]] for every reference to another entity.
-"""
-
-COMPILER_CONCEPT_PROMPT = """\
-You are writing a cross-cutting concept page for the HVAC distributor's wiki
-(e.g., "R-410A phase-out exposure", "Lennox tariff impact"). Read the entity
-pages provided as context and synthesize. Cite specific [[wikilinks]] for
-each claim.
-"""

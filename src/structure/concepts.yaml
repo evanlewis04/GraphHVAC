@@ -11,36 +11,9 @@
 #   retrieve_k:      how many chunks to include in the synthesis prompt
 #   filters:         optional retrieval filters (manufacturer, refrigerant, ...)
 #   wiki_dir:        target directory under data/wiki/
-#   template:        jinja2 template name under src/compile/templates/
+#   template:        label stored on the page and in its cache key (not a file)
 #   refresh:         "on_source_change" | "manual" | "scheduled:daily"
-#   required_fields: claims the page MUST cover (validator enforces)
-
-skus:
-  source_query: "SELECT id FROM skus"
-  retrieve_query: "{manufacturer} {category} {sub_type} {id}"
-  retrieve_k: 8
-  wiki_dir: skus
-  template: sku.md.j2
-  refresh: on_source_change
-  required_fields: [description, refrigerant_notes, substitutes]
-
-suppliers:
-  source_query: "SELECT id FROM suppliers"
-  retrieve_query: "{name} supplier bulletin pricing tariff"
-  retrieve_k: 10
-  wiki_dir: suppliers
-  template: supplier.md.j2
-  refresh: on_source_change
-  required_fields: [overview, recent_signals, categories_carried]
-
-customers:
-  source_query: "SELECT id FROM customers"
-  retrieve_query: "{name} {segment} {region}"
-  retrieve_k: 6
-  wiki_dir: customers
-  template: customer.md.j2
-  refresh: on_source_change
-  required_fields: [overview, top_purchases, concentration_notes]
+#   required_fields: topics the synthesis prompt asks for
 
 refrigerants:
   source_query: static
@@ -49,7 +22,7 @@ refrigerants:
   retrieve_k: 12
   filters: {refrigerant: "{value}"}
   wiki_dir: refrigerants
-  template: refrigerant.md.j2  # Phase 5: new template
+  template: refrigerant.md.j2
   refresh: on_source_change
   required_fields: [regulatory_status, retrofit_options, exposure_summary]
 
@@ -60,7 +33,7 @@ regulations:
   retrieve_k: 10
   filters: {bucket: bulletins}
   wiki_dir: regulations
-  template: regulation.md.j2  # Phase 5: new template
+  template: regulation.md.j2
   refresh: on_source_change
   required_fields: [summary, effective_dates, affected_equipment]
 
@@ -73,7 +46,7 @@ manufacturers:
   retrieve_k: 10
   filters: {manufacturer: "{value}"}
   wiki_dir: manufacturers
-  template: manufacturer.md.j2  # Phase 5: new template
+  template: manufacturer.md.j2
   refresh: on_source_change
   required_fields: [overview, product_categories, regulatory_posture]
 
@@ -88,6 +61,6 @@ procedures:
   retrieve_query: "{value} steps procedure"
   retrieve_k: 12
   wiki_dir: procedures
-  template: procedure.md.j2  # Phase 5: new template
+  template: procedure.md.j2
   refresh: manual
   required_fields: [purpose, steps, citations]

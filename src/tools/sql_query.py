@@ -9,11 +9,14 @@ files, the network or extensions.
 
 from __future__ import annotations
 
+import threading
 from typing import Any
 
 import duckdb
 
 from src.config import load_settings
+
+QUERY_TIMEOUT_SECONDS = 15
 
 
 def _connect() -> duckdb.DuckDBPyConnection:
@@ -36,12 +39,17 @@ def _connect() -> duckdb.DuckDBPyConnection:
 
 def run_sql(query: str, max_rows: int = 200) -> list[dict[str, Any]]:
     conn = _connect()
+    # Stops an accidental cross join from holding the CPU. DuckDB raises
+    # InterruptException, which the agent sees as a failed tool call.
+    timer = threading.Timer(QUERY_TIMEOUT_SECONDS, conn.interrupt)
+    timer.start()
     try:
         cursor = conn.execute(query)
         cols = [d[0] for d in cursor.description] if cursor.description else []
         rows = cursor.fetchmany(max_rows)
         return [dict(zip(cols, r)) for r in rows]
     finally:
+        timer.cancel()
         conn.close()
 
 

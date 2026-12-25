@@ -1,7 +1,6 @@
 /* Graph chat client.
  *
  * - Streams the agent loop via SSE (POST /chat/stream)
- * - Falls back to non-streaming POST /chat if the stream fails
  * - GET /audit/{trace_id} for the audit drawer (lazy)
  * - Self-contained markdown renderer (no external deps)
  * - Auto-growing textarea, Enter to send, Shift+Enter for newline
@@ -214,7 +213,7 @@
                 continue;
             }
             // heading
-            const h = line.match(/^(#{1,3})\s+(.*)$/);
+            const h = line.match(/^(#{1,6})\s+(.*)$/);
             if (h) {
                 out.push(`<h${h[1].length}>${renderInline(h[2])}</h${h[1].length}>`);
                 i++; continue;
@@ -240,11 +239,12 @@
             // ordered list
             if (/^\s*\d+\.\s+/.test(line)) {
                 const items = [];
+                const start = parseInt(line, 10);  // keeps numbering across blank lines and nested bullets
                 while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
                     items.push(lines[i].replace(/^\s*\d+\.\s+/, ""));
                     i++;
                 }
-                out.push(`<ol>${items.map(it => `<li>${renderInline(it)}</li>`).join("")}</ol>`);
+                out.push(`<ol start="${start}">${items.map(it => `<li>${renderInline(it)}</li>`).join("")}</ol>`);
                 continue;
             }
             // blank line
@@ -255,7 +255,7 @@
             while (i < lines.length
                    && lines[i].trim() !== ""
                    && !/^```/.test(lines[i])
-                   && !/^#{1,3}\s/.test(lines[i])
+                   && !/^#{1,6}\s/.test(lines[i])
                    && !/^\s*[-*]\s/.test(lines[i])
                    && !/^\s*\d+\.\s/.test(lines[i])) {
                 buf.push(lines[i++]);
@@ -770,9 +770,6 @@
                     No eval runs yet. Generate one with:
                     <br><br>
                     <code>python scripts/run_evals.py</code>
-                    <br><br>
-                    Eval harness lands in Phase 8 — once it writes JSON summaries under
-                    <code>data/evals/</code>, latest metrics + per-run details will surface here.
                 </p>`;
             return;
         }
@@ -783,8 +780,7 @@
                 <div class="admin-tile"><span class="admin-tile-num">${(m.recall_at_5 || 0).toFixed(2)}</span><span class="admin-tile-lbl">recall@5</span></div>
                 <div class="admin-tile"><span class="admin-tile-num">${(m.recall_at_10 || 0).toFixed(2)}</span><span class="admin-tile-lbl">recall@10</span></div>
                 <div class="admin-tile"><span class="admin-tile-num">${(m.mrr || 0).toFixed(2)}</span><span class="admin-tile-lbl">MRR</span></div>
-                <div class="admin-tile"><span class="admin-tile-num">${(m.citation_precision || 0).toFixed(2)}</span><span class="admin-tile-lbl">cite precision</span></div>
-                <div class="admin-tile"><span class="admin-tile-num">${(m.claim_coverage || 0).toFixed(2)}</span><span class="admin-tile-lbl">claim coverage</span></div>
+                <div class="admin-tile"><span class="admin-tile-num">${m.citation_precision == null ? "–" : m.citation_precision.toFixed(2)}</span><span class="admin-tile-lbl">cite precision</span></div>
             </div>
             <h3 class="admin-h">Past runs</h3>
             <table class="admin-table">
@@ -795,7 +791,7 @@
                     return `<tr><td><code>${escapeHTML(r.run_id)}</code></td>
                         <td class="src-num">${(mm.recall_at_5 || 0).toFixed(2)}</td>
                         <td class="src-num">${(mm.mrr || 0).toFixed(2)}</td>
-                        <td class="src-num">${(mm.citation_precision || 0).toFixed(2)}</td>
+                        <td class="src-num">${mm.citation_precision == null ? "–" : mm.citation_precision.toFixed(2)}</td>
                         <td class="src-when">${when}</td></tr>`;
                 }).join("")}</tbody>
             </table>
@@ -975,7 +971,7 @@
             if (text) lines.push(`<span class="label">Text</span>${escapeHTML(truncate(text, 800))}`);
             const tools = (payload.content || []).filter(b => b.type === "tool_use");
             if (tools.length) {
-                lines.push(`<span class="label">Tool calls</span>${tools.map(t => `${t.name}(${JSON.stringify(t.input)})`).join("\n")}`);
+                lines.push(`<span class="label">Tool calls</span>${tools.map(t => escapeHTML(`${t.name}(${JSON.stringify(t.input)})`)).join("\n")}`);
             }
             return lines.join("\n");
         }

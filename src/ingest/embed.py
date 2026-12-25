@@ -91,7 +91,7 @@ def _warn_fallback_once() -> None:
         print(
             "[embed] WARNING: VOYAGE_API_KEY not set (or voyageai not installed). "
             "Retrieval is BM25-only. To enable real embeddings, run "
-            "pip install -e .[voyage], set VOYAGE_API_KEY in .env and re-run "
+            "pip install -e '.[voyage]', set VOYAGE_API_KEY in .env and re-run "
             "scripts/ingest.py.",
             file=sys.stderr,
         )

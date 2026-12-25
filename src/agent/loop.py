@@ -222,6 +222,8 @@ def stream_agent(
                 "id": block.id, "name": block.name,
                 "result_preview": result[:2000],
                 "result_length": len(result),
+                "source_ids": re.findall(r"^\s*\[c\d+\]\s+(\S+)", result, re.M)
+                if block.name == "retrieve" else [],
             })
             tool_results.append({
                 "type": "tool_result",
@@ -259,9 +261,7 @@ def run_agent(
             last_final = event
 
     if error_message and last_final is None:
-        if "ANTHROPIC_API_KEY" in error_message:
-            raise RuntimeError(error_message)
-        return AgentResponse(answer=f"ERROR: {error_message}", trace_id="", iterations=0)
+        raise RuntimeError(error_message)
 
     if last_final is None:
         return AgentResponse(answer="", trace_id="", iterations=0)

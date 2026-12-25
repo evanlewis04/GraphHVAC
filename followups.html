@@ -30,36 +30,11 @@
 <body>
 
 <h1>Graph — Follow-ups</h1>
-<p class="meta">Items raised during implementation that were intentionally deferred. Each one has a trigger — the future event or phase where it becomes worth doing. Items are resolved here (struck through with a note) when addressed in a later phase or when you tell me to handle them.</p>
+<p class="meta">Items raised during implementation that were intentionally deferred. Each one has a trigger — the future event or phase where it becomes worth doing. Items are resolved here (struck through with a note) when addressed in a later phase.</p>
 
 <p class="section-note">Companion to <code>implementation-notes.html</code>, which logs every phase's decisions/deviations/tradeoffs. This file is just the &ldquo;come back to this&rdquo; list, in one place, prioritized.</p>
 
 <h2>Open</h2>
-
-<div class="item">
-  <h3>Set <code>VOYAGE_API_KEY</code> to enable real embeddings</h3>
-  <div class="tags">
-    <span class="tag t-prio-medium">priority: medium</span>
-    <span class="tag t-effort">effort: 5 min (account + key)</span>
-    <span class="tag t-trigger">trigger: before Phase 8 evals</span>
-    <span class="tag t-origin">origin: Phase 3</span>
-  </div>
-  <p>Until set, the vector half of hybrid retrieval is non-semantic — chunks get deterministic hash pseudo-vectors and BM25 carries the search. Phase 4 will work either way, but Phase 8&rsquo;s recall/MRR numbers won&rsquo;t show what the system actually does until Voyage is live.</p>
-  <dl class="row">
-    <dt>To act:</dt><dd>Get a key at <code>voyageai.com</code>, add <code>VOYAGE_API_KEY=...</code> to <code>.env</code>, run <code>pip install -e .[voyage]</code>, re-run <code>scripts/ingest.py --drop-first</code>.</dd>
-  </dl>
-</div>
-
-<div class="item">
-  <h3>Verify real-anchor URLs in <code>scripts/fetch_anchors.py</code></h3>
-  <div class="tags">
-    <span class="tag t-prio-low">priority: low</span>
-    <span class="tag t-effort">effort: 10 min</span>
-    <span class="tag t-trigger">trigger: first time someone runs the fetcher</span>
-    <span class="tag t-origin">origin: Phase 2</span>
-  </div>
-  <p>The three EPA/DOE URLs I picked are plausible but not verified to resolve to the exact PDFs described. If any 404s, the fetcher already reports the error cleanly and the manifest still documents the intent. Worst case: swap URLs when discovered.</p>
-</div>
 
 <div class="item">
   <h3>Add an OCR-noisy PDF fixture to the corpus</h3>
@@ -106,20 +81,6 @@
 </div>
 
 <div class="item">
-  <h3>End-to-end agent run with real <code>ANTHROPIC_API_KEY</code></h3>
-  <div class="tags">
-    <span class="tag t-prio-high">priority: high</span>
-    <span class="tag t-effort">effort: 5 min (key + run)</span>
-    <span class="tag t-trigger">trigger: before any demo or Phase 8 evals</span>
-    <span class="tag t-origin">origin: Phase 4</span>
-  </div>
-  <p>Phase 4 was smoke-tested at every layer except the actual model call. The <code>.env</code> contains <code>sk-ant-...</code> (placeholder). First real run with a live key is the integration test — the audit log will pinpoint any contract mismatch. Specifically: confirm the model uses the <code>retrieve</code> tool, emits <code>[c1]</code> in answers, and the UI renders inline citations + the citations panel.</p>
-  <dl class="row">
-    <dt>To act:</dt><dd>Set <code>ANTHROPIC_API_KEY</code> in <code>.env</code>, run <code>uvicorn src.api.main:app --reload</code>, ask one of the suggested questions from the UI&rsquo;s empty state.</dd>
-  </dl>
-</div>
-
-<div class="item">
   <h3>Citation popover: flip-to-top near viewport bottom</h3>
   <div class="tags">
     <span class="tag t-prio-low">priority: low (UX polish)</span>
@@ -128,17 +89,6 @@
     <span class="tag t-origin">origin: Phase 7</span>
   </div>
   <p>The hover popover positions below the cited link with a horizontal viewport clamp. If a citation sits near the bottom of the viewport, the popover may overflow vertically. A 10-line flip-to-top heuristic (if <code>top + popHeight &gt; window.innerHeight</code>, position above instead) would close the gap.</p>
-</div>
-
-<div class="item">
-  <h3>UI toggle for LLM contradiction check on Health tab</h3>
-  <div class="tags">
-    <span class="tag t-prio-low">priority: low</span>
-    <span class="tag t-effort">effort: ~15 min</span>
-    <span class="tag t-trigger">trigger: when you want one-click contradiction audits from the UI</span>
-    <span class="tag t-origin">origin: Phase 7</span>
-  </div>
-  <p>Backend supports <code>GET /admin/health?use_llm=true</code> for Sonnet-driven contradiction findings; UI doesn&rsquo;t expose this. A "Run contradiction check" button + a spinner would suffice. Deferred because the operation is slow + costs API credits — explicit intent is fine for now.</p>
 </div>
 
 <div class="item">
@@ -175,17 +125,6 @@
 </div>
 
 <div class="item">
-  <h3>Demo GIF / video for README</h3>
-  <div class="tags">
-    <span class="tag t-prio-medium">priority: medium</span>
-    <span class="tag t-effort">effort: ~30 min recording session</span>
-    <span class="tag t-trigger">trigger: when a live API key is set + UI is in a presentable state</span>
-    <span class="tag t-origin">origin: Phase 8</span>
-  </div>
-  <p>The README is the portfolio doc. A 30–60s clip showing: ask a question → see streaming tool calls → final answer with inline <code>[c1]</code> citations + sources panel → Admin → Evals tab. Massive demo-quality lift vs a wall of text. Blocked on a live <code>ANTHROPIC_API_KEY</code> for the recording.</p>
-</div>
-
-<div class="item">
   <h3>Sources panel label clarity</h3>
   <div class="tags">
     <span class="tag t-prio-low">priority: low</span>
@@ -205,17 +144,6 @@
     <span class="tag t-origin">origin: Phase 4</span>
   </div>
   <p><code>decorateCitations</code> in <code>web/app.js</code> does a plain string replace of <code>[c1]</code> on the rendered HTML. If the model ever puts a citation token inside a fenced code block (e.g. quoting our own tool output), my replacement would still convert it. Today&rsquo;s system prompt discourages this and we haven&rsquo;t seen it, but the fix is to swap the string-replace for a DOM walker that skips <code>code</code>/<code>pre</code> nodes.</p>
-</div>
-
-<div class="item">
-  <h3>Rename package from <code>graph-mvp</code> to <code>graph</code></h3>
-  <div class="tags">
-    <span class="tag t-prio-low">priority: low</span>
-    <span class="tag t-effort">effort: ~5 min</span>
-    <span class="tag t-trigger">trigger: any time; cosmetic</span>
-    <span class="tag t-origin">origin: repo flatten (after Phase 1)</span>
-  </div>
-  <p><code>pyproject.toml</code> still declares <code>name = "graph-mvp"</code>. Doesn&rsquo;t affect imports (those live under <code>src/</code>) but shows up in <code>pip list</code>. Holding off so the rename doesn&rsquo;t get mixed into a feature commit; flag whenever you want a clean rename PR.</p>
 </div>
 
 <div class="item">
@@ -274,25 +202,14 @@
 </div>
 
 <div class="item">
-  <h3>Structurer should emit <code>[[wikilinks]]</code> alongside <code>[chunk_id]</code> citations</h3>
-  <div class="tags">
-    <span class="tag t-prio-medium">priority: medium</span>
-    <span class="tag t-effort">effort: ~30 min</span>
-    <span class="tag t-trigger">trigger: makes the Obsidian graph denser; demo-quality lift</span>
-    <span class="tag t-origin">origin: user question after Phase 8</span>
-  </div>
-  <p>Phase 5&rsquo;s new pages (refrigerants, regulations, manufacturers, procedures) cite via <code>[chunk_id]</code> only. They appear as nodes in the Obsidian graph but don&rsquo;t link out, so they don&rsquo;t densify the graph the way the original templated SKU/supplier pages do. Fix: when a cited chunk&rsquo;s source has a corresponding wiki page (e.g. chunk from <code>sop-tariff-response-playbook</code> → wiki page at <code>sops/tariff-response-playbook.md</code> if it exists), add a <code>[[wikilink]]</code> next to the <code>[chunk_id]</code>. Both the LLM and deterministic synthesis paths would need a small change.</p>
-</div>
-
-<div class="item">
   <h3>Add 10 lexically-adversarial golden questions</h3>
   <div class="tags">
     <span class="tag t-prio-medium">priority: medium (portfolio polish)</span>
     <span class="tag t-effort">effort: ~45 min</span>
-    <span class="tag t-trigger">trigger: before showing the eval table to a hiring manager</span>
+    <span class="tag t-trigger">trigger: next eval pass</span>
     <span class="tag t-origin">origin: user question after Phase 8</span>
   </div>
-  <p>The current 30 hand-authored questions share vocabulary with their expected sources, which flatters BM25. Adding 10 questions phrased deliberately around the concept rather than the keyword (e.g. "phase-out of certain refrigerants" instead of "R-410A phase-out") would expose where BM25-only struggles and where vector retrieval would shine. Either recall holds (system is solid) or it drops (interviewer-worthy honest answer about retrieval coverage).</p>
+  <p>The current 30 hand-authored questions share vocabulary with their expected sources, which flatters BM25. Adding 10 questions phrased deliberately around the concept rather than the keyword (e.g. "phase-out of certain refrigerants" instead of "R-410A phase-out") would expose where BM25-only struggles and where vector retrieval would shine. Either recall holds (system is solid) or it drops.</p>
 </div>
 
 <div class="item">

@@ -95,7 +95,7 @@ The next prospective comparison should include this simple rule from the outset.
 | Primary test | 10 | 170 / 210 | 900 / 20 | 131 vs 225 of 225 | 92 vs 210 of 210 | 50/50 both |
 | Reserve | 6 | 102 / 126 | 540 / 12 | 76 vs 135 of 135 | 54 vs 126 of 126 | 30/30 both |
 
-The 408 generated PDFs contain 504 pages. The original 86-entry manifest and its
+The 408 generated PDFs contain 504 pages. The main app's source manifest and
 indexes are separate. Every family has 17 PDFs including revised releases, equipment
 matrices, purchasing authorizations, named restrictions, multiple stock dates, catalog
 leads, service notes and a prose field notice. A shared legacy number denotes different
@@ -177,9 +177,7 @@ identical records, including review flags and conflicts, after excluding timing 
 
 ## Reproduce
 
-Use the [setup steps](README.md) in a fresh shell at the repository root. For
-the original Windows checkout, keep the two PowerShell environment lines and use
-`py -3.13` in place of `python` if needed. Each benchmark run creates an isolated
+Use the [setup steps](README.md) in a fresh shell at the repository root. Each benchmark run creates an isolated
 temporary database. Gated inputs are verified before scoring. Never regenerate a
 lock to work around a mismatch.
 
@@ -230,8 +228,7 @@ question forms. Their rows are correlated. The near-ceiling scores after exact-I
 promotion show how much this corpus rewards structured identifiers. Neither the
 ordinary controls nor these results represent all chat, ERP or wiki questions.
 
-The original 29/30 figure is top-five retrieval on a separate corpus. As a regression
-check, the top ten chunk IDs and channel scores matched the original `4d8c011`
+As a regression check on the original document search, the top ten chunk IDs and channel scores matched the original `4d8c011`
 code on all 30 original prompts using the same existing index and offline hash
 fallback. That checks parity only. This benchmark instead uses local LSA and
 deterministic decisions. No paid API calls were made.

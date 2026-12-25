@@ -11,10 +11,11 @@ Three families:
   - ``/admin/health``            — runs the knowledge-health check on
                                    demand; returns the structured report.
   - ``/admin/evals``             — latest eval metrics + run history.
-                                   Empty shape until Phase 8 generates
-                                   real eval runs under ``data/evals/``.
+                                   Empty until ``scripts/run_evals.py``
+                                   writes a run under ``data/evals/``.
 
-All endpoints are read-only. No auth — local-only tool.
+All endpoints are read-only and free to call. On the hosted demo,
+``BasicAuthMiddleware`` puts them behind the login.
 """
 
 from __future__ import annotations
@@ -155,17 +156,18 @@ def get_source_raw(source_id: str, max_chars: int = 32000) -> dict[str, Any]:
 
 
 @router.get("/admin/health")
-def get_health(use_llm: bool = False) -> dict[str, Any]:
+def get_health() -> dict[str, Any]:
     """Run the structure-health check live and return the structured report.
 
-    ``use_llm=true`` includes Sonnet contradiction detection (slow + costs).
+    LLM contradiction detection costs money, so it is only available from the
+    command line: ``scripts/build_wiki.py --health-llm``.
     """
-    report = run_health_check(use_llm=use_llm, write_report=True)
+    report = run_health_check(use_llm=False, write_report=False)
     return asdict(report)
 
 
 # ---------------------------------------------------------------------------
-# Evals (Phase 8 will populate)
+# Evals
 # ---------------------------------------------------------------------------
 
 

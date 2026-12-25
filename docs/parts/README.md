@@ -13,8 +13,7 @@ live inventory, customer records or ordering integrations are involved.
 
 Start the normal app from the repository root with
 `python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000`.
-On this Windows checkout, use the two environment lines below and replace
-`python` with `py -3.13`. The regular app reads the ignored local .env.
+The regular app reads the ignored local .env.
 Its original standard chat can use the configured providers. The parts checks
 run locally without provider calls.
 
@@ -28,24 +27,13 @@ use the isolated launcher below.
 
 ## Run the 90-second demo
 
-Run this from the repository root with the project and its dev dependencies installed.
+Run this from the repository root, with Python 3.11+ in a virtual environment.
 
 ```sh
+python -m pip install -e ".[dev]"
 python -m bench.parts.demo
 ```
 
-On the original Windows checkout, the old virtual environment points at a missing
-Anaconda interpreter. Its packages still work with the installed Python 3.13 and
-system ReportLab. Run the following lines in a new PowerShell session from the project root.
-
-```powershell
-$env:PYTHONUTF8 = "1"
-$env:PYTHONPATH = "$PWD;$PWD\.venv\Lib\site-packages"
-py -3.13 -m bench.parts.demo
-```
-
-For a clean installation, use Python 3.11+ and `python -m pip install -e ".[dev]"`
-in a new virtual environment. Do not overwrite an existing environment.
 The demo binds to [localhost](http://127.0.0.1:8017). Use `--port 8020` if needed.
 It creates a temporary workspace, sends four prerequisite PDFs through the normal
 upload API and leaves the bulletin outside the index. The temporary records disappear
@@ -73,10 +61,9 @@ PDF files remain under `.graph-local/pdfs/demo/`.
 
 ![The original chat with the change explanation and directed evidence links](graph.png)
 
-**Interview framing.** “A catalog hit gave the rep a lead. The new bulletin provides one
+**In short.** A catalog hit gave the rep a lead. The new bulletin provides one
 missing fact, and three other documents determine whether a purchase is supported.
-Here is the exact row that changed the answer. Now watch the decision reverse when
-I add a withdrawal.” Both modes can answer this tiny complete pack. The
+The withdrawal then reverses the decision. Both modes can answer this tiny complete pack. The
 [matched comparison](EVALUATION.md) shows where the two modes differ on larger packs.
 **Parts / Compare hybrid** is an experimental benchmark control. It can miss a
 conflicting page and show a false approval, even when every displayed citation is valid.

@@ -161,8 +161,8 @@ def _build_lance_where(filters: dict[str, Any]) -> str:
         clauses.append(f"source_type = '{_escape(filters['source_type'])}'")
     if "manufacturer" in filters and filters["manufacturer"]:
         # case-insensitive substring via LIKE
-        m = _escape(filters["manufacturer"])
-        clauses.append(f"manufacturer LIKE '%{m}%'")
+        m = _escape(filters["manufacturer"].lower())
+        clauses.append(f"lower(manufacturer) LIKE '%{m}%'")
     if "source_id" in filters and filters["source_id"]:
         s = _escape(filters["source_id"])
         # Exact or per-message/per-record suffix.
@@ -329,9 +329,9 @@ def rank_hybrid(
 
     # Take top rerank_pool by combined; rerank; then truncate to k.
     # Min-max scales the weakest (or only) BM25 hit to 0, the same as no hit,
-    # so raw BM25 breaks ties.
+    # so raw BM25 breaks ties. The id settles the rest, so runs are repeatable.
     pool_ids = sorted(
-        combined, key=lambda c: (combined[c], bm25_scores.get(c, 0.0)), reverse=True
+        combined, key=lambda c: (-combined[c], -bm25_scores.get(c, 0.0), c)
     )[:rerank_pool]
     pool_rows = [chunks[c] for c in pool_ids]
 

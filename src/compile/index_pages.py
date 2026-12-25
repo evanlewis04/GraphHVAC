@@ -88,6 +88,9 @@ def _generate_refrigerant_pages(conn: duckdb.DuckDBPyConnection, wiki_dir: Path)
     out = wiki_dir / "refrigerants"
     out.mkdir(parents=True, exist_ok=True)
     for code, slug, note in REFRIGERANTS:
+        page = out / f"{slug}.md"
+        if page.exists() and "\nsource_chunks:" in page.read_text(encoding="utf-8"):
+            continue  # already written with citations by the structurer; keep it
         sku_count = conn.execute(
             "SELECT COUNT(*) FROM skus WHERE refrigerant = ?", [code]
         ).fetchone()[0]
@@ -113,7 +116,7 @@ def _generate_refrigerant_pages(conn: duckdb.DuckDBPyConnection, wiki_dir: Path)
             f"- {link('customers', r['customer_id'], customer_pages)} {r['name']} - ${r['revenue']:,.0f}"
             for r in top_customers
         )
-        _write(out / f"{slug}.md", f"""---
+        _write(page, f"""---
 type: refrigerant
 code: {code}
 ---

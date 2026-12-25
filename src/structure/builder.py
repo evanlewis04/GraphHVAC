@@ -32,9 +32,8 @@ Build results are cached in ``data/structure_cache.sqlite`` keyed by
 with unchanged inputs is free.
 
 Default scope is the *new* entity types this phase introduces (refrigerants,
-regulations, manufacturers, procedures). Existing entity types (skus,
-suppliers, customers) have pre-existing template-rendered pages that this
-builder skips unless ``--include-existing`` is passed.
+regulations, manufacturers, procedures). SKU, supplier and
+customer pages are rendered from templates by ``src/compile/`` instead.
 """
 
 from __future__ import annotations
@@ -65,11 +64,10 @@ WIKI_DIR = Path(os.environ.get("GRAPH_WIKI_DIR", ROOT / "data" / "wiki"))
 DUCKDB_PATH = Path(os.environ.get("GRAPH_DUCKDB_PATH", ROOT / "data" / "staging.duckdb"))
 CACHE_PATH = Path(os.environ.get("GRAPH_DATA_DIR", ROOT / "data")) / "structure_cache.sqlite"
 
-# Entity types we treat as "new" (built fresh by the structurer) vs "existing"
-# (have pre-Phase-5 templated pages we skip unless asked).
+# Entity types the structurer builds.
 NEW_ENTITY_TYPES = {"refrigerants", "regulations", "manufacturers", "procedures"}
 
-_CITATION_RE = re.compile(r"\[([a-zA-Z0-9:_\-]+:\d{4}:[a-f0-9]{10})\]")
+_CITATION_RE = re.compile(r"\[([a-zA-Z0-9:_#\-]+:\d{4}:[a-f0-9]{10})\]")
 
 
 # ---------------------------------------------------------------------------
@@ -112,8 +110,11 @@ def _cache_key(entity_id: str, chunk_ids: list[str], template_name: str) -> str:
 
 
 def _cache_get(conn, entity_type: str, entity_id: str, key: str) -> tuple[str, str] | None:
+    # Only LLM pages count. A placeholder built without a key, or after a failed
+    # call, must not be served once the LLM is available.
     row = conn.execute(
-        "SELECT body, synthesizer FROM pages WHERE entity_type = ? AND entity_id = ? AND key = ?",
+        "SELECT body, synthesizer FROM pages "
+        "WHERE entity_type = ? AND entity_id = ? AND key = ? AND synthesizer = 'llm'",
         (entity_type, entity_id, key),
     ).fetchone()
     return (row[0], row[1]) if row else None
@@ -493,7 +494,6 @@ def _build_one(
 
     if cached is not None:
         body, synthesizer = cached
-        warnings: list[str] = []
         was_cached = True
     else:
         synthesizer = "llm" if use_llm and os.environ.get("ANTHROPIC_API_KEY") else "deterministic"
@@ -505,11 +505,12 @@ def _build_one(
                 synthesizer = "deterministic"
         if body is None:
             body = _synthesize_deterministic(concept, instance, chunks)
-        warnings = _validate(body, set(chunk_ids))
-        _cache_put(conn, entity_type, str(instance["value"]), cache_key, body, synthesizer)
+        if synthesizer == "llm":
+            _cache_put(conn, entity_type, str(instance["value"]), cache_key, body, synthesizer)
         was_cached = False
 
     conn.close()
+    warnings = _validate(body, set(chunk_ids))
     path = _write_page(entity_type, instance, concept, body, chunk_ids, synthesizer, warnings)
     return BuildResult(
         entity_type=entity_type,
@@ -525,7 +526,6 @@ def _build_one(
 def build_all(
     *,
     only: list[str] | None = None,
-    include_existing: bool = False,
     limit_per_type: int | None = None,
     use_llm: bool = True,
     force: bool = False,
@@ -533,19 +533,11 @@ def build_all(
 ) -> list[BuildResult]:
     """Build every page declared in ``concepts.yaml``.
 
-    By default builds only the NEW entity types introduced in Phase 5
-    (refrigerants, regulations, manufacturers, procedures). The existing
-    entity types (skus, suppliers, customers) have pre-Phase-5 templated
-    pages and are skipped unless ``include_existing=True`` or named in
-    ``only=[...]``.
-
     ``limit_per_type`` caps per-type instance count (useful for spot-checks).
     """
     concepts = _load_concepts()
     results: list[BuildResult] = []
-    types_to_build = list(only) if only else [
-        t for t in concepts if include_existing or t in NEW_ENTITY_TYPES
-    ]
+    types_to_build = list(only) if only else list(concepts)
     for entity_type in types_to_build:
         if entity_type not in concepts:
             results.append(BuildResult(

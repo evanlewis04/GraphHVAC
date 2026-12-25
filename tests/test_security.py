@@ -89,3 +89,11 @@ def test_rate_limit_only_applies_to_llm_routes():
     # Unrelated route is never rate-limited, even after /chat trips.
     for _ in range(5):
         assert c.get("/other").status_code == 200
+
+
+def test_basic_auth_rejects_non_ascii_credentials(monkeypatch):
+    monkeypatch.setenv("DEMO_BASIC_AUTH_USER", "demo")
+    monkeypatch.setenv("DEMO_BASIC_AUTH_PASS", "secret")
+    c = TestClient(_basic_auth_app())
+    assert c.get("/anything", headers=_basic_header("é", "secret")).status_code == 401
+    assert c.get("/anything", headers=_basic_header("demo", "é")).status_code == 401

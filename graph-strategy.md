@@ -7,15 +7,15 @@ knowledge base that a business owner can query in natural language.
 
 ## What it does
 
-1. **Ingests messy source material** — manufacturer manuals (PDF), regulatory
-   bulletins, supplier email threads, internal SOPs, service tickets, ERP
+1. **Ingests messy source material** — manufacturer and regulatory
+   bulletins (markdown, PDF), supplier email threads, internal SOPs, service tickets, ERP
    exports. Normalizes them into a chunked, embedded knowledge corpus with
    stable provenance (every chunk traces back to a page in a source doc).
 2. **Builds a structured wiki on top.** An LLM-driven structurer pulls
-   chunks per declared entity (SKU, supplier, customer, refrigerant,
-   regulation, procedure, manufacturer) and synthesizes a wiki page whose
-   every claim cites a chunk. Pages mark themselves stale when the underlying
-   source changes and regenerate.
+   chunks for each refrigerant, regulation, manufacturer and procedure and
+   writes a wiki page that cites the chunks it used. SKU, supplier and customer
+   pages are rendered from templates. `build_wiki.py --rebuild-stale` finds and
+   rebuilds pages whose sources changed.
 3. **Answers business questions with citations.** A hand-rolled agent loop
    reads the wiki, retrieves chunks via hybrid (vector + BM25) search, and
    runs SQL against operational data in DuckDB. Every answer renders inline
@@ -67,8 +67,8 @@ Practical enterprise-AI deployment skills end to end:
   markdown, CSV).
 - **Hybrid retrieval** combining lexical (BM25) and semantic (vector) search
   with optional reranking.
-- **Citations and source grounding** at the chunk level — every claim is
-  defensible.
+- **Citations and source grounding** at the chunk level — answers link
+  to the passages they used.
 - **Knowledge structuring** — turning ingestion output into a navigable,
   refreshable wiki rather than just stuffing chunks into a chatbot context.
 - **Workflow design** — making the system useful for specific

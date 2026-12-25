@@ -1,9 +1,7 @@
 """Build / rebuild the structured wiki from the ingested source corpus.
 
-By default builds the entity types introduced in Phase 5 (refrigerants,
-regulations, manufacturers, procedures) — about 32 pages total. Pre-existing
-templated SKU/supplier/customer pages are left alone unless you pass
-``--include-existing``.
+Builds the refrigerant, regulation, manufacturer and procedure pages, 36 in
+total. SKU, supplier and customer pages come from ``run_full_pipeline.py``.
 
 Examples:
     python scripts/build_wiki.py
@@ -26,8 +24,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", nargs="+", default=None,
                         help="Restrict to specific entity types.")
-    parser.add_argument("--include-existing", action="store_true",
-                        help="Also rebuild pre-Phase-5 entity types (skus, suppliers, customers).")
     parser.add_argument("--limit-per-type", type=int, default=None,
                         help="Cap instance count per entity type.")
     parser.add_argument("--no-llm", action="store_true",
@@ -55,7 +51,6 @@ def main() -> None:
     else:
         results = builder.build_all(
             only=args.only,
-            include_existing=args.include_existing,
             limit_per_type=args.limit_per_type,
             use_llm=use_llm,
             force=args.force,
