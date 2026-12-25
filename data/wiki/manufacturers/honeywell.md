@@ -4,10 +4,18 @@ entity_id: Honeywell
 slug: honeywell
 template_version: 2
 template_name: manufacturer.md.j2
-last_built: '2026-05-26T14:06:55+00:00'
+last_built: '2026-12-25T18:54:53+00:00'
 source_chunks:
-- bulletin-honeywell-tsb-2024-011-ecm-blower-firmware:0000:903113f43b
-- ticket-warranty-claims-2024#TKT-MS-2024-008:0000:17c899e6c2
+- bulletin-honeywell-tsb-2024-010-thermostat-power-c-wire:0000:fb5b7da793
+- ticket-counter-notes-2025-q2#CN-2025Q2-038:0000:707b2afc45
+- ticket-counter-notes-2024-q4#CN-2024Q4-025:0000:5255533b90
+- ticket-counter-notes-2025-q3#CN-2025Q3-025:0000:a2d639b60f
+- ticket-counter-notes-2025-q3#CN-2025Q3-019:0000:a4b8c3b0c4
+- ticket-counter-notes-2024-q1#CN-2024Q1-006:0000:3d7bf653d3
+- ticket-counter-notes-2024-q4#CN-2024Q4-026:0000:0afbf08e84
+- ticket-counter-notes-2024-q1#CN-2024Q1-016:0000:1ca210463d
+- email-resideo-2024-08-13-honeywell-warranty-process:0000:13d13b10e4
+- ticket-counter-notes-2024-q4#CN-2024Q4-012:0000:5db55d8669
 synthesizer: llm
 ---
 
@@ -15,18 +23,31 @@ synthesizer: llm
 
 ## Overview
 
-Honeywell is a major HVAC controls and components manufacturer supplying the commercial and residential HVAC industry. Product lines include ECM blower modules, contactors, and associated controls hardware. Known vault cross-references include integration points with equipment from [[manufacturers/carrier]], [[manufacturers/trane]], [[manufacturers/lennox]], and other OEM platforms. Field support is handled through technical service bulletins (TSBs) and firmware update toolkits distributed to distributors and technicians.
-
-Notable recent field activity includes a firmware fix for the HON255 platform ECM blower module addressing low-airflow alarm code 21 at standard 0.5 in. WC static; resolution is applied via update HO-85004 using service kit ST-FW-200, estimated at 8 minutes per unit [bulletin-honeywell-tsb-2024-011-ecm-blower-firmware:0000:903113f43b]. Warranty replacement is not applicable for this issue — firmware-only fix [bulletin-honeywell-tsb-2024-011-ecm-blower-firmware:0000:903113f43b].
+Honeywell is a major HVAC controls and components manufacturer with broad distribution across commercial and residential markets. In the distributor context, Honeywell products appear across multiple warehouse locations — including WH-CHI, WH-SAT, WH-ATL, WH-DAL, WH-HOU, WH-CHA, and WH-RAL — reflecting deep regional penetration [ticket-counter-notes-2025-q2#CN-2025Q2-038:0000:707b2afc45][ticket-counter-notes-2024-q4#CN-2024Q4-025:0000:5255533b90][ticket-counter-notes-2024-q1#CN-2024Q1-006:0000:3d7bf653d3]. Warranty and returns support for Honeywell-branded filter products is handled through **Resideo**, the spin-off entity managing Honeywell's residential and building controls business [email-resideo-2024-08-13-honeywell-warranty-process:0000:13d13b10e4].
 
 ## Product Categories
 
-Honeywell's documented product presence in this vault covers:
+Honeywell parts stocked by this distributor fall into three primary categories:
 
-- **ECM Blower Modules** — HON255 platform; subject to firmware field updates [bulletin-honeywell-tsb-2024-011-ecm-blower-firmware:0000:903113f43b]
-- **Contactors** — part HO-41020, as referenced in warranty claim activity on model HON772 [ticket-warranty-claims-2024#TKT-MS-2024-008:0000:17c899e6c2]
+**Thermostats**
+The T6 Pro Wi-Fi (TH6320WF2003, SKU: TST-HON-TH6320WF2003) is the primary smart thermostat in active distribution. It supports 3H/2C configurations and requires a C-wire for stable operation [bulletin-honeywell-tsb-2024-010-thermostat-power-c-wire:0000:fb5b7da793]. Volume orders have been placed for apartment and multi-unit jobs [ticket-counter-notes-2024-q4#CN-2024Q4-026:0000:0afbf08e84]. Note that installation/setup issues (e.g., missing C-wire) are not covered under parts warranty [bulletin-honeywell-tsb-2024-010-thermostat-power-c-wire:0000:fb5b7da793].
 
-No additional product category coverage is available from current source chunks. Honeywell's broader catalog (thermostats, ignition controls, gas valves) is not yet sourced in this vault. Note that [[manufacturers/emerson]] and [[manufacturers/white-rodgers]] overlap competitively in controls segments.
+**Contactors**
+Multiple DP-series contactors are in regular circulation:
+- DP2090A5013 (CON-HON-DP2090A5013) [ticket-counter-notes-2025-q2#CN-2025Q2-038:0000:707b2afc45]
+- DP2030A5013 (CON-HON-DP2030A5013) [ticket-counter-notes-2025-q3#CN-2025Q3-025:0000:a2d639b60f]
+- DP2040C5011 (CON-HON-DP2040C5011) [ticket-counter-notes-2025-q3#CN-2025Q3-019:0000:a4b8c3b0c4]
+
+Contactor chatter is a recurring field complaint across all three models; counter staff consistently advise checking the transformer before replacing the contactor [ticket-counter-notes-2025-q2#CN-2025Q2-038:0000:707b2afc45][ticket-counter-notes-2025-q3#CN-2025Q3-025:0000:a2d639b60f][ticket-counter-notes-2025-q3#CN-2025Q3-019:0000:a4b8c3b0c4].
+
+**Media Air Filters (FC100A series)**
+High-velocity MERV-rated media filters are a significant recurring revenue line, with multiple commercial accounts running standing monthly orders (5–12 cases, first Monday of each month):
+- FC100A1162013 [ticket-counter-notes-2024-q4#CN-2024Q4-025:0000:5255533b90]
+- FC100A1202013 [ticket-counter-notes-2024-q1#CN-2024Q1-006:0000:3d7bf653d3]
+- FC100A1162513 [ticket-counter-notes-2024-q1#CN-2024Q1-016:0000:1ca210463d]
+- FC100A1202513 [ticket-counter-notes-2024-q4#CN-2024Q4-012:0000:5db55d8669]
+
+The FC100A1202511 (20x25x4, MERV 11) has appeared in a warranty return; Resideo's finding was no fault detected [email-resideo-2024-08-13-honeywell-warranty-process:0000:13d13b10e4].
 
 ## Regulatory Posture
 

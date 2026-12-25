@@ -4,27 +4,26 @@ type: markdown
 bucket: sops
 title: Seasonal stocking plan
 issuer: Internal Ops
-doc_date: 2023-07-01
+doc_date: 2024-07-19
 license: synthetic-internal
 ---
 
 # Seasonal stocking plan
 
-Owner: Operations. Internal SOP.
+Owner: Purchasing. Internal SOP. Last reviewed 2024-07-19.
 
-## Section 1
+## Before cooling season
 
-Pre-cooling-season (Mar–Apr) stocking targets: 10 weeks of cooling-side SKU demand (capacitors, contactors, condenser fans, R-410A and R-454B refrigerant).
+In March and April build to 10 weeks of demand for cooling parts: capacitors, contactors, condenser fan motors and refrigerant (R-410A, R-454B and R-32).
 
-## Section 2
+## Before heating season
 
-Pre-heating-season (Sep–Oct) stocking targets: 8 weeks of heating-side SKU demand (igniters, gas valves, inducer motors, furnace IFC boards).
+In September and October build to 8 weeks of demand for heating parts: igniters, gas valves, inducer motors, pressure switches and furnace control boards.
 
-## Section 3
+## By branch
 
-Stocking levels are set at the per-warehouse level using a regional demand model.
+Set levels per branch. Florida branches carry heat pump parts all year and very few furnace parts; Chicago, Indianapolis and Columbus are the reverse.
 
-## Section 4
+## Overrides
 
-Override: warehouse manager can request +/- 15% from purchasing without VP Ops approval if local conditions warrant (e.g. early heat wave forecast).
-
+A branch manager can move the target by up to 15% through purchasing without VP Ops approval, for example ahead of a forecast heat wave.

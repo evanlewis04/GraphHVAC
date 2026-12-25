@@ -7,28 +7,28 @@ topic: Top customers by revenue
 
 | Customer | Name | Segment | Region | Revenue | Orders |
 |---|---|---|---|---|---|
-| [[customers/CUS-0021]] | Greenfield Mechanical #21 | Commercial Contractor | Southwest | $167,016 | 91 |
-| [[customers/CUS-0399]] | Apex Comfort Solutions #399 | Commercial Contractor | Southeast | $159,078 | 95 |
-| [[customers/CUS-0088]] | Eagle Comfort Solutions #88 | Property Manager | Southeast | $157,377 | 84 |
-| [[customers/CUS-0272]] | Patriot Mechanical #272 | Commercial Contractor | West | $154,651 | 86 |
-| [[customers/CUS-0017]] | Metro Building Services #17 | Residential Contractor | Southeast | $147,740 | 85 |
-| [[customers/CUS-0055]] | Riverside Heating & Cooling #55 | Commercial Contractor | Northeast | $146,207 | 91 |
-| [[customers/CUS-0246]] | Greenfield Climate Pros #246 | Property Manager | Southeast | $145,627 | 72 |
-| [[customers/CUS-0081]] | Granite AC & Heat #81 | Commercial Contractor | West | $143,675 | 73 |
-| [[customers/CUS-0283]] | Acme Climate Pros #283 | Property Manager | Southwest | $143,157 | 81 |
-| [[customers/CUS-0239]] | Patriot AC & Heat #239 | Builder | West | $141,362 | 95 |
-| [[customers/CUS-0065]] | Lakeside AC & Heat #65 | Commercial Contractor | Southwest | $141,137 | 87 |
-| [[customers/CUS-0385]] | Liberty Refrigeration #385 | Property Manager | West | $139,867 | 73 |
-| [[customers/CUS-0232]] | Patriot Property Group #232 | Commercial Contractor | Northeast | $138,141 | 69 |
-| [[customers/CUS-0300]] | Riverside Mechanical #300 | Builder | Midwest | $137,044 | 75 |
-| [[customers/CUS-0340]] | Bluebird HVAC Services #340 | Commercial Contractor | Northeast | $136,637 | 73 |
-| [[customers/CUS-0126]] | Acme HVAC Services #126 | Commercial Contractor | Southwest | $136,241 | 76 |
-| [[customers/CUS-0109]] | Cardinal HVAC Services #109 | Commercial Contractor | Southwest | $136,074 | 72 |
-| [[customers/CUS-0260]] | Riverside Climate Pros #260 | Commercial Contractor | Southeast | $134,910 | 73 |
-| [[customers/CUS-0136]] | Greenfield AC & Heat #136 | Residential Contractor | Southeast | $134,610 | 85 |
-| [[customers/CUS-0024]] | Summit Refrigeration #24 | Residential Contractor | Southwest | $133,855 | 80 |
-| [[customers/CUS-0234]] | Cedar Refrigeration #234 | Property Manager | Southeast | $131,230 | 83 |
-| [[customers/CUS-0405]] | Patriot Climate Pros #405 | Residential Contractor | Midwest | $131,074 | 79 |
-| [[customers/CUS-0034]] | Oakwood Refrigeration #34 | Property Manager | Midwest | $130,941 | 81 |
-| [[customers/CUS-0324]] | Lakeside Property Group #324 | Property Manager | Northeast | $130,883 | 71 |
-| [[customers/CUS-0117]] | Eagle HVAC Services #117 | Builder | Northeast | $130,725 | 92 |
+| [[customers/CUS-0848]] | Hendrix Air Conditioning | Residential Contractor | Southeast | $12,626,288 | 14455 |
+| [[customers/CUS-2675]] | Escobar & Rhodes Climate Control | Residential Contractor | Southeast | $7,438,356 | 7659 |
+| [[customers/CUS-2248]] | Medina Heating & Cooling LLC | Residential Contractor | Southwest | $6,959,570 | 7313 |
+| [[customers/CUS-1558]] | Vega Heating & Air | Residential Contractor | Midwest | $3,145,698 | 4346 |
+| [[customers/CUS-2210]] | Beacon Development Group | Builder | West | $2,856,722 | 1039 |
+| [[customers/CUS-0218]] | Escobar Air Conditioning | Residential Contractor | Southwest | $2,454,193 | 2769 |
+| [[customers/CUS-3160]] | Underwood Development Group | Builder | Southeast | $2,410,034 | 1119 |
+| [[customers/CUS-3120]] | Redwood Refrigeration & Air | Residential Contractor | West | $2,393,683 | 2262 |
+| [[customers/CUS-1848]] | Lakeside Building Company | Builder | Southeast | $2,309,227 | 1001 |
+| [[customers/CUS-1973]] | Underwood Comfort Systems | Residential Contractor | Southeast | $2,160,884 | 1953 |
+| [[customers/CUS-2827]] | Farris Construction LLC | Builder | Southeast | $2,124,634 | 864 |
+| [[customers/CUS-2418]] | Jennings Mechanical LLC | Commercial Contractor | Southeast | $2,016,134 | 2148 |
+| [[customers/CUS-1967]] | Sandoval Development Group | Builder | Southeast | $1,965,528 | 754 |
+| [[customers/CUS-0380]] | Sutton Building Company | Builder | Southeast | $1,927,806 | 804 |
+| [[customers/CUS-2948]] | Boerne Air Conditioning | Residential Contractor | Southwest | $1,840,301 | 1842 |
+| [[customers/CUS-2317]] | Lujan Mechanical | Commercial Contractor | Southeast | $1,777,546 | 1679 |
+| [[customers/CUS-3196]] | Lujan Mechanical Services Co. | Commercial Contractor | Southeast | $1,773,218 | 2010 |
+| [[customers/CUS-0006]] | Granger Industrial Mechanical | Commercial Contractor | Southwest | $1,766,107 | 1743 |
+| [[customers/CUS-0978]] | Monroe Construction | Builder | Southeast | $1,633,811 | 811 |
+| [[customers/CUS-3233]] | Tucker Commercial HVAC Inc. | Commercial Contractor | West | $1,506,349 | 1401 |
+| [[customers/CUS-0776]] | Crenshaw & Pickett Mechanical Contractors | Commercial Contractor | Southeast | $1,467,946 | 1588 |
+| [[customers/CUS-3356]] | Dalton Heating & Air Conditioning | Residential Contractor | West | $1,439,296 | 1376 |
+| [[customers/CUS-2326]] | Highland Air Conditioning | Residential Contractor | Southeast | $1,415,555 | 1413 |
+| [[customers/CUS-1091]] | Hardin A/C & Heating | Residential Contractor | Southeast | $1,414,339 | 1753 |
+| [[customers/CUS-1217]] | Integrity Heating & Cooling Co. | Residential Contractor | West | $1,376,661 | 1352 |

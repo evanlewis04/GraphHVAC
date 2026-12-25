@@ -23,12 +23,12 @@ quality is insufficient.
 | C | Citation rendering × 3 | $0.20 | $1.00 |
 | D | Admin tabs (UI only) | $0.00 | $0.00 |
 | E | Agent-mode eval (30 questions) | $2.50 | $12.50 |
-| F | Structurer LLM rebuild (32 pages) | $1.00 | n/a (Sonnet only) |
+| F | Structurer LLM rebuild (36 pages) | $1.00 | n/a (Sonnet only) |
 | G | Health contradiction check | $0.15 | n/a (Sonnet only) |
 | H | Daily brief generator | $0.10 | $0.50 |
-| I | Haiku metadata enrichment (opt) | $0.10 | n/a (Haiku only) |
+| I | Haiku metadata enrichment (opt) | $1.00 | n/a (Haiku only) |
 | — | Voyage embeddings + reranks | $0.05 | $0.05 |
-| **Total** | | **~$5** | **~$19** |
+| **Total** | | **~$6** | **~$19** |
 
 ---
 
@@ -108,7 +108,7 @@ structured output described in its template.
 
 1. **Refrigerant exposure analysis** with refrigerant=R-410A, top_n=10
 2. **Supplier risk review** with supplier="Lennox PartsPlus", manufacturer="Lennox"
-3. **Tariff response** with manufacturer="Carrier", magnitude_pct=4.2, category="Condenser"
+3. **Tariff response** with manufacturer="Carrier", magnitude_pct=4.2, category="AirConditioner"
 4. **Daily executive brief** (no parameters)
 
 **Success criteria:**
@@ -152,9 +152,9 @@ about the 2025 GWP cutoff." (~$0.10)
 
 **Test:** Admin button → cycle through tabs:
 
-1. **Ingest tab:** 86 sources, 270 chunks, last_indexed timestamps populated
-2. **Knowledge health tab:** 32 pages, coverage tiles + per-bucket table render, thin pages list visible
-3. **Evals tab:** retrieval-only run from the existing pre-test eval populates (recall@5 = 0.867)
+1. **Ingest tab:** 357 sources, 1,381 chunks, last_indexed timestamps populated
+2. **Knowledge health tab:** 36 pages, coverage tiles + per-bucket table render, thin pages list visible
+3. **Evals tab:** latest retrieval-only run populates (recall@5 = 1.000)
 
 **Success criteria:**
 - No 500 errors in browser console
@@ -198,7 +198,7 @@ retrieval baseline should lift before this measurement.
 
 **Goal:** validate Phase 5's LLM synthesis path (currently every page is
 the deterministic stub). Produces real prose with `[chunk_id]` inline
-citations across the 32 structurer-owned pages.
+citations across the 36 structurer-owned pages.
 
 **Test:**
 
@@ -210,12 +210,12 @@ The `--force` bypasses the structure cache so we rebuild every page
 through Sonnet (not the deterministic fallback).
 
 **Success criteria:**
-- All 32 pages rebuild without errors.
+- All 36 pages rebuild without errors.
 - Spot-check `data/wiki/refrigerants/r-410a.md`: opens with prose synthesis (not the "_assembled without LLM_" banner), required sections present, every paragraph has at least one `[chunk_id]` citation.
 - Frontmatter `synthesizer: llm` (not `deterministic`).
 - No `validation_warnings` for the majority of pages.
 
-**Token estimate:** ~6.5k input + 800 output per page × 32 pages → ~$0.03 per page → **~$1**.
+**Token estimate:** ~6.5k input + 800 output per page × 36 pages → ~$0.03 per page → **~$1**.
 
 ---
 
@@ -267,7 +267,7 @@ workflow path) writes a real artifact.
 
 ---
 
-### Phase I — Haiku metadata enrichment (optional, ~$0.10)
+### Phase I — Haiku metadata enrichment (optional, ~$1)
 
 **Goal:** validate the LLM enrichment path in `src/ingest/metadata.py`
 (default uses pattern matching only).
@@ -281,12 +281,12 @@ workflow path) writes a real artifact.
 Re-ingests the full corpus with Haiku-enriched metadata on every chunk.
 
 **Success criteria:**
-- ~120 chunks re-indexed.
+- ~1,230 chunks re-indexed.
 - Spot-check a chunk via `/admin/source/{source_id}`: metadata includes
   `mentioned_*` fields populated.
 - Cache hits on second run (instant re-ingest, $0).
 
-**Token estimate:** 120 chunks × ~500 input + ~100 output → ~$0.10
+**Token estimate:** 1,230 chunks × ~500 input + ~100 output → ~$1
 Haiku.
 
 ---
@@ -300,7 +300,7 @@ Before starting, confirm:
 - [ ] Optional: `VOYAGE_API_KEY=...` + `pip install -e .[voyage]`
       (lifts retrieval quality for Phase A/B/C/E)
 - [ ] `python scripts/ingest.py` has been run (LanceDB + BM25 populated)
-- [ ] `python scripts/build_wiki.py --no-llm` has been run (32 pages present)
+- [ ] `python scripts/build_wiki.py --no-llm` has been run (36 pages present)
 - [ ] UI starts: `uvicorn src.api.main:app --reload` → http://127.0.0.1:8000
 
 If Voyage is added between Phase D and E, re-run Phase E to capture the

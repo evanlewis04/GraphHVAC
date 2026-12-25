@@ -4,35 +4,41 @@ entity_id: Mitsubishi
 slug: mitsubishi
 template_version: 2
 template_name: manufacturer.md.j2
-last_built: '2026-05-26T14:07:16+00:00'
+last_built: '2026-12-25T18:55:04+00:00'
 source_chunks:
-- bulletin-mitsubishi-tsb-2024-007-capacitor-batch-recall:0000:f00f8344b7
-- ticket-contractor-notes-2024-q4#TKT-2024-Q4-007:0000:382fd3d58b
-- ticket-contractor-notes-2024-q3#TKT-2024-Q3-008:0000:65c60494bd
-- ticket-contractor-notes-2024-q4#TKT-2024-Q4-008:0000:a926af06a0
-- ticket-contractor-notes-2024-q3#TKT-2024-Q3-001:0000:0b743e8da6
-- ticket-contractor-notes-2024-q4#TKT-2024-Q4-003:0000:e903bee253
-- bulletin-r-32-transition-overview:0000:29e90451bd
-- ticket-counter-day-2025-q1#TKT-2025-Q1-004:0000:e6e603014c
+- bulletin-mitsubishi-tsb-2024-010-minisplit-communication-fault:0000:86d14ec438
+- bulletin-mitsubishi-tsb-2025-010-minisplit-flare-connections:0000:5ed0a0a81e
+- ticket-counter-notes-2026-q4#CN-2026Q4-031:0000:1a394ca967
+- email-mitsubishi-electric-trane-hvac-2026-01-23-price-increase-mitsubishi:0000:7f5a9049ca
+- ticket-counter-notes-2025-q2#CN-2025Q2-030:0000:0a5ab3b502
+- ticket-counter-notes-2025-q1#CN-2025Q1-005:0000:3adaa233a0
+- ticket-counter-notes-2026-q1#CN-2026Q1-025:0000:87636e42d7
+- ticket-counter-notes-2026-q1#CN-2026Q1-007:0000:51cecb692f
+- ticket-counter-notes-2024-q4#CN-2024Q4-033:0000:af0cd76556
+- ticket-counter-notes-2025-q1#CN-2025Q1-006:0000:63fb9fd37a
 synthesizer: llm
 ---
 
 # Mitsubishi
 
-## overview
+## Overview
 
-Mitsubishi is a major HVAC OEM with an active parts footprint across multiple distributor warehouses, including WH-DAL, WH-ATL, and WH-CHA [ticket-contractor-notes-2024-q4#TKT-2024-Q4-007:0000:382fd3d58b][ticket-contractor-notes-2024-q4#TKT-2024-Q4-008:0000:a926af06a0][ticket-counter-day-2025-q1#TKT-2025-Q1-004:0000:e6e603014c]. Contractor inquiries cover multiple equipment model families (MIT612, MIT729, MIT782, MIT903, MIT921, MIT929), indicating a broad residential and light-commercial product range [ticket-contractor-notes-2024-q3#TKT-2024-Q3-008:0000:65c60494bd][ticket-contractor-notes-2024-q4#TKT-2024-Q4-003:0000:e903bee253]. Non-OEM cross-reference requests are frequent from the field, flagging ongoing demand for alternative sourcing on Mitsubishi-specific part numbers [ticket-contractor-notes-2024-q4#TKT-2024-Q4-007:0000:382fd3d58b][ticket-contractor-notes-2024-q4#TKT-2024-Q4-008:0000:a926af06a0][ticket-contractor-notes-2024-q3#TKT-2024-Q3-008:0000:65c60494bd].
+Mitsubishi Electric is a major ductless HVAC manufacturer distributed through Mitsubishi Electric Trane HVAC (a joint channel with [[manufacturers/trane]]). The product line is dominated by mini-split heat pump systems sold across multiple SEER2 efficiency tiers. Pricing is managed through the METAHVAC channel; a 2.5% list price increase took effect 2026-03-01 across the mini-split lineup [email-mitsubishi-electric-trane-hvac-2026-01-23-price-increase-mitsubishi:0000:7f5a9049ca].
 
-A voluntary replacement program was issued in 2024 (TSB 2024-007) for a defective batch of 35 MFD / 440V dual-run capacitors (batch MI-94537) found 8–12% under rated capacitance, causing compressor hard-start and short-cycling in the field [bulletin-mitsubishi-tsb-2024-007-capacitor-batch-recall:0000:f00f8344b7]. Free replacements were available through end-of-quarter under standard RA return process, with full credit for any installed unit failing within 90 days and a standard 1-year warranty on replacements [bulletin-mitsubishi-tsb-2024-007-capacitor-batch-recall:0000:f00f8344b7].
+The most common field issue across warehouses (ATL, CHA, NSH, LAS, RAL) is a communication fault at first startup caused by swapped terminals 1 and 2 on the indoor-to-outdoor control cable — a wiring error, not a board failure [bulletin-mitsubishi-tsb-2024-010-minisplit-communication-fault:0000:86d14ec438][ticket-counter-notes-2024-q4#CN-2024Q4-033:0000:af0cd76556][ticket-counter-notes-2025-q1#CN-2025Q1-005:0000:3adaa233a0][ticket-counter-notes-2025-q2#CN-2025Q2-030:0000:0a5ab3b502][ticket-counter-notes-2026-q1#CN-2026Q1-025:0000:87636e42d7][ticket-counter-notes-2026-q4#CN-2026Q4-031:0000:1a394ca967]. A local disconnect is required at the outdoor unit on all models; counter staff should sell a disconnect with a whip on every mini-split order [ticket-counter-notes-2026-q1#CN-2026Q1-007:0000:51cecb692f][ticket-counter-notes-2025-q1#CN-2025Q1-006:0000:63fb9fd37a].
 
-## product_categories
+## Product Categories
 
-Mitsubishi equipment models appearing in distributor tickets span at least six model designations (MIT612, MIT729, MIT782, MIT903, MIT921, MIT929), suggesting coverage across multiple tonnage classes and equipment types [ticket-contractor-notes-2024-q3#TKT-2024-Q3-001:0000:0b743e8da6][ticket-contractor-notes-2024-q3#TKT-2024-Q3-008:0000:65c60494bd][ticket-contractor-notes-2024-q4#TKT-2024-Q4-007:0000:382fd3d58b][ticket-contractor-notes-2024-q4#TKT-2024-Q4-008:0000:a926af06a0][ticket-counter-day-2025-q1#TKT-2025-Q1-004:0000:e6e603014c]. Parts activity includes run capacitors and other components with OEM part numbers in the MI-XXXXX format [bulletin-mitsubishi-tsb-2024-007-capacitor-batch-recall:0000:f00f8344b7][ticket-contractor-notes-2024-q4#TKT-2024-Q4-007:0000:382fd3d58b].
+Mitsubishi's distributed line consists entirely of ductless mini-split heat pump systems. Two active platform families are stocked:
 
-Contractors at WH-CHA have inquired about [[refrigerants/r-454b]] cylinder stock for Mitsubishi equipment, indicating some field usage or transition activity around that refrigerant [ticket-contractor-notes-2024-q4#TKT-2024-Q4-003:0000:e903bee253].
+**FS / GS series (R-410A)** — Legacy high-efficiency units rated 26.3 SEER2 (FS) and 25.6 SEER2 (GS), available in 9K–36K BTU. Models include MUZ-FS09NA, MUZ-FS18NA, MUZ-FS36NA, MUZ-GS18NA, MUZ-GS30NA, MUZ-GS36NA [bulletin-mitsubishi-tsb-2024-010-minisplit-communication-fault:0000:86d14ec438][bulletin-mitsubishi-tsb-2025-010-minisplit-flare-connections:0000:5ed0a0a81e]. These use [[refrigerants/r-410a]].
 
-## regulatory_posture
+**GX / WX series (R-454B)** — Current-generation units rated 25.6 SEER2 (GX) and 18 SEER2 (WX), available 9K–36K BTU. Models include MUZ-GX09NL, MUZ-GX12NL, MUZ-GX18NL, MUZ-GX24NL, MUZ-WX09NL, MUZ-WX30NL, MUZ-WX36NL [email-mitsubishi-electric-trane-hvac-2026-01-23-price-increase-mitsubishi:0000:7f5a9049ca][bulletin-mitsubishi-tsb-2025-010-minisplit-flare-connections:0000:5ed0a0a81e]. These use [[refrigerants/r-454b]].
 
-Mitsubishi has adopted [[refrigerants/r-32]] as its primary low-GWP replacement for [[refrigerants/r-410a]] in U.S. residential AC and heat-pump equipment, aligning with [[manufacturers/daikin]] and parts of the [[manufacturers/goodman]] / [[manufacturers/amana]] lineup [bulletin-r-32-transition-overview:0000:29e90451bd]. This contrasts with [[manufacturers/carrier]], [[manufacturers/trane]], [[manufacturers/lennox]], and parts of [[manufacturers/rheem]] and [[manufacturers/york]], which have standardized on [[refrigerants/r-454b]] [bulletin-r-32-transition-overview:0000:29e90451bd].
+**Key installation consumables to attach at point of sale:** 14/4 stranded control cable (unspliced run), torque wrench rated for high-pressure refrigerant flares, nitrogen for pressure testing, and a disconnect with whip [bulletin-mitsubishi-tsb-2024-010-minisplit-communication-fault:0000:86d14ec438][bulletin-mitsubishi-tsb-2025-010-minisplit-flare-connections:0000:5ed0a0a81e][ticket-counter-notes-2026-q1#CN-2026Q1-007:0000:51cecb692f].
 
-R-32 carries an ASHRAE A2L (mildly flammable) classification, which drives charge limits per UL 60335-2-40 and additional installer training requirements [bulletin-r-32-transition-overview:0000:29e90451bd]. Distributors stocking Mitsubishi lines must maintain A2L-rated recovery equipment and leak detectors, and must strictly segregate R-32 bulk inventory from [[refrigerants/r-410a]] stock — mixing the two in the same system is a total system failure [bulletin-r-32-transition-overview:0000:29e90451bd]. The R-32 transition is driven by the [[regulations/aim-act]] low-GWP mandate; verify Mitsubishi's per-model refrigerant assignments on every supplier order through the transition period [bulletin-r-32-transition-overview:0000:29e90451bd].
+## Regulatory Posture
+
+Mitsubishi's active new-platform rollout (GX/WX NL series) has migrated from [[refrigerants/r-410a]] to [[refrigerants/r-454b]], consistent with [[regulations/aim-act]] GWP reduction requirements. The 2025 TSB covering flare procedures explicitly lists both R-410A and R-454B models, confirming parallel inventory of both refrigerant platforms during the transition period [bulletin-mitsubishi-tsb-2025-010-minisplit-flare-connections:0000:5ed0a0a81e].
+
+Warranty posture is restrictive on installation errors: communication faults from miswired control cables and refrigerant leaks from improper flare technique are explicitly classified as setup or maintenance items — labor and parts are not covered under the parts warranty [bulletin-mitsubishi-tsb-2024-010-minisplit-communication-fault:0000:86d14ec438][bulletin-mitsubishi-tsb-2025-010-minisplit-flare-connections:0000:5ed0a0a81e]. Escalate accordingly via [[procedures/warranty-claim-escalation]] before submitting claims on these failure modes.

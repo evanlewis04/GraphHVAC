@@ -4,27 +4,26 @@ type: markdown
 bucket: sops
 title: Supplier rebate tracking
 issuer: Internal Ops
-doc_date: 2024-03-26
+doc_date: 2025-06-15
 license: synthetic-internal
 ---
 
 # Supplier rebate tracking
 
-Owner: Operations. Internal SOP.
+Owner: Finance. Internal SOP. Last reviewed 2025-06-15.
 
-## Section 1
+## Setup
 
-Each supplier rebate program enrolled is recorded with: tier thresholds, accrual basis, payment cadence, program start and end dates, and our YTD volume against tier.
+Record each program's tiers, basis, payment dates, start and end dates, and our year-to-date volume against the tiers.
 
-## Section 2
+## Monthly
 
-Monthly: AR-side rebate accrual is recorded as a contra-COGS entry per program.
+Book the expected rebate as a reduction in cost of goods sold, by program.
 
-## Section 3
+## Quarterly
 
-Quarterly: reconcile booked accrual against the supplier's published statement. Disputes flagged to the supplier within 30 days; otherwise considered accepted.
+Compare the booked amount with the supplier's statement. Raise differences within 30 days or they count as accepted.
 
-## Section 4
+## Year end
 
-Year-end: confirm program tier achievement and book any retroactive adjustments.
-
+Confirm the tier reached and book any adjustment.

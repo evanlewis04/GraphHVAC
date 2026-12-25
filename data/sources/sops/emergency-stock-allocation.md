@@ -2,29 +2,28 @@
 source_id: sop-emergency-stock-allocation
 type: markdown
 bucket: sops
-title: Emergency stock allocation between warehouses
+title: Emergency stock allocation between branches
 issuer: Internal Ops
-doc_date: 2025-03-09
+doc_date: 2025-10-23
 license: synthetic-internal
 ---
 
-# Emergency stock allocation between warehouses
+# Emergency stock allocation between branches
 
-Owner: Operations. Internal SOP.
+Owner: VP Ops. Internal SOP. Last reviewed 2025-10-23.
 
-## Section 1
+## Purpose
 
-Inter-warehouse transfers are used to address regional stock-out. Transfer is initiated by warehouse manager request to purchasing.
+Transfers between branches cover a regional stock-out. The branch manager sends the request to purchasing.
 
-## Section 2
+## Approval
 
-Approval is automatic for SKUs with < 4 days of regional stock. Above that threshold, VP Ops approval required.
+Approval is automatic when the region has less than four days of stock. Above that, the VP Ops decides.
 
-## Section 3
+## Cost
 
-Transfer cost is allocated 50/50 between origin and destination warehouses for the current period.
+Freight is split evenly between the sending and receiving branches in the current period.
 
-## Section 4
+## Receiving
 
-Receiving warehouse must confirm receipt within 48h or the transfer auto-reverses.
-
+The receiving branch confirms within 48 hours or the transfer is reversed.

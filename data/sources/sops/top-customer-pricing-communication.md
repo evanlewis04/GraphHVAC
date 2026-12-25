@@ -2,33 +2,28 @@
 source_id: sop-top-customer-pricing-communication
 type: markdown
 bucket: sops
-title: Top customer pricing communication template
+title: Top customer pricing communication
 issuer: Internal Ops
-doc_date: 2023-12-04
+doc_date: 2026-03-21
 license: synthetic-internal
 ---
 
-# Top customer pricing communication template
+# Top customer pricing communication
 
-Owner: Operations. Internal SOP.
+Owner: Sales. Internal SOP. Last reviewed 2026-03-21.
 
-## Section 1
+## When
 
-Triggered by any pricing change affecting a top-25 customer's commonly-purchased SKUs.
+Any price change that affects SKUs a top-25 customer buys regularly.
 
-## Section 2
+## How
 
-Channel: direct call from account rep, followed by an email confirming the conversation.
+The account rep calls, then sends an email confirming what was said.
 
-## Section 3
+## What to say
 
-Content: effective date, magnitude, the substitute path if one exists, an offer for a pre-buy at the old price if the customer has unfulfilled commitments.
+The effective date, the size of the change, a substitute if there is one, and an offer to buy at the old price for work already quoted.
 
-## Section 4
+## Timing
 
-Cadence: same-day for tariff and allocation-driven changes; within 3 days for routine supplier price changes.
-
-## Section 5
-
-Log every conversation in CRM with timestamp and customer reaction.
-
+Same day for tariff and allocation changes, within three days for routine changes. Log each conversation in the CRM.

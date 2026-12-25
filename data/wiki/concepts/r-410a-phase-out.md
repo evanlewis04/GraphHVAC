@@ -10,37 +10,37 @@ equipment starting January 2025. Service refills and existing inventory remain
 legal but tighten quickly. Customers concentrated on R-410A-tied SKUs need
 replacement-system quotes (R-32 or R-454B) and refrigerant pre-buy guidance.
 
-**Total 24-month revenue from R-410A-tied SKUs:** $5,698,248
+**Total 24-month revenue from R-410A-tied SKUs:** $74,963,722
 
 ## Top 25 customers by R-410A exposure
 
 | Customer | Name | Segment | Region | 24mo R-410A revenue |
 |---|---|---|---|---|
-| [[customers/CUS-0415]] | Eagle AC & Heat #415 | Builder | Midwest | $32,745 |
-| [[customers/CUS-0187]] | Granite Heating & Cooling #187 | Residential Contractor | Northeast | $31,847 |
-| [[customers/CUS-0239]] | Patriot AC & Heat #239 | Builder | West | $31,309 |
-| [[customers/CUS-0021]] | Greenfield Mechanical #21 | Commercial Contractor | Southwest | $31,105 |
-| [[customers/CUS-0012]] | Patriot Comfort Solutions #12 | Property Manager | Northeast | $30,059 |
-| [[customers/CUS-0065]] | Lakeside AC & Heat #65 | Commercial Contractor | Southwest | $28,966 |
-| [[customers/CUS-0324]] | Lakeside Property Group #324 | Property Manager | Northeast | $27,577 |
-| [[customers/CUS-0069]] | Highland Climate Pros #69 | Property Manager | Midwest | $27,015 |
-| [[customers/CUS-0434]] | Granite Air Systems #434 | Property Manager | Southwest | $26,315 |
-| [[customers/CUS-0124]] | Riverside Building Services #124 | Residential Contractor | West | $25,524 |
-| [[customers/CUS-0257]] | Cardinal Heating & Cooling #257 | Residential Contractor | West | $25,171 |
-| [[customers/CUS-0073]] | Coastal Heating & Cooling #73 | Commercial Contractor | Southwest | $24,671 |
-| [[customers/CUS-0024]] | Summit Refrigeration #24 | Residential Contractor | Southwest | $24,512 |
-| [[customers/CUS-0076]] | Metro Climate Pros #76 | Property Manager | Northeast | $24,450 |
-| [[customers/CUS-0101]] | Bluebird Air Systems #101 | Residential Contractor | Southwest | $23,608 |
-| [[customers/CUS-0107]] | Iron Property Group #107 | Residential Contractor | Southeast | $23,001 |
-| [[customers/CUS-0091]] | Eagle Building Services #91 | Commercial Contractor | Southeast | $22,821 |
-| [[customers/CUS-0105]] | Patriot HVAC Services #105 | Commercial Contractor | Southwest | $22,755 |
-| [[customers/CUS-0423]] | Highland Heating & Cooling #423 | Property Manager | Northeast | $22,560 |
-| [[customers/CUS-0246]] | Greenfield Climate Pros #246 | Property Manager | Southeast | $22,408 |
-| [[customers/CUS-0094]] | Liberty Comfort Solutions #94 | Commercial Contractor | Southeast | $21,966 |
-| [[customers/CUS-0139]] | Riverside AC & Heat #139 | Residential Contractor | Southeast | $21,847 |
-| [[customers/CUS-0099]] | Liberty Air Systems #99 | Residential Contractor | Southwest | $21,801 |
-| [[customers/CUS-0126]] | Acme HVAC Services #126 | Commercial Contractor | Southwest | $21,435 |
-| [[customers/CUS-0311]] | Granite Building Services #311 | Property Manager | Northeast | $20,932 |
+| [[customers/CUS-0848]] | Hendrix Air Conditioning | Residential Contractor | Southeast | $2,025,118 |
+| [[customers/CUS-2248]] | Medina Heating & Cooling LLC | Residential Contractor | Southwest | $1,224,515 |
+| [[customers/CUS-2675]] | Escobar & Rhodes Climate Control | Residential Contractor | Southeast | $1,189,046 |
+| [[customers/CUS-2210]] | Beacon Development Group | Builder | West | $444,851 |
+| [[customers/CUS-1558]] | Vega Heating & Air | Residential Contractor | Midwest | $443,449 |
+| [[customers/CUS-3120]] | Redwood Refrigeration & Air | Residential Contractor | West | $420,447 |
+| [[customers/CUS-0218]] | Escobar Air Conditioning | Residential Contractor | Southwest | $410,620 |
+| [[customers/CUS-1973]] | Underwood Comfort Systems | Residential Contractor | Southeast | $407,813 |
+| [[customers/CUS-2827]] | Farris Construction LLC | Builder | Southeast | $404,256 |
+| [[customers/CUS-2418]] | Jennings Mechanical LLC | Commercial Contractor | Southeast | $364,925 |
+| [[customers/CUS-0380]] | Sutton Building Company | Builder | Southeast | $339,652 |
+| [[customers/CUS-0006]] | Granger Industrial Mechanical | Commercial Contractor | Southwest | $327,039 |
+| [[customers/CUS-2948]] | Boerne Air Conditioning | Residential Contractor | Southwest | $326,199 |
+| [[customers/CUS-1848]] | Lakeside Building Company | Builder | Southeast | $319,690 |
+| [[customers/CUS-3233]] | Tucker Commercial HVAC Inc. | Commercial Contractor | West | $303,947 |
+| [[customers/CUS-2317]] | Lujan Mechanical | Commercial Contractor | Southeast | $301,190 |
+| [[customers/CUS-3160]] | Underwood Development Group | Builder | Southeast | $298,536 |
+| [[customers/CUS-0776]] | Crenshaw & Pickett Mechanical Contractors | Commercial Contractor | Southeast | $290,705 |
+| [[customers/CUS-3286]] | Trussville Builders | Builder | Southeast | $288,050 |
+| [[customers/CUS-1967]] | Sandoval Development Group | Builder | Southeast | $283,404 |
+| [[customers/CUS-2724]] | McBride Construction | Builder | West | $281,327 |
+| [[customers/CUS-3356]] | Dalton Heating & Air Conditioning | Residential Contractor | West | $257,344 |
+| [[customers/CUS-3196]] | Lujan Mechanical Services Co. | Commercial Contractor | Southeast | $248,777 |
+| [[customers/CUS-0872]] | Dempsey Plumbing, Heating & Air | Residential Contractor | Southwest | $246,457 |
+| [[customers/CUS-2861]] | Sexton Mechanical | Commercial Contractor | Southeast | $246,314 |
 
 ## Recommended actions
 - Outreach to top-10 customers for replacement equipment quotes (route to [[refrigerants/r-32]] or [[refrigerants/r-454b]])
@@ -48,5 +48,5 @@ replacement-system quotes (R-32 or R-454B) and refrigerant pre-buy guidance.
 - Inventory triage: drawdown plan for R-410A SKUs at warehouses (see [[warehouses/]] pages)
 
 ## Sources
-- DuckDB: `SELECT customer_id, SUM(extended_price) FROM orders o JOIN skus s ON o.sku_id=s.id WHERE s.refrigerant='R-410A' GROUP BY 1 ORDER BY 2 DESC`
+- DuckDB: `SELECT customer_id, SUM(extended_price) FROM orders_24mo o JOIN skus s ON o.sku_id=s.id WHERE s.refrigerant='R-410A' GROUP BY 1 ORDER BY 2 DESC`
 - See also: [[refrigerants/r-410a]], [[concepts/supplier-concentration]]

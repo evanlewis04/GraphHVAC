@@ -2,29 +2,28 @@
 source_id: sop-backorder-communication
 type: markdown
 bucket: sops
-title: Backorder communication SLA
+title: Backorder communication
 issuer: Internal Ops
-doc_date: 2023-12-14
+doc_date: 2026-01-23
 license: synthetic-internal
 ---
 
-# Backorder communication SLA
+# Backorder communication
 
-Owner: Operations. Internal SOP.
+Owner: Customer service. Internal SOP. Last reviewed 2026-01-23.
 
-## Section 1
+## First notice
 
-Backorder occurs when an order line item ships partial or short. Customer is notified within 4 business hours of the shipment leaving.
+A backorder starts when an order line ships short. The customer is told within four business hours of the shipment leaving.
 
-## Section 2
+## Updates
 
-Backorder ETA is updated every 5 business days until the SKU ships. If ETA slips beyond 10 business days, the line item is offered for substitute or cancellation.
+The expected date is updated every five business days. If it slips by more than ten business days, offer a substitute or a cancellation.
 
-## Section 3
+## Substitutes
 
-Substitutes are sourced per the wiki SKU substitute table; if no listed substitute, purchasing identifies an OEM-cross alternative.
+Use the substitute list on the SKU's wiki page. If there is none, purchasing looks for a cross-reference.
 
-## Section 4
+## Reporting
 
-Customer service tracks backorder cycle time as a KPI; weekly report to VP Ops.
-
+Customer service reports backorder days to the VP Ops every week.

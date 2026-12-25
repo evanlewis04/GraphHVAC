@@ -4,31 +4,39 @@ entity_id: Daikin
 slug: daikin
 template_version: 2
 template_name: manufacturer.md.j2
-last_built: '2026-05-26T14:09:13+00:00'
+last_built: '2026-12-25T18:54:17+00:00'
 source_chunks:
-- ticket-contractor-notes-2024-q4#TKT-2024-Q4-002:0000:803b78f848
-- ticket-warranty-claims-2024#TKT-MS-2024-003:0000:2dad4c447d
-- bulletin-r-32-transition-overview:0000:29e90451bd
-- bulletin-daikin-tsb-2024-006-ecm-blower-firmware:0000:3b7525377a
-- sop-r-410a-retrofit-customer-outreach:0000:2349bfb54c
-- sop-tariff-response-playbook:0000:48e5f73ab0
+- bulletin-daikin-tsb-2026-010-drain-pan-overflow:0000:b0b0c1ff58
+- ticket-warranty-claims-2026-q3#WC-2026Q3-003:0000:b4553eac72
+- ticket-warranty-claims-2025-q1#WC-2025Q1-017:0000:dedb0dadc8
+- ticket-warranty-claims-2026-q4#WC-2026Q4-009:0000:062b064bb9
+- ticket-warranty-claims-2026-q3#WC-2026Q3-029:0000:33cde144c0
+- bulletin-daikin-tsb-2025-010-ecm-blower-static:0000:147302ab21
+- bulletin-daikin-tsb-2025-011-rooftop-economizer-startup:0000:c74053a0b0
+- ticket-warranty-claims-2026-q1#WC-2026Q1-020:0000:43ff40ce3b
+- bulletin-daikin-tsb-2026-011-reversing-valve-test:0000:b8eedfaab4
+- bulletin-daikin-tsb-2025-012-coil-matching:0000:ce00749258
 synthesizer: llm
 ---
 
 # Daikin
 
-## Overview
+## overview
 
-Daikin is a major HVAC original equipment manufacturer (OEM) tracked across distributor operations in residential and commercial equipment categories. The manufacturer appears in warehouse inventory across multiple distribution points, including WH-ATL and WH-PHX [ticket-contractor-notes-2024-q4#TKT-2024-Q4-002:0000:803b78f848][ticket-warranty-claims-2024#TKT-MS-2024-003:0000:2dad4c447d]. Daikin is listed alongside [[manufacturers/carrier]], [[manufacturers/trane]], [[manufacturers/lennox]], [[manufacturers/goodman]], [[manufacturers/rheem]], and [[manufacturers/york]] as a major OEM whose out-of-cycle price-list updates trigger the distributor's tariff response process [sop-tariff-response-playbook:0000:48e5f73ab0].
+Daikin is a global HVAC manufacturer with a broad product portfolio spanning residential split systems, air handlers, rooftop units, and heat pumps. Active service bulletins and warranty tickets in this vault cover units installed from 2019 onward, with current-generation equipment split across [[refrigerants/r-410a]] and [[refrigerants/r-32]] platforms [bulletin-daikin-tsb-2025-010-ecm-blower-static:0000:147302ab21][bulletin-daikin-tsb-2025-012-coil-matching:0000:ce00749258]. Daikin OEM parts carry a standard parts warranty requiring the model, serial, install date, and failure date at claim time; replaced parts must be held 30 days after claim payment [bulletin-daikin-tsb-2026-010-drain-pan-overflow:0000:b0b0c1ff58][bulletin-daikin-tsb-2026-011-reversing-valve-test:0000:b8eedfaab4]. Compressor claims on commercial rooftop units additionally require startup sheets on file [bulletin-daikin-tsb-2025-011-rooftop-economizer-startup:0000:c74053a0b0].
 
-## Product Categories
+## product_categories
 
-Daikin equipment in the distributor catalog spans multiple platform families. Known models include the DAI585, DAI196, and DAI409 platforms [ticket-contractor-notes-2024-q4#TKT-2024-Q4-002:0000:803b78f848][ticket-warranty-claims-2024#TKT-MS-2024-003:0000:2dad4c447d][bulletin-daikin-tsb-2024-006-ecm-blower-firmware:0000:3b7525377a]. The DAI409 platform uses an ECM blower module; a known field issue (low-airflow alarm code 21 at standard 0.5 in. WC static) is resolved via firmware update DA-41307 using OEM service tool kit ST-FW-200, not parts replacement [bulletin-daikin-tsb-2024-006-ecm-blower-firmware:0000:3b7525377a]. The DAI196 has been associated with drain pan overflow / float switch trip faults in warranty claim activity [ticket-warranty-claims-2024#TKT-MS-2024-003:0000:2dad4c447d].
+**Residential Split Heat Pumps** — Current R-32 condenser models include the DH4SEA and DH5SEA lines (14.3–15.2 SEER2). Common field failures involve reversing valves and coil sensors [bulletin-daikin-tsb-2026-011-reversing-valve-test:0000:b8eedfaab4][ticket-warranty-claims-2026-q4#WC-2026Q4-009:0000:062b064bb9].
 
-**Field note for warranty claims:** The DAI409 ECM firmware fix is explicitly **not** warranty-replacement-eligible — flag this during claim intake to avoid unnecessary parts dispatch [bulletin-daikin-tsb-2024-006-ecm-blower-firmware:0000:3b7525377a]. For escalation guidance, see [[procedures/warranty-claim-escalation]].
+**Air Handlers** — The DFVE-CP13xx series runs on [[refrigerants/r-32]]; the DFVE-CP14xx series runs on [[refrigerants/r-410a]]. Both are present in active field inventory [bulletin-daikin-tsb-2025-010-ecm-blower-static:0000:147302ab21]. Known issues include ECM blower shutdown on high-static duct systems above 0.5 in. w.c. [bulletin-daikin-tsb-2025-010-ecm-blower-static:0000:147302ab21] and drain pan overflow in humid conditions [bulletin-daikin-tsb-2026-010-drain-pan-overflow:0000:b0b0c1ff58]. R-32 and R-410A coils share a near-identical appearance; the refrigerant designation in the model number is a single trailing character (3 vs. 4) and must be verified before shipping [bulletin-daikin-tsb-2025-012-coil-matching:0000:ce00749258].
 
-## Regulatory Posture
+**Gas Furnaces** — The DM96SE series is a residential gas furnace appearing in multiple warranty tickets for inducer and high-limit failures [ticket-warranty-claims-2025-q1#WC-2025Q1-017:0000:dedb0dadc8][ticket-warranty-claims-2026-q1#WC-2026Q1-020:0000:43ff40ce3b].
 
-Daikin is a long-standing adopter of [[refrigerants/r-32]] for residential AC and heat pump equipment — one of the earliest U.S. OEM commitments to this refrigerant as a low-GWP replacement for [[refrigerants/r-410a]] [bulletin-r-32-transition-overview:0000:29e90451bd]. This distinguishes Daikin from [[manufacturers/carrier]], [[manufacturers/trane]], [[manufacturers/lennox]], and parts of [[manufacturers/rheem]] and [[manufacturers/york]], which have aligned to [[refrigerants/r-454b]] [bulletin-r-32-transition-overview:0000:29e90451bd]. [[manufacturers/mitsubishi]] and parts of the [[manufacturers/goodman]] / [[manufacturers/amana]] lineup share Daikin's R-32 path [bulletin-r-32-transition-overview:0000:29e90451bd].
+**Commercial Rooftop Units** — The DFG and DSC/DSG lines cover 6–25 ton gas/electric and cooling-only configurations in both R-410A and R-32 variants. Phase rotation must be confirmed at the disconnect before first start to avoid reverse-running scroll compressors [bulletin-daikin-tsb-2025-011-rooftop-economizer-startup:0000:c74053a0b0].
 
-R-32 carries an A2L (mildly flammable) ASHRAE classification, which has direct stocking and service implications: A2L-rated recovery equipment and leak detectors are required, and bulk R-32 inventory must be strictly separated from [[refrigerants/r-410a]] stock to prevent system-destroying cross-contamination [bulletin-r-32-transition-overview:0000:29e90451bd]. Distributor teams handling Daikin lines should ensure counter staff flag A2L tooling requirements at point of sale. The broader [[regulations/aim-act]] phase-down context drives urgency on contractor outreach for installed R-410A Daikin units; see [[procedures/r-410a-retrofit-workflow]] and [[procedures/tariff-response-playbook]] for operational response steps [sop-r-410a-retrofit-customer-outreach:0000:2349bfb54c][sop-tariff-response-playbook:0000:48e5f73ab0].
+**Evaporator Coils** — The CAPDA series covers 1.5–4+ ton cased coils. R-32 coils include a refrigerant-specific leak sensor and metering device; mixing R-32 and R-410A coils voids both rating and warranty, and claims on mismatched systems will be declined [bulletin-daikin-tsb-2025-012-coil-matching:0000:ce00749258][ticket-warranty-claims-2026-q3#WC-2026Q3-003:0000:b4553eac72].
+
+## regulatory_posture
+
+Daikin's current residential product split between [[refrigerants/r-410a]] and [[refrigerants/r-32]] lines reflects active transition toward lower-GWP refrigerants consistent with the trajectory set by the [[regulations/aim-act]]. The R-32 platform is present across air handlers (DFVE-CP13xx), heat pump condensers (DH4SEA/DH5SEA), and commercial rooftop units (DSC/DSG), indicating a broad internal commitment to [[refrigerants/r-32]] as the near-term successor to R-410A [bulletin-daikin-tsb-2025-010-ecm-blower-static:0000:147302ab21][bulletin-daikin-tsb-2025-011-rooftop-economizer-startup:0000:c74053a0b0][bulletin-daikin-tsb-2025-012-coil-matching:0000:ce00749258]. The R-32 coil bulletin explicitly requires leak sensors on indoor units, suggesting compliance with refrigerant containment expectations under evolving regulations [bulletin-daikin-tsb-2025-012-coil-matching:0000:ce00749258]. The reversing valve bulletin instructs technicians to recover charge rather than vent it, reinforcing [[regulations/epa-snap]] venting prohibition requirements in field procedure language [bulletin-daikin-tsb-2026-011-reversing-valve-test:0000:b8eedfaab4]. No source coverage exists for Daikin's specific SEER2 compliance positioning under [[regulations/ahri-210-240]] beyond the SEER2 ratings noted on current heat pump condenser model numbers [bulletin-daikin-tsb-2026-011-reversing-valve-test:0000:b8eedfaab4].

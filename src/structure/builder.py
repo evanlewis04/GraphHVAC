@@ -304,7 +304,7 @@ def _synthesize_llm(
     try:
         resp = client.messages.create(
             model=model,
-            max_tokens=2048,
+            max_tokens=4096,
             system=_LLM_SYSTEM_PROMPT,
             messages=[{
                 "role": "user",

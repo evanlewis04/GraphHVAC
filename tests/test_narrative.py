@@ -65,7 +65,7 @@ def isolated_pipeline(tmp_path_factory):
     from src.ingest.csv_loader import load_csvs
     from src.ingest.synthetic import generate
 
-    generate(settings.raw_dir, seed=11)
+    generate(settings.raw_dir, seed=11, scale=0.02)
     conn = load_csvs(settings.raw_dir, settings.duckdb_path)
     return settings, conn
 

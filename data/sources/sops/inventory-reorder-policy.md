@@ -4,27 +4,30 @@ type: markdown
 bucket: sops
 title: Inventory reorder policy
 issuer: Internal Ops
-doc_date: 2023-11-30
+doc_date: 2024-07-15
 license: synthetic-internal
 ---
 
 # Inventory reorder policy
 
-Owner: Operations. Internal SOP.
+Owner: Purchasing. Internal SOP. Last reviewed 2024-07-15.
 
-## Section 1
+## When we reorder
 
-Reorder is triggered when on-hand quantity drops below the reorder point set per SKU.
+A reorder is triggered when on-hand plus on-order quantity drops below the reorder point set for that SKU and branch.
 
-## Section 2
+## Setting the reorder point
 
-Reorder points are recalculated quarterly based on the trailing 26 weeks of demand and a safety stock factor of 1.5× weekly demand for the cooling-season SKUs (May–Aug) and 1.2× for off-season SKUs.
+Reorder points are recalculated every quarter from the trailing 26 weeks of demand. Safety stock is 1.5× weekly demand for cooling-season SKUs (May to August) and 1.2× for everything else.
 
-## Section 3
+## Long lead times
 
-Long-lead suppliers (ocean freight, > 6 weeks) carry a manual override per category set by purchasing.
+Suppliers with lead times over six weeks, mostly ocean freight, carry a manual override per category set by purchasing.
 
-## Section 4
+## Slow movers
 
-Counter staff cannot bypass reorder points without VP Ops approval; emergency stock-out events are logged in the inventory exception log.
+SKUs with no sale at a branch in 12 months are moved to the nearest distribution center. Branches order them as needed.
 
+## Overrides
+
+Counter staff cannot bypass reorder points without VP Ops approval. Stock-outs are logged in the inventory exception log.

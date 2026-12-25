@@ -8,6 +8,7 @@ from pathlib import Path
 
 import duckdb
 
+from src.compile.top_sellers import link, top_customer_ids
 
 REFRIGERANTS = [
     ("R-22", "r-22", "Phased out for new equipment under EPA SNAP. Service-only; "
@@ -15,14 +16,24 @@ REFRIGERANTS = [
      "candidates for replacement equipment quotes."),
     ("R-410A", "r-410a", "Under HFC phase-down per the AIM Act (2020). Manufacture "
      "of new residential R-410A equipment is banned starting January 2025. Existing "
-     "stock and service refills remain legal but supply is tightening; expect "
-     "reagent price escalation through 2025-2026."),
+     "stock and service refills remain legal. Refrigerant prices spiked in "
+     "mid-2025 and have eased since."),
     ("R-32", "r-32", "Mildly flammable (A2L) HFC replacement, ~68% lower GWP than R-410A. "
      "Adopted by Daikin and Mitsubishi early; broader US uptake accelerating."),
     ("R-454B", "r-454b", "A2L HFO blend used in newer Carrier, Lennox, Trane equipment "
      "post-2025 transition. ~78% lower GWP than R-410A."),
     ("R-1234yf", "r-1234yf", "HFO refrigerant; primarily mobile/automotive A/C, limited "
      "stationary HVAC use."),
+    ("R-407C", "r-407c", "HFC blend (GWP ~1,770) used in older AC systems and as an R-22 "
+     "retrofit. Phasing down under the AIM Act."),
+    ("R-134a", "r-134a", "HFC (GWP 1,430) used in medium-temperature refrigeration, chillers "
+     "and older vehicle A/C. Phasing down under the AIM Act."),
+    ("R-404A", "r-404a", "High-GWP HFC blend (~3,920) long standard in walk-in coolers and "
+     "freezers. Being replaced by lower-GWP blends such as R-448A and R-449A."),
+    ("R-448A", "r-448a", "HFC/HFO blend (GWP ~1,390) used as an R-404A replacement in "
+     "commercial refrigeration."),
+    ("R-449A", "r-449a", "HFC/HFO blend (GWP ~1,400) used as an R-404A replacement in "
+     "commercial refrigeration."),
 ]
 
 
@@ -73,6 +84,7 @@ state: {wh['state']}
 
 
 def _generate_refrigerant_pages(conn: duckdb.DuckDBPyConnection, wiki_dir: Path) -> None:
+    customer_pages = set(top_customer_ids(conn))
     out = wiki_dir / "refrigerants"
     out.mkdir(parents=True, exist_ok=True)
     for code, slug, note in REFRIGERANTS:
@@ -82,7 +94,7 @@ def _generate_refrigerant_pages(conn: duckdb.DuckDBPyConnection, wiki_dir: Path)
         revenue = conn.execute(
             """
             SELECT COALESCE(SUM(o.extended_price), 0)
-            FROM orders o JOIN skus s ON o.sku_id = s.id
+            FROM orders_24mo o JOIN skus s ON o.sku_id = s.id
             WHERE s.refrigerant = ?
             """,
             [code],
@@ -90,7 +102,7 @@ def _generate_refrigerant_pages(conn: duckdb.DuckDBPyConnection, wiki_dir: Path)
         top_customers = conn.execute(
             """
             SELECT o.customer_id, c.name, SUM(o.extended_price) AS revenue
-            FROM orders o JOIN skus s ON o.sku_id = s.id
+            FROM orders_24mo o JOIN skus s ON o.sku_id = s.id
             JOIN customers c ON c.id = o.customer_id
             WHERE s.refrigerant = ?
             GROUP BY 1, 2 ORDER BY 3 DESC LIMIT 10
@@ -98,7 +110,7 @@ def _generate_refrigerant_pages(conn: duckdb.DuckDBPyConnection, wiki_dir: Path)
             [code],
         ).fetchdf().to_dict("records")
         cust_lines = "\n".join(
-            f"- [[customers/{r['customer_id']}]] {r['name']} - ${r['revenue']:,.0f}"
+            f"- {link('customers', r['customer_id'], customer_pages)} {r['name']} - ${r['revenue']:,.0f}"
             for r in top_customers
         )
         _write(out / f"{slug}.md", f"""---
@@ -118,7 +130,7 @@ code: {code}
 
 ## Sources
 - DuckDB: `SELECT COUNT(*) FROM skus WHERE refrigerant = '{code}'`
-- DuckDB: `SELECT customer_id, SUM(extended_price) FROM orders o JOIN skus s ON o.sku_id=s.id WHERE s.refrigerant = '{code}' GROUP BY 1 ORDER BY 2 DESC`
+- DuckDB: `SELECT customer_id, SUM(extended_price) FROM orders_24mo o JOIN skus s ON o.sku_id=s.id WHERE s.refrigerant = '{code}' GROUP BY 1 ORDER BY 2 DESC`
 """)
 
 
@@ -130,7 +142,7 @@ def _generate_concept_pages(conn: duckdb.DuckDBPyConnection, wiki_dir: Path) -> 
     r410a = conn.execute(
         """
         SELECT c.id, c.name, c.segment, c.region, SUM(o.extended_price) AS exposure
-        FROM orders o JOIN skus s ON o.sku_id = s.id
+        FROM orders_24mo o JOIN skus s ON o.sku_id = s.id
         JOIN customers c ON c.id = o.customer_id
         WHERE s.refrigerant = 'R-410A'
         GROUP BY 1, 2, 3, 4 ORDER BY exposure DESC LIMIT 25
@@ -139,7 +151,7 @@ def _generate_concept_pages(conn: duckdb.DuckDBPyConnection, wiki_dir: Path) -> 
     total_exposure = conn.execute(
         """
         SELECT SUM(o.extended_price)
-        FROM orders o JOIN skus s ON o.sku_id = s.id
+        FROM orders_24mo o JOIN skus s ON o.sku_id = s.id
         WHERE s.refrigerant = 'R-410A'
         """
     ).fetchone()[0] or 0
@@ -173,7 +185,7 @@ replacement-system quotes (R-32 or R-454B) and refrigerant pre-buy guidance.
 - Inventory triage: drawdown plan for R-410A SKUs at warehouses (see [[warehouses/]] pages)
 
 ## Sources
-- DuckDB: `SELECT customer_id, SUM(extended_price) FROM orders o JOIN skus s ON o.sku_id=s.id WHERE s.refrigerant='R-410A' GROUP BY 1 ORDER BY 2 DESC`
+- DuckDB: `SELECT customer_id, SUM(extended_price) FROM orders_24mo o JOIN skus s ON o.sku_id=s.id WHERE s.refrigerant='R-410A' GROUP BY 1 ORDER BY 2 DESC`
 - See also: [[refrigerants/r-410a]], [[concepts/supplier-concentration]]
 """)
 
@@ -187,7 +199,7 @@ replacement-system quotes (R-32 or R-454B) and refrigerant pre-buy guidance.
                SUM(o.extended_price) AS revenue
         FROM skus s
         JOIN suppliers sup ON sup.id = s.primary_supplier_id
-        LEFT JOIN orders o ON o.sku_id = s.id
+        LEFT JOIN orders_24mo o ON o.sku_id = s.id
         GROUP BY 1, 2, 3
         HAVING revenue > 0
         ORDER BY revenue DESC LIMIT 50
@@ -226,7 +238,7 @@ operating team can see where second-source effort would pay off.
         SELECT c.id, c.name, c.segment, c.region,
                SUM(o.extended_price) AS revenue,
                COUNT(DISTINCT o.order_id) AS orders
-        FROM customers c JOIN orders o ON o.customer_id = c.id
+        FROM customers c JOIN orders_24mo o ON o.customer_id = c.id
         GROUP BY 1, 2, 3, 4 ORDER BY revenue DESC LIMIT 25
         """
     ).fetchdf().to_dict("records")

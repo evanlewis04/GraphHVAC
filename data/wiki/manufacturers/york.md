@@ -4,16 +4,18 @@ entity_id: York
 slug: york
 template_version: 2
 template_name: manufacturer.md.j2
-last_built: '2026-05-26T14:05:07+00:00'
+last_built: '2026-12-25T18:55:36+00:00'
 source_chunks:
-- bulletin-york-tsb-2024-005-control-board-replacement:0000:c6422a1c4b
-- bulletin-york-tsb-2024-002-capacitor-batch-recall:0000:90334a343c
-- ticket-warranty-claims-2024#TKT-MS-2024-005:0000:f2ff669782
-- bulletin-r-454b-overview:0000:5abf4e6fa7
-- bulletin-r-32-transition-overview:0000:29e90451bd
-- ticket-counter-day-2025-q1#TKT-2025-Q1-006:0000:b8b7b3c15c
-- sop-r-410a-retrofit-customer-outreach:0000:2349bfb54c
-- sop-tariff-response-playbook:0000:48e5f73ab0
+- bulletin-york-tsb-2024-010-run-capacitor-tolerance:0000:96aa364127
+- ticket-warranty-claims-2024-q2#WC-2024Q2-021:0000:3050e785af
+- bulletin-york-tsb-2025-010-inducer-motor-noise:0000:c53c8212b3
+- bulletin-york-tsb-2025-012-transformer-failure:0000:645d7132ff
+- ticket-warranty-claims-2024-q1#WC-2024Q1-017:0000:377c7895c8
+- bulletin-york-tsb-2026-010-rooftop-economizer-startup:0000:7916fe9389
+- ticket-warranty-claims-2026-q2#WC-2026Q2-024:0000:42c96878d2
+- ticket-warranty-claims-2025-q1#WC-2025Q1-022:0000:b0fac979a8
+- ticket-warranty-claims-2026-q4#WC-2026Q4-035:0000:b08c1cb205
+- ticket-warranty-claims-2025-q1#WC-2025Q1-006:0000:c472df55a5
 synthesizer: llm
 ---
 
@@ -21,21 +23,40 @@ synthesizer: llm
 
 ## Overview
 
-York is a major U.S. HVAC OEM offering residential and commercial heating, cooling, and heat-pump equipment. York equipment appears across distributor channels including furnaces (e.g., model YOR386), air-conditioning and heat-pump condensers (e.g., YOR121, YOR698), and associated components [bulletin-york-tsb-2024-005-control-board-replacement:0000:c6422a1c4b][ticket-warranty-claims-2024#TKT-MS-2024-005:0000:f2ff669782][ticket-counter-day-2025-q1#TKT-2025-Q1-006:0000:b8b7b3c15c]. York is tracked alongside other major OEMs — including [[manufacturers/carrier]], [[manufacturers/trane]], [[manufacturers/lennox]], [[manufacturers/rheem]], and [[manufacturers/goodman]] — as a tier-1 supplier whose price-list changes trigger the [[procedures/tariff-response-playbook]] when they fall outside the normal Q1/Q3 cadence [sop-tariff-response-playbook:0000:48e5f73ab0].
+York is a long-established HVAC OEM whose residential and commercial equipment appears throughout the distributor's warranty and service bulletin record. Field tickets span warehouses from Atlanta and Houston to Chicago, Jacksonville, and Orlando, indicating broad geographic distribution coverage [ticket-warranty-claims-2024-q2#WC-2024Q2-021:0000:3050e785af][ticket-warranty-claims-2024-q1#WC-2024Q1-017:0000:377c7895c8][ticket-warranty-claims-2026-q4#WC-2026Q4-035:0000:b08c1cb205]. York issues Technical Service Bulletins (TSBs) addressed to service and parts managers; standard warranty claims require model, serial, install date, and failure date, with replaced parts held for 30 days after claim payment [bulletin-york-tsb-2024-010-run-capacitor-tolerance:0000:96aa364127][bulletin-york-tsb-2025-010-inducer-motor-noise:0000:c53c8212b3].
+
+---
 
 ## Product Categories
 
-York's known active product lines in this vault include:
+York's active product portfolio covers four broad categories based on TSB and warranty ticket evidence:
 
-- **Gas furnaces** — the YOR386 platform uses an IFC control board (P/N YO-66065); field issues include MOSFET drift causing intermittent ignition failures coded as pressure-switch faults (flash code 3) [bulletin-york-tsb-2024-005-control-board-replacement:0000:c6422a1c4b]. Standard parts warranty is 5 years [bulletin-york-tsb-2024-005-control-board-replacement:0000:c6422a1c4b].
-- **Cooling/heat-pump condensers** — the YOR121 platform has been documented with refrigerant-side service events (liquid-line flare leaks, fault code E33, part YO-36921) [ticket-warranty-claims-2024#TKT-MS-2024-005:0000:f2ff669782].
-- **Run capacitors** — York sources dual-run capacitors (35 MFD/440V) under its own part numbers (batch YO-27013). A voluntary replacement program was issued for a production batch measuring 8–12% under rated capacitance, causing hard-start and compressor short-cycling [bulletin-york-tsb-2024-002-capacitor-batch-recall:0000:90334a343c]. Warranty is full credit within 90 days of installation; 1-year standard on replacements [bulletin-york-tsb-2024-002-capacitor-batch-recall:0000:90334a343c].
-- **Refrigerant (service refill)** — contractors servicing York equipment have active demand for [[refrigerants/r-410a]], with pre-buy requests documented as recently as Q1 2025 [ticket-counter-day-2025-q1#TKT-2025-Q1-006:0000:b8b7b3c15c].
+**Split-System Air Conditioners**
+Current residential condensers (YCE family) run [[refrigerants/r-410a]] at 14.3 SEER2 in sizes 2.5–4 Ton [bulletin-york-tsb-2024-010-run-capacitor-tolerance:0000:96aa364127]. A condenser header leak on a YCE48B21S was resolved under warranty with a coil replacement (S1-37336337207) [ticket-warranty-claims-2025-q1#WC-2025Q1-022:0000:b0fac979a8].
+
+**Air Handlers**
+The JHET family uses [[refrigerants/r-410a]]; the newer JMET family uses [[refrigerants/r-454b]], signaling a refrigerant transition within the same product line [bulletin-york-tsb-2025-012-transformer-failure:0000:645d7132ff]. A JMET48CCE2SN1 control board failure (locked-out cooling, board still opening the R circuit) was escalated to Tier 2 [ticket-warranty-claims-2026-q2#WC-2026Q2-024:0000:42c96878d2].
+
+**Gas Furnaces**
+The TG8S family (80% AFUE) and TM9E family (96% AFUE) are actively supported. Known field failures include stuck relay boards [ticket-warranty-claims-2024-q2#WC-2024Q2-021:0000:3050e785af], cracked igniter elements [ticket-warranty-claims-2024-q1#WC-2024Q1-017:0000:377c7895c8], failed gas valves [ticket-warranty-claims-2025-q1#WC-2025Q1-006:0000:c472df55a5], and cracked flame-rod porcelain [ticket-warranty-claims-2026-q4#WC-2026Q4-035:0000:b08c1cb205]. Inducer motor noise and slow cold-weather starts on TG8S and TM9E models are addressed in TSB 2025-010, with OEM replacement assembly S1-02468510851 [bulletin-york-tsb-2025-010-inducer-motor-noise:0000:c53c8212b3].
+
+**Commercial Rooftop Units (RTUs)**
+The ZEY and PCG families are packaged gas/electric rooftop units using [[refrigerants/r-454b]] in 4–12.5 Ton three-phase configurations. TSB 2026-010 covers startup protocol, emphasizing phase-rotation verification before first start and mandatory startup sheet documentation for compressor warranty claims [bulletin-york-tsb-2026-010-rooftop-economizer-startup:0000:7916fe9389].
+
+**Key OEM Parts Referenced**
+
+| Part Number | Description | SKU |
+|---|---|---|
+| S1-37394234976 | Run Capacitor | CAP-YOR-S1-37394234976 |
+| S1-02468510851 | Inducer Motor 3/4 HP | MTR-YOR-S1-02468510851 |
+| S1-37373634588 | 24V Transformer | SVC-YOR-S1-37373634588 |
+
+[bulletin-york-tsb-2024-010-run-capacitor-tolerance:0000:96aa364127][bulletin-york-tsb-2025-010-inducer-motor-noise:0000:c53c8212b3][bulletin-york-tsb-2025-012-transformer-failure:0000:645d7132ff]
+
+---
 
 ## Regulatory Posture
 
-York falls into the **partial-adoption** category for the low-GWP refrigerant transition driven by the [[regulations/aim-act]]. Some York lines are moving to [[refrigerants/r-454b]], while others are adopting [[refrigerants/r-32]] [bulletin-r-454b-overview:0000:5abf4e6fa7][bulletin-r-32-transition-overview:0000:29e90451bd]. This split-platform approach is unlike full-commitment peers such as [[manufacturers/carrier]] and [[manufacturers/trane]] (R-454B) or [[manufacturers/daikin]] and [[manufacturers/mitsubishi]] (R-32), and requires distributors to verify the refrigerant designation on a per-model-line basis before fulfilling service orders [bulletin-r-32-transition-overview:0000:29e90451bd].
+York's refrigerant trajectory is visible in the product record: the residential split and older air handler lines use [[refrigerants/r-410a]], while newer JMET air handlers and all current commercial RTUs (ZEY/PCG) have transitioned to [[refrigerants/r-454b]] [bulletin-york-tsb-2025-012-transformer-failure:0000:645d7132ff][bulletin-york-tsb-2026-010-rooftop-economizer-startup:0000:7916fe9389]. This aligns with the phasedown obligations under the [[regulations/aim-act]]. The 14.3 SEER2 rating on current residential condensers reflects compliance with post-January 2023 [[regulations/ahri-210-240]] minimum efficiency standards [bulletin-york-tsb-2024-010-run-capacitor-tolerance:0000:96aa364127].
 
-Installed base still carries significant [[refrigerants/r-410a]] exposure — field requests for R-410A pre-buys on York equipment confirm active service demand into 2025 [ticket-counter-day-2025-q1#TKT-2025-Q1-006:0000:b8b7b3c15c]. Contractors servicing York R-410A units should be flagged during outreach per the R-410A retrofit playbook, as refill pricing pressure will increase through 2028 under the [[regulations/aim-act]] allowance schedule [sop-r-410a-retrofit-customer-outreach:0000:2349bfb54c].
-
-Any York price-list update outside the normal Q1/Q3 cadence automatically triggers the [[procedures/tariff-response-playbook]] process [sop-tariff-response-playbook:0000:48e5f73ab0].
+For compressor warranty on commercial units, York requires a startup sheet on file — a stricter documentation requirement than the standard residential claim process [bulletin-york-tsb-2026-010-rooftop-economizer-startup:0000:7916fe9389]. See [[procedures/warranty-claim-escalation]] for Tier 2 handling of tickets without a matching bulletin, which applies to several York furnace failures in the warranty record [ticket-warranty-claims-2024-q1#WC-2024Q1-017:0000:377c7895c8][ticket-warranty-claims-2025-q1#WC-2025Q1-006:0000:c472df55a5][ticket-warranty-claims-2026-q4#WC-2026Q4-035:0000:b08c1cb205].

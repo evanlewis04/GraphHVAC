@@ -1,0 +1,9 @@
+source_id: spec-price-book-rheem-air-conditioners-2026-12
+type: csv
+bucket: specs
+title: 'Rheem air conditioners: price book, December 2026'
+issuer: Distributor
+manufacturer: Rheem
+category: AirConditioner
+doc_date: '2026-12-23'
+license: synthetic-internal

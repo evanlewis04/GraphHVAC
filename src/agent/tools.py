@@ -127,7 +127,7 @@ AGENT_TOOLS: list[dict[str, Any]] = [
         "name": "read_wiki_page",
         "description": (
             "Read the full contents of a wiki page by its relative path "
-            "(e.g. 'skus/CAP-LEN-30MFD-0001.md', 'concepts/r-410a-phase-out.md', '_index.md')."
+            "(e.g. 'suppliers/SUP-001.md', 'concepts/r-410a-phase-out.md', '_index.md')."
         ),
         "input_schema": {
             "type": "object",
@@ -166,7 +166,8 @@ AGENT_TOOLS: list[dict[str, Any]] = [
         "name": "run_sql",
         "description": (
             "Run a read-only DuckDB SQL query. Available tables: suppliers, warehouses, skus, "
-            "customers, orders, inventory. Use this for counts, sums, top-N, joins, and any "
+            "customers, orders, inventory, price_changes, and the view orders_24mo (orders in the "
+            "latest 24 months). Use this for counts, sums, top-N, joins, and any "
             "numeric question. Returns at most 200 rows; aggregate or LIMIT in your query."
         ),
         "input_schema": {

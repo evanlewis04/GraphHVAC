@@ -25,8 +25,8 @@ and working back to the technology that solves it.
 
 HVAC distribution is a good test. The decisions involve real money, and the
 answers are scattered across bulletins, inboxes, PDFs and an ERP system. All
-business data here is synthetic, so this shows an approach and not a customer
-result.
+business data here is [synthetic](#the-data), so this shows an approach and not a
+customer result.
 
 | Business question | What Graph does | Where to look |
 | --- | --- | --- |
@@ -50,6 +50,33 @@ choices are about adoption:
 
 ---
 
+## The data
+
+The company is made up: 18 branches, about $230M a year in sales, 3,600 customers,
+12,495 products, 80 suppliers and 1.86 million order lines from January 2024 to
+December 2026. It comes with 357 documents: bulletins, emails, procedures, price
+lists and service tickets, including three real EPA and DOE rule documents.
+
+I set its size and shape from published figures for real distributors, so these
+numbers match by design:
+
+| | This data set (2025) | Real distributors |
+| --- | ---: | --- |
+| Sales per branch | $12.8M | Watsco $10.4M |
+| Gross margin | 23.9% | ACR Group 23.7%, Watsco 28.0% |
+| Equipment share of sales (all years) | 65% | Watsco 67% |
+| Share of sales in April to September | 59% | Watsco 57% |
+| Largest customer's share of sales | 2.7% | Pameco 2.5%, ACR Group 4% |
+| Days of inventory (December 2026) | 98 | Watsco about 97 |
+
+It also follows real events: the move from R-410A to R-454B and R-32, the 2025
+R-454B shortage and manufacturers' price increases. Part numbers follow the makers'
+own numbering patterns. About 200 are real published numbers. The rest are generated
+and may not exist, so don't use them to order parts. See the [sources and
+simplifications](data/sources/README.md#where-the-synthetic-data-comes-from).
+
+---
+
 ## Try a fictional backorder
 
 [Run the local PDF-to-graph walkthrough](docs/parts/README.md) with
@@ -70,19 +97,24 @@ procedures, and internal SOPs:
 
 | Mode | recall@5 | recall@10 | MRR | p50 latency | cost / query |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Keyword search only (BM25) | 1.000 | 1.000 | 0.958 | ~120 ms | $0 |
-| Hybrid (BM25 + Voyage) | 1.000 | 1.000 | **0.983** | ~450 ms | <$0.001 |
-| Agent loop + hybrid retrieval (Sonnet 4.6) | 0.900 | 1.000 | 0.892 | ~22 s | ~$0.05 |
+| Keyword search only (BM25) | 1.000 | 1.000 | 0.951 | ~140 ms | $0 |
+| Hybrid (BM25 + Voyage) | 1.000 | 1.000 | **0.967** | ~340 ms | <$0.001 |
+| Agent loop + hybrid retrieval (Sonnet 4.6) | 0.900 | 1.000 | 0.868 | ~22 s | ~$0.05 |
 
-All three rows are single runs from 2026-12-24 on the same index of 270 chunks.
+All three rows are single runs from 2026-12-25 on the same index of 1,381 chunks.
+The agent questions ran five at a time.
 
 - **Keyword search is hard to beat here.** Embeddings improved the ranking on 2
-  of 30 questions and changed nothing else. The set is small and the questions may
-  share wording with the documents, so a larger, messier corpus could differ.
+  of 30 questions and made it worse on 1. Making the index five times bigger barely
+  changed either score. The questions may share wording with the documents, which
+  would make both look better than they are.
 - **The agent's lower recall@5 comes from its first search.** On 3 questions it
   first looked in the wrong document folder, then found the right source on a later
-  search and cited it. Across all 30, citation recall is 0.983 and citation precision
-  is 0.707, so it finds the right source but often cites extra ones.
+  search and cited it.
+- **It cites more than the test expects.** Citation recall is 0.950 and citation
+  precision is 0.542, down from 0.983 and 0.707 on the smaller index. More documents
+  now cover each topic, and any the test doesn't list count against precision, even
+  when they support the answer.
 
 **A correction.** Earlier versions of this page reported 0.867 recall@5 for BM25,
 0.967 for hybrid search and an MRR of 0.950 for the agent. The index behind those
@@ -91,14 +123,14 @@ under the real model's name, so adding an API key later didn't replace them. The
 "BM25" score was BM25 mixed with noise, and the apparent gain from embeddings
 wasn't evidence of one. Placeholders are now all zeros, are never cached, and can't
 affect the ranking, and [tests](tests/test_retrieval.py) cover this. The table above
-is from a rebuilt index with real embeddings. That index also adds the text of the EPA
-and DOE rules, so its scores aren't directly comparable with the old ones.
+uses real embeddings and a different set of documents, so its scores aren't directly
+comparable with the old ones.
 
 Reproduce locally:
 
 ```bash
 python scripts/run_evals.py                # retrieval-only, free without a Voyage key
-python scripts/run_evals.py --mode agent   # full agent loop, ~$1.40
+python scripts/run_evals.py --mode agent   # full agent loop, ~$1.50
 ```
 
 The full agent run is kept at
@@ -131,7 +163,7 @@ Beyond the aggregate metrics, two qualitative checks against the live agent:
 
 | Skill | Where it lives |
 | --- | --- |
-| **Document ingestion** | 5 per-format loaders (markdown, email, JSONL tickets, CSV, PDF) under `src/ingest/loaders/`. Normalize → chunk → embed → index. 86 source docs, 270 chunks. |
+| **Document ingestion** | 5 per-format loaders (markdown, email, JSONL tickets, CSV, PDF) under `src/ingest/loaders/`. Normalize → chunk → embed → index. 357 source docs, 1,381 chunks. |
 | **Hybrid retrieval** | BM25 + vector cosine, min-max normalized per channel, optional Voyage `rerank-2`. Filter push-down to LanceDB. `src/retrieval/`. |
 | **Citation grounding** | Per-trace `CitationRegistry` allocates stable `cN` ids. Final answers must cite `[cN]`; hallucinated ids are dropped silently. UI renders inline badges + hover popovers + a Citations panel per message. |
 | **Knowledge structuring** | LLM-driven wiki builder synthesizes pages with inline `[chunk_id]` citations AND `[[wikilink]]` cross-references for Obsidian graph view. Stale pages auto-detected when sources change. `src/structure/`. |
@@ -161,6 +193,8 @@ several SQL queries), synthesizes a regulatory-timeline answer with inline
 
 ![Graph agent answering with streaming tool calls and citations](docs/demo.gif)
 
+Both images were recorded with an earlier, smaller data set.
+
 Or clone + run + open `http://127.0.0.1:8000` — the full UI is below the
 fold in Quick start.
 
@@ -176,7 +210,7 @@ chunk-level citations), **wiki** (LLM-built structured knowledge), **SQL**
 ┌─ Sources ─────────────────────────────────────────────────────────┐
 │ Real public PDFs (EPA, DOE) — fetched on demand                   │
 │ Synthetic: manufacturer TSBs, internal SOPs, supplier emails,     │
-│ service tickets, spec sheets. 86 manifest entries / 120 Documents │
+│ price lists, service tickets. 357 manifest entries / 1,225 docs   │
 └─────────────────────────┬─────────────────────────────────────────┘
                           ▼
         ┌────────────────────────────────────────┐
@@ -248,7 +282,7 @@ python scripts/run_full_pipeline.py
 python scripts/ingest.py
 
 # 6. Build the structured wiki (refrigerants, regulations, manufacturers,
-#    procedures — 32 pages by default; existing skus/suppliers/customers
+#    procedures — 36 pages by default; existing skus/suppliers/customers
 #    are template-rendered separately)
 python scripts/build_wiki.py --health
 
@@ -270,7 +304,7 @@ The UI has four top-bar entry points:
   loop and inherits all citations + streaming.
 - **Daily brief** — view the most recent standalone brief from
   `data/briefs/`.
-- **Admin** — Ingest (corpus browser, 86 sources / 270 chunks),
+- **Admin** — Ingest (corpus browser, 357 sources / 1,381 chunks),
   Knowledge health (orphans, thin pages, coverage by bucket, optional LLM
   contradiction findings), Evals (latest run summary with per-run history).
 
@@ -371,9 +405,10 @@ what it is, why it's deferred, what triggers it.
 
 The generated wiki under `data/wiki/` is a fully working Obsidian vault.
 Open it with **Open folder as vault** → point at `data/wiki/`. The graph
-view connects all 5,560 pages via 56,000+ wikilinks across SKUs,
+view connects about 2,640 pages via 42,000+ wikilinks across SKUs,
 suppliers, customers, refrigerants, regulations, manufacturers, and
-procedures.
+procedures. Only the 2,000 best-selling SKUs and 500 largest customers get
+a page. The rest are in DuckDB.
 
 Obsidian rewrites its own config files when you open the vault, so:
 

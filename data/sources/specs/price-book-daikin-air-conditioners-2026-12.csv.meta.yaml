@@ -1,0 +1,9 @@
+source_id: spec-price-book-daikin-air-conditioners-2026-12
+type: csv
+bucket: specs
+title: 'Daikin air conditioners: price book, December 2026'
+issuer: Distributor
+manufacturer: Daikin
+category: AirConditioner
+doc_date: '2026-12-23'
+license: synthetic-internal

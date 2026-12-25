@@ -17,8 +17,11 @@ You have three sources of truth:
    `list_wiki_directory`.
 
 3. **Operational facts in DuckDB** — orders, inventory, customers, skus,
-   suppliers, warehouses. Use `run_sql` for counts, sums, history; use
-   `get_schema` to discover columns.
+   suppliers, warehouses, price_changes. Use `run_sql` for counts, sums,
+   history; use `get_schema` to discover columns. For any "24-month"
+   figure query the view `orders_24mo`; `orders` goes back further. Only
+   the best-selling SKUs and largest customers have wiki pages; look the
+   rest up here.
 
 For any question:
   - If it's about regulations, supplier behavior, procedures, technical

@@ -25,25 +25,189 @@ sources:
   regulations:
   - AIM-Act
   doc_date: 2023-10-05
-- source_id: bulletin-amana-tsb-2024-010-control-board-replacement
-  path: bulletins/mfr-amana-tsb-2024-010-control-board-replacement.md
+- source_id: bulletin-amana-tsb-2025-010-ecm-end-bell-diagnosis
+  path: bulletins/mfr-amana-tsb-2025-010-ecm-end-bell-diagnosis.md
   type: markdown
   bucket: bulletins
-  title: "Amana TSB 2024-010 \u2014 Control board replacement procedure \u2014 AMA460\
-    \ series"
+  title: "Amana TSB 2025-010 \u2014 Check the ECM motor's control module before replacing\
+    \ the whole motor"
   issuer: Amana (synthetic)
   license: synthetic-internal
   manufacturer: Amana
-  doc_date: 2024-01-30
-- source_id: bulletin-bryant-tsb-2024-008-inducer-motor-bearing
-  path: bulletins/mfr-bryant-tsb-2024-008-inducer-motor-bearing.md
+  refrigerants:
+  - R-32
+  - R-410A
+  doc_date: 2025-02-12
+- source_id: bulletin-amana-tsb-2025-011-limit-circuit-open
+  path: bulletins/mfr-amana-tsb-2025-011-limit-circuit-open.md
   type: markdown
   bucket: bulletins
-  title: "Bryant TSB 2024-008 \u2014 Inducer motor \u2014 bearing wear pattern"
+  title: "Amana TSB 2025-011 \u2014 Furnace overheats and cycles on its limit switch"
+  issuer: Amana (synthetic)
+  license: synthetic-internal
+  manufacturer: Amana
+  doc_date: 2025-07-07
+- source_id: bulletin-amana-tsb-2025-012-blower-wheel-balance
+  path: bulletins/mfr-amana-tsb-2025-012-blower-wheel-balance.md
+  type: markdown
+  bucket: bulletins
+  title: "Amana TSB 2025-012 \u2014 Vibration after a blower wheel or motor change"
+  issuer: Amana (synthetic)
+  license: synthetic-internal
+  manufacturer: Amana
+  doc_date: 2025-09-28
+- source_id: bulletin-amana-tsb-2026-010-contactor-inspection
+  path: bulletins/mfr-amana-tsb-2026-010-contactor-inspection.md
+  type: markdown
+  bucket: bulletins
+  title: "Amana TSB 2026-010 \u2014 Contactor wear and insects in the outdoor unit"
+  issuer: Amana (synthetic)
+  license: synthetic-internal
+  manufacturer: Amana
+  refrigerants:
+  - R-32
+  doc_date: 2026-02-12
+- source_id: bulletin-amana-tsb-2026-011-coil-matching
+  path: bulletins/mfr-amana-tsb-2026-011-coil-matching.md
+  type: markdown
+  bucket: bulletins
+  title: "Amana TSB 2026-011 \u2014 Matching indoor coils to R-32 outdoor units"
+  issuer: Amana (synthetic)
+  license: synthetic-internal
+  manufacturer: Amana
+  refrigerants:
+  - R-32
+  doc_date: 2026-08-15
+- source_id: bulletin-american-standard-tsb-2024-010-igniter-handling
+  path: bulletins/mfr-american-standard-tsb-2024-010-igniter-handling.md
+  type: markdown
+  bucket: bulletins
+  title: "American Standard TSB 2024-010 \u2014 Handling and testing hot surface igniters"
+  issuer: American Standard (synthetic)
+  license: synthetic-internal
+  manufacturer: American Standard
+  doc_date: 2024-03-25
+- source_id: bulletin-american-standard-tsb-2024-011-defrost-board-checks
+  path: bulletins/mfr-american-standard-tsb-2024-011-defrost-board-checks.md
+  type: markdown
+  bucket: bulletins
+  title: "American Standard TSB 2024-011 \u2014 Heat pump ices up or defrosts too\
+    \ often"
+  issuer: American Standard (synthetic)
+  license: synthetic-internal
+  manufacturer: American Standard
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2024-09-21
+- source_id: bulletin-american-standard-tsb-2025-010-contactor-inspection
+  path: bulletins/mfr-american-standard-tsb-2025-010-contactor-inspection.md
+  type: markdown
+  bucket: bulletins
+  title: "American Standard TSB 2025-010 \u2014 Contactor wear and insects in the\
+    \ outdoor unit"
+  issuer: American Standard (synthetic)
+  license: synthetic-internal
+  manufacturer: American Standard
+  refrigerants:
+  - R-454B
+  doc_date: 2025-03-18
+- source_id: bulletin-american-standard-tsb-2025-011-drain-pan-overflow
+  path: bulletins/mfr-american-standard-tsb-2025-011-drain-pan-overflow.md
+  type: markdown
+  bucket: bulletins
+  title: "American Standard TSB 2025-011 \u2014 Water around the air handler"
+  issuer: American Standard (synthetic)
+  license: synthetic-internal
+  manufacturer: American Standard
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2025-11-05
+- source_id: bulletin-american-standard-tsb-2026-010-r-454b-liquid-charging-check
+  path: bulletins/mfr-american-standard-tsb-2026-010-r-454b-liquid-charging-check.md
+  type: markdown
+  bucket: bulletins
+  title: "American Standard TSB 2026-010 \u2014 Low capacity after a top-up on R-454B\
+    \ heat pumps"
+  issuer: American Standard (synthetic)
+  license: synthetic-internal
+  manufacturer: American Standard
+  refrigerants:
+  - R-454B
+  doc_date: 2026-03-21
+- source_id: bulletin-bohn-tsb-2025-010-electric-defrost-heaters
+  path: bulletins/mfr-bohn-tsb-2025-010-electric-defrost-heaters.md
+  type: markdown
+  bucket: bulletins
+  title: "Bohn TSB 2025-010 \u2014 Unit cooler stays iced after defrost"
+  issuer: Bohn (synthetic)
+  license: synthetic-internal
+  manufacturer: Bohn
+  doc_date: 2025-03-08
+- source_id: bulletin-braeburn-tsb-2026-010-thermostat-heat-pump-setup
+  path: bulletins/mfr-braeburn-tsb-2026-010-thermostat-heat-pump-setup.md
+  type: markdown
+  bucket: bulletins
+  title: "Braeburn TSB 2026-010 \u2014 Heat pump runs backwards after a thermostat\
+    \ change"
+  issuer: Braeburn (synthetic)
+  license: synthetic-internal
+  manufacturer: Braeburn
+  doc_date: 2026-10-13
+- source_id: bulletin-bryant-tsb-2025-010-igniter-handling
+  path: bulletins/mfr-bryant-tsb-2025-010-igniter-handling.md
+  type: markdown
+  bucket: bulletins
+  title: "Bryant TSB 2025-010 \u2014 Handling and testing hot surface igniters"
   issuer: Bryant (synthetic)
   license: synthetic-internal
   manufacturer: Bryant
-  doc_date: 2024-10-11
+  doc_date: 2025-02-06
+- source_id: bulletin-bryant-tsb-2025-011-a2l-mitigation-wiring
+  path: bulletins/mfr-bryant-tsb-2025-011-a2l-mitigation-wiring.md
+  type: markdown
+  bucket: bulletins
+  title: "Bryant TSB 2025-011 \u2014 Wiring the A2L mitigation board with a non-communicating\
+    \ thermostat"
+  issuer: Bryant (synthetic)
+  license: synthetic-internal
+  manufacturer: Bryant
+  refrigerants:
+  - R-454B
+  doc_date: 2025-05-31
+- source_id: bulletin-bryant-tsb-2025-012-limit-circuit-open
+  path: bulletins/mfr-bryant-tsb-2025-012-limit-circuit-open.md
+  type: markdown
+  bucket: bulletins
+  title: "Bryant TSB 2025-012 \u2014 Furnace overheats and cycles on its limit switch"
+  issuer: Bryant (synthetic)
+  license: synthetic-internal
+  manufacturer: Bryant
+  doc_date: 2025-08-09
+- source_id: bulletin-bryant-tsb-2025-013-reversing-valve-test
+  path: bulletins/mfr-bryant-tsb-2025-013-reversing-valve-test.md
+  type: markdown
+  bucket: bulletins
+  title: "Bryant TSB 2025-013 \u2014 Testing a reversing valve before replacing it"
+  issuer: Bryant (synthetic)
+  license: synthetic-internal
+  manufacturer: Bryant
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2025-09-27
+- source_id: bulletin-bryant-tsb-2026-010-r-454b-liquid-charging-check
+  path: bulletins/mfr-bryant-tsb-2026-010-r-454b-liquid-charging-check.md
+  type: markdown
+  bucket: bulletins
+  title: "Bryant TSB 2026-010 \u2014 Low capacity after a top-up on R-454B heat pumps"
+  issuer: Bryant (synthetic)
+  license: synthetic-internal
+  manufacturer: Bryant
+  refrigerants:
+  - R-454B
+  doc_date: 2026-07-27
 - source_id: bulletin-carrier-tsb-2024-007-fan-motor
   path: bulletins/mfr-carrier-tsb-2024-007-fan-motor.md
   type: markdown
@@ -53,52 +217,407 @@ sources:
   license: synthetic-internal
   manufacturer: Carrier
   doc_date: 2024-04-11
-- source_id: bulletin-daikin-tsb-2024-006-ecm-blower-firmware
-  path: bulletins/mfr-daikin-tsb-2024-006-ecm-blower-firmware.md
+- source_id: bulletin-carrier-tsb-2024-010-evaporator-coil-leaks
+  path: bulletins/mfr-carrier-tsb-2024-010-evaporator-coil-leaks.md
   type: markdown
   bucket: bulletins
-  title: "Daikin TSB 2024-006 \u2014 ECM blower module firmware update \u2014 DAI409"
+  title: "Carrier TSB 2024-010 \u2014 Finding and documenting evaporator coil leaks"
+  issuer: Carrier (synthetic)
+  license: synthetic-internal
+  manufacturer: Carrier
+  refrigerants:
+  - R-410A
+  doc_date: 2024-05-30
+- source_id: bulletin-carrier-tsb-2025-010-txv-sticking
+  path: bulletins/mfr-carrier-tsb-2025-010-txv-sticking.md
+  type: markdown
+  bucket: bulletins
+  title: "Carrier TSB 2025-010 \u2014 TXV sticking shortly after startup"
+  issuer: Carrier (synthetic)
+  license: synthetic-internal
+  manufacturer: Carrier
+  refrigerants:
+  - R-410A
+  doc_date: 2025-01-27
+- source_id: bulletin-carrier-tsb-2025-011-contactor-inspection
+  path: bulletins/mfr-carrier-tsb-2025-011-contactor-inspection.md
+  type: markdown
+  bucket: bulletins
+  title: "Carrier TSB 2025-011 \u2014 Contactor wear and insects in the outdoor unit"
+  issuer: Carrier (synthetic)
+  license: synthetic-internal
+  manufacturer: Carrier
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2025-06-18
+- source_id: bulletin-carrier-tsb-2025-012-line-set-reuse
+  path: bulletins/mfr-carrier-tsb-2025-012-line-set-reuse.md
+  type: markdown
+  bucket: bulletins
+  title: "Carrier TSB 2025-012 \u2014 Reusing an existing line set with a new A2L\
+    \ system"
+  issuer: Carrier (synthetic)
+  license: synthetic-internal
+  manufacturer: Carrier
+  refrigerants:
+  - R-454B
+  doc_date: 2025-08-15
+- source_id: bulletin-carrier-tsb-2025-013-pressure-switch-faults
+  path: bulletins/mfr-carrier-tsb-2025-013-pressure-switch-faults.md
+  type: markdown
+  bucket: bulletins
+  title: "Carrier TSB 2025-013 \u2014 Pressure switch codes: check the venting before\
+    \ the switch"
+  issuer: Carrier (synthetic)
+  license: synthetic-internal
+  manufacturer: Carrier
+  doc_date: 2025-11-25
+- source_id: bulletin-carrier-tsb-2026-010-a2l-mitigation-wiring
+  path: bulletins/mfr-carrier-tsb-2026-010-a2l-mitigation-wiring.md
+  type: markdown
+  bucket: bulletins
+  title: "Carrier TSB 2026-010 \u2014 Wiring the A2L mitigation board with a non-communicating\
+    \ thermostat"
+  issuer: Carrier (synthetic)
+  license: synthetic-internal
+  manufacturer: Carrier
+  refrigerants:
+  - R-454B
+  doc_date: 2026-05-24
+- source_id: bulletin-copeland-tsb-2024-010-compressor-return-requirements
+  path: bulletins/mfr-copeland-tsb-2024-010-compressor-return-requirements.md
+  type: markdown
+  bucket: bulletins
+  title: "Copeland TSB 2024-010 \u2014 What we need with a returned compressor"
+  issuer: Copeland (synthetic)
+  license: synthetic-internal
+  manufacturer: Copeland
+  refrigerants:
+  - R-410A
+  doc_date: 2024-03-06
+- source_id: bulletin-copeland-tsb-2025-010-scroll-replacement-cleanup
+  path: bulletins/mfr-copeland-tsb-2025-010-scroll-replacement-cleanup.md
+  type: markdown
+  bucket: bulletins
+  title: "Copeland TSB 2025-010 \u2014 System cleanup after a compressor burnout"
+  issuer: Copeland (synthetic)
+  license: synthetic-internal
+  manufacturer: Copeland
+  refrigerants:
+  - R-410A
+  doc_date: 2025-10-29
+- source_id: bulletin-daikin-tsb-2024-010-minisplit-communication-fault
+  path: bulletins/mfr-daikin-tsb-2024-010-minisplit-communication-fault.md
+  type: markdown
+  bucket: bulletins
+  title: "Daikin TSB 2024-010 \u2014 Indoor and outdoor units do not communicate"
   issuer: Daikin (synthetic)
   license: synthetic-internal
   manufacturer: Daikin
-  doc_date: 2024-09-20
-- source_id: bulletin-goodman-tsb-2024-003-inducer-motor-bearing
-  path: bulletins/mfr-goodman-tsb-2024-003-inducer-motor-bearing.md
+  refrigerants:
+  - R-32
+  doc_date: 2024-11-11
+- source_id: bulletin-daikin-tsb-2025-010-ecm-blower-static
+  path: bulletins/mfr-daikin-tsb-2025-010-ecm-blower-static.md
   type: markdown
   bucket: bulletins
-  title: "Goodman TSB 2024-003 \u2014 Inducer motor \u2014 bearing wear pattern"
+  title: "Daikin TSB 2025-010 \u2014 Blower noise and low airflow on high static duct\
+    \ systems"
+  issuer: Daikin (synthetic)
+  license: synthetic-internal
+  manufacturer: Daikin
+  refrigerants:
+  - R-32
+  - R-410A
+  doc_date: 2025-03-15
+- source_id: bulletin-daikin-tsb-2025-011-rooftop-economizer-startup
+  path: bulletins/mfr-daikin-tsb-2025-011-rooftop-economizer-startup.md
+  type: markdown
+  bucket: bulletins
+  title: "Daikin TSB 2025-011 \u2014 Rooftop unit startup checks"
+  issuer: Daikin (synthetic)
+  license: synthetic-internal
+  manufacturer: Daikin
+  refrigerants:
+  - R-32
+  - R-410A
+  doc_date: 2025-10-06
+- source_id: bulletin-daikin-tsb-2025-012-coil-matching
+  path: bulletins/mfr-daikin-tsb-2025-012-coil-matching.md
+  type: markdown
+  bucket: bulletins
+  title: "Daikin TSB 2025-012 \u2014 Matching indoor coils to R-32 outdoor units"
+  issuer: Daikin (synthetic)
+  license: synthetic-internal
+  manufacturer: Daikin
+  refrigerants:
+  - R-32
+  doc_date: 2025-11-18
+- source_id: bulletin-daikin-tsb-2026-010-drain-pan-overflow
+  path: bulletins/mfr-daikin-tsb-2026-010-drain-pan-overflow.md
+  type: markdown
+  bucket: bulletins
+  title: "Daikin TSB 2026-010 \u2014 Water around the air handler"
+  issuer: Daikin (synthetic)
+  license: synthetic-internal
+  manufacturer: Daikin
+  refrigerants:
+  - R-32
+  doc_date: 2026-03-07
+- source_id: bulletin-daikin-tsb-2026-011-reversing-valve-test
+  path: bulletins/mfr-daikin-tsb-2026-011-reversing-valve-test.md
+  type: markdown
+  bucket: bulletins
+  title: "Daikin TSB 2026-011 \u2014 Testing a reversing valve before replacing it"
+  issuer: Daikin (synthetic)
+  license: synthetic-internal
+  manufacturer: Daikin
+  refrigerants:
+  - R-32
+  doc_date: 2026-06-17
+- source_id: bulletin-danfoss-tsb-2026-010-filter-drier-selection
+  path: bulletins/mfr-danfoss-tsb-2026-010-filter-drier-selection.md
+  type: markdown
+  bucket: bulletins
+  title: "Danfoss TSB 2026-010 \u2014 Choosing and replacing a liquid-line filter\
+    \ drier"
+  issuer: Danfoss (synthetic)
+  license: synthetic-internal
+  manufacturer: Danfoss
+  doc_date: 2026-06-17
+- source_id: bulletin-danfoss-tsb-2026-011-scroll-replacement-cleanup
+  path: bulletins/mfr-danfoss-tsb-2026-011-scroll-replacement-cleanup.md
+  type: markdown
+  bucket: bulletins
+  title: "Danfoss TSB 2026-011 \u2014 System cleanup after a compressor burnout"
+  issuer: Danfoss (synthetic)
+  license: synthetic-internal
+  manufacturer: Danfoss
+  refrigerants:
+  - R-410A
+  doc_date: 2026-07-28
+- source_id: bulletin-ecobee-tsb-2025-010-thermostat-power-c-wire
+  path: bulletins/mfr-ecobee-tsb-2025-010-thermostat-power-c-wire.md
+  type: markdown
+  bucket: bulletins
+  title: "Ecobee TSB 2025-010 \u2014 Smart thermostat goes blank or drops off Wi-Fi"
+  issuer: Ecobee (synthetic)
+  license: synthetic-internal
+  manufacturer: Ecobee
+  doc_date: 2025-02-27
+- source_id: bulletin-emerson-tsb-2025-010-thermostat-heat-pump-setup
+  path: bulletins/mfr-emerson-tsb-2025-010-thermostat-heat-pump-setup.md
+  type: markdown
+  bucket: bulletins
+  title: "Emerson TSB 2025-010 \u2014 Heat pump runs backwards after a thermostat\
+    \ change"
+  issuer: Emerson (synthetic)
+  license: synthetic-internal
+  manufacturer: Emerson
+  doc_date: 2025-02-07
+- source_id: bulletin-flanders-tsb-2025-010-high-merv-filters
+  path: bulletins/mfr-flanders-tsb-2025-010-high-merv-filters.md
+  type: markdown
+  bucket: bulletins
+  title: "Flanders TSB 2025-010 \u2014 MERV 13 filters on residential systems"
+  issuer: Flanders (synthetic)
+  license: synthetic-internal
+  manufacturer: Flanders
+  doc_date: 2025-07-09
+- source_id: bulletin-fujitsu-tsb-2026-010-minisplit-flare-connections
+  path: bulletins/mfr-fujitsu-tsb-2026-010-minisplit-flare-connections.md
+  type: markdown
+  bucket: bulletins
+  title: "Fujitsu TSB 2026-010 \u2014 Flare joints on ductless systems"
+  issuer: Fujitsu (synthetic)
+  license: synthetic-internal
+  manufacturer: Fujitsu
+  refrigerants:
+  - R-32
+  doc_date: 2026-05-19
+- source_id: bulletin-goodman-tsb-2024-010-pressure-switch-faults
+  path: bulletins/mfr-goodman-tsb-2024-010-pressure-switch-faults.md
+  type: markdown
+  bucket: bulletins
+  title: "Goodman TSB 2024-010 \u2014 Pressure switch codes: check the venting before\
+    \ the switch"
   issuer: Goodman (synthetic)
   license: synthetic-internal
   manufacturer: Goodman
-  doc_date: 2024-03-14
-- source_id: bulletin-goodman-tsb-2024-012-capacitor-batch-recall
-  path: bulletins/mfr-goodman-tsb-2024-012-capacitor-batch-recall.md
+  doc_date: 2024-05-19
+- source_id: bulletin-goodman-tsb-2024-011-flame-sensor-low-signal
+  path: bulletins/mfr-goodman-tsb-2024-011-flame-sensor-low-signal.md
   type: markdown
   bucket: bulletins
-  title: "Goodman TSB 2024-012 \u2014 Capacitor batch \u2014 voluntary replacement\
-    \ program"
+  title: "Goodman TSB 2024-011 \u2014 Furnace lights, then shuts off after a few seconds"
   issuer: Goodman (synthetic)
   license: synthetic-internal
   manufacturer: Goodman
-  doc_date: 2024-10-09
-- source_id: bulletin-heil-tsb-2024-009-thermostat-wifi-reconnect
-  path: bulletins/mfr-heil-tsb-2024-009-thermostat-wifi-reconnect.md
+  doc_date: 2024-09-27
+- source_id: bulletin-goodman-tsb-2024-012-run-capacitor-tolerance
+  path: bulletins/mfr-goodman-tsb-2024-012-run-capacitor-tolerance.md
   type: markdown
   bucket: bulletins
-  title: "Heil TSB 2024-009 \u2014 Smart thermostat \u2014 Wi-Fi auto-reconnect behavior"
+  title: "Goodman TSB 2024-012 \u2014 When to replace a run capacitor"
+  issuer: Goodman (synthetic)
+  license: synthetic-internal
+  manufacturer: Goodman
+  refrigerants:
+  - R-32
+  - R-410A
+  doc_date: 2024-10-01
+- source_id: bulletin-goodman-tsb-2024-013-ecm-end-bell-diagnosis
+  path: bulletins/mfr-goodman-tsb-2024-013-ecm-end-bell-diagnosis.md
+  type: markdown
+  bucket: bulletins
+  title: "Goodman TSB 2024-013 \u2014 Check the ECM motor's control module before\
+    \ replacing the whole motor"
+  issuer: Goodman (synthetic)
+  license: synthetic-internal
+  manufacturer: Goodman
+  refrigerants:
+  - R-32
+  - R-410A
+  doc_date: 2024-11-14
+- source_id: bulletin-goodman-tsb-2025-010-coil-matching
+  path: bulletins/mfr-goodman-tsb-2025-010-coil-matching.md
+  type: markdown
+  bucket: bulletins
+  title: "Goodman TSB 2025-010 \u2014 Matching indoor coils to R-32 outdoor units"
+  issuer: Goodman (synthetic)
+  license: synthetic-internal
+  manufacturer: Goodman
+  refrigerants:
+  - R-32
+  doc_date: 2025-01-25
+- source_id: bulletin-goodman-tsb-2025-011-a2l-mitigation-wiring
+  path: bulletins/mfr-goodman-tsb-2025-011-a2l-mitigation-wiring.md
+  type: markdown
+  bucket: bulletins
+  title: "Goodman TSB 2025-011 \u2014 Wiring the A2L mitigation board with a non-communicating\
+    \ thermostat"
+  issuer: Goodman (synthetic)
+  license: synthetic-internal
+  manufacturer: Goodman
+  refrigerants:
+  - R-32
+  doc_date: 2025-06-26
+- source_id: bulletin-goodman-tsb-2025-012-package-unit-model-change
+  path: bulletins/mfr-goodman-tsb-2025-012-package-unit-model-change.md
+  type: markdown
+  bucket: bulletins
+  title: "Goodman TSB 2025-012 \u2014 R-32 package units replace R-410A models"
+  issuer: Goodman (synthetic)
+  license: synthetic-internal
+  manufacturer: Goodman
+  refrigerants:
+  - R-32
+  doc_date: 2025-11-06
+- source_id: bulletin-goodman-tsb-2026-010-inducer-motor-noise
+  path: bulletins/mfr-goodman-tsb-2026-010-inducer-motor-noise.md
+  type: markdown
+  bucket: bulletins
+  title: "Goodman TSB 2026-010 \u2014 Inducer motor noise and slow starts in cold\
+    \ weather"
+  issuer: Goodman (synthetic)
+  license: synthetic-internal
+  manufacturer: Goodman
+  doc_date: 2026-03-14
+- source_id: bulletin-goodman-tsb-2026-011-line-set-reuse
+  path: bulletins/mfr-goodman-tsb-2026-011-line-set-reuse.md
+  type: markdown
+  bucket: bulletins
+  title: "Goodman TSB 2026-011 \u2014 Reusing an existing line set with a new A2L\
+    \ system"
+  issuer: Goodman (synthetic)
+  license: synthetic-internal
+  manufacturer: Goodman
+  refrigerants:
+  - R-32
+  doc_date: 2026-05-10
+- source_id: bulletin-gree-tsb-2025-010-minisplit-communication-fault
+  path: bulletins/mfr-gree-tsb-2025-010-minisplit-communication-fault.md
+  type: markdown
+  bucket: bulletins
+  title: "Gree TSB 2025-010 \u2014 Indoor and outdoor units do not communicate"
+  issuer: Gree (synthetic)
+  license: synthetic-internal
+  manufacturer: Gree
+  refrigerants:
+  - R-32
+  - R-410A
+  doc_date: 2025-11-21
+- source_id: bulletin-heil-tsb-2025-010-drain-pan-overflow
+  path: bulletins/mfr-heil-tsb-2025-010-drain-pan-overflow.md
+  type: markdown
+  bucket: bulletins
+  title: "Heil TSB 2025-010 \u2014 Water around the air handler"
   issuer: Heil (synthetic)
   license: synthetic-internal
   manufacturer: Heil
-  doc_date: 2024-09-14
-- source_id: bulletin-honeywell-tsb-2024-011-ecm-blower-firmware
-  path: bulletins/mfr-honeywell-tsb-2024-011-ecm-blower-firmware.md
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2025-10-25
+- source_id: bulletin-heil-tsb-2025-011-inducer-motor-noise
+  path: bulletins/mfr-heil-tsb-2025-011-inducer-motor-noise.md
   type: markdown
   bucket: bulletins
-  title: "Honeywell TSB 2024-011 \u2014 ECM blower module firmware update \u2014 HON255"
+  title: "Heil TSB 2025-011 \u2014 Inducer motor noise and slow starts in cold weather"
+  issuer: Heil (synthetic)
+  license: synthetic-internal
+  manufacturer: Heil
+  doc_date: 2025-10-27
+- source_id: bulletin-heil-tsb-2025-012-condenser-fan-motor-replacement
+  path: bulletins/mfr-heil-tsb-2025-012-condenser-fan-motor-replacement.md
+  type: markdown
+  bucket: bulletins
+  title: "Heil TSB 2025-012 \u2014 Condenser fan motor replacement and capacitor matching"
+  issuer: Heil (synthetic)
+  license: synthetic-internal
+  manufacturer: Heil
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2025-11-23
+- source_id: bulletin-honeywell-tsb-2024-010-thermostat-power-c-wire
+  path: bulletins/mfr-honeywell-tsb-2024-010-thermostat-power-c-wire.md
+  type: markdown
+  bucket: bulletins
+  title: "Honeywell TSB 2024-010 \u2014 Smart thermostat goes blank or drops off Wi-Fi"
   issuer: Honeywell (synthetic)
   license: synthetic-internal
   manufacturer: Honeywell
-  doc_date: 2024-03-06
+  doc_date: 2024-06-08
+- source_id: bulletin-icm-tsb-2025-010-universal-furnace-board-setup
+  path: bulletins/mfr-icm-tsb-2025-010-universal-furnace-board-setup.md
+  type: markdown
+  bucket: bulletins
+  title: "ICM TSB 2025-010 \u2014 Setting up a universal furnace control board"
+  issuer: ICM (synthetic)
+  license: synthetic-internal
+  manufacturer: ICM
+  doc_date: 2025-06-22
+- source_id: bulletin-johnson-controls-tsb-2026-010-temperature-control-setup
+  path: bulletins/mfr-johnson-controls-tsb-2026-010-temperature-control-setup.md
+  type: markdown
+  bucket: bulletins
+  title: "Johnson Controls TSB 2026-010 \u2014 Setting up an electronic temperature\
+    \ control"
+  issuer: Johnson Controls (synthetic)
+  license: synthetic-internal
+  manufacturer: Johnson Controls
+  doc_date: 2026-02-14
+- source_id: bulletin-larkin-tsb-2026-010-electric-defrost-heaters
+  path: bulletins/mfr-larkin-tsb-2026-010-electric-defrost-heaters.md
+  type: markdown
+  bucket: bulletins
+  title: "Larkin TSB 2026-010 \u2014 Unit cooler stays iced after defrost"
+  issuer: Larkin (synthetic)
+  license: synthetic-internal
+  manufacturer: Larkin
+  doc_date: 2026-06-03
 - source_id: bulletin-lennox-tsb-2024-001-icomfort
   path: bulletins/mfr-lennox-tsb-2024-001-icomfort.md
   type: markdown
@@ -108,43 +627,266 @@ sources:
   license: synthetic-internal
   manufacturer: Lennox
   doc_date: 2024-02-20
-- source_id: bulletin-mitsubishi-tsb-2024-007-capacitor-batch-recall
-  path: bulletins/mfr-mitsubishi-tsb-2024-007-capacitor-batch-recall.md
+- source_id: bulletin-lennox-tsb-2024-010-evaporator-coil-leaks
+  path: bulletins/mfr-lennox-tsb-2024-010-evaporator-coil-leaks.md
   type: markdown
   bucket: bulletins
-  title: "Mitsubishi TSB 2024-007 \u2014 Capacitor batch \u2014 voluntary replacement\
-    \ program"
+  title: "Lennox TSB 2024-010 \u2014 Finding and documenting evaporator coil leaks"
+  issuer: Lennox (synthetic)
+  license: synthetic-internal
+  manufacturer: Lennox
+  refrigerants:
+  - R-410A
+  doc_date: 2024-04-28
+- source_id: bulletin-lennox-tsb-2025-010-a2l-board-diagnostics
+  path: bulletins/mfr-lennox-tsb-2025-010-a2l-board-diagnostics.md
+  type: markdown
+  bucket: bulletins
+  title: "Lennox TSB 2025-010 \u2014 Reading the A2L mitigation board's lights"
+  issuer: Lennox (synthetic)
+  license: synthetic-internal
+  manufacturer: Lennox
+  refrigerants:
+  - R-454B
+  doc_date: 2025-03-22
+- source_id: bulletin-lennox-tsb-2025-011-line-set-reuse
+  path: bulletins/mfr-lennox-tsb-2025-011-line-set-reuse.md
+  type: markdown
+  bucket: bulletins
+  title: "Lennox TSB 2025-011 \u2014 Reusing an existing line set with a new A2L system"
+  issuer: Lennox (synthetic)
+  license: synthetic-internal
+  manufacturer: Lennox
+  refrigerants:
+  - R-454B
+  doc_date: 2025-06-11
+- source_id: bulletin-lennox-tsb-2025-012-defrost-board-checks
+  path: bulletins/mfr-lennox-tsb-2025-012-defrost-board-checks.md
+  type: markdown
+  bucket: bulletins
+  title: "Lennox TSB 2025-012 \u2014 Heat pump ices up or defrosts too often"
+  issuer: Lennox (synthetic)
+  license: synthetic-internal
+  manufacturer: Lennox
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2025-07-12
+- source_id: bulletin-lennox-tsb-2025-013-flame-sensor-low-signal
+  path: bulletins/mfr-lennox-tsb-2025-013-flame-sensor-low-signal.md
+  type: markdown
+  bucket: bulletins
+  title: "Lennox TSB 2025-013 \u2014 Furnace lights, then shuts off after a few seconds"
+  issuer: Lennox (synthetic)
+  license: synthetic-internal
+  manufacturer: Lennox
+  doc_date: 2025-08-17
+- source_id: bulletin-lennox-tsb-2025-014-pressure-switch-faults
+  path: bulletins/mfr-lennox-tsb-2025-014-pressure-switch-faults.md
+  type: markdown
+  bucket: bulletins
+  title: "Lennox TSB 2025-014 \u2014 Pressure switch codes: check the venting before\
+    \ the switch"
+  issuer: Lennox (synthetic)
+  license: synthetic-internal
+  manufacturer: Lennox
+  doc_date: 2025-10-19
+- source_id: bulletin-lennox-tsb-2026-010-transformer-failure
+  path: bulletins/mfr-lennox-tsb-2026-010-transformer-failure.md
+  type: markdown
+  bucket: bulletins
+  title: "Lennox TSB 2026-010 \u2014 Repeated 24-volt transformer failures"
+  issuer: Lennox (synthetic)
+  license: synthetic-internal
+  manufacturer: Lennox
+  refrigerants:
+  - R-454B
+  doc_date: 2026-06-23
+- source_id: bulletin-lg-tsb-2025-010-minisplit-flare-connections
+  path: bulletins/mfr-lg-tsb-2025-010-minisplit-flare-connections.md
+  type: markdown
+  bucket: bulletins
+  title: "LG TSB 2025-010 \u2014 Flare joints on ductless systems"
+  issuer: LG (synthetic)
+  license: synthetic-internal
+  manufacturer: LG
+  refrigerants:
+  - R-32
+  - R-410A
+  doc_date: 2025-06-08
+- source_id: bulletin-mitsubishi-tsb-2024-010-minisplit-communication-fault
+  path: bulletins/mfr-mitsubishi-tsb-2024-010-minisplit-communication-fault.md
+  type: markdown
+  bucket: bulletins
+  title: "Mitsubishi TSB 2024-010 \u2014 Indoor and outdoor units do not communicate"
   issuer: Mitsubishi (synthetic)
   license: synthetic-internal
   manufacturer: Mitsubishi
+  refrigerants:
+  - R-410A
   doc_date: 2024-05-12
-- source_id: bulletin-rheem-tsb-2024-001-ecm-blower-firmware
-  path: bulletins/mfr-rheem-tsb-2024-001-ecm-blower-firmware.md
+- source_id: bulletin-mitsubishi-tsb-2025-010-minisplit-flare-connections
+  path: bulletins/mfr-mitsubishi-tsb-2025-010-minisplit-flare-connections.md
   type: markdown
   bucket: bulletins
-  title: "Rheem TSB 2024-001 \u2014 ECM blower module firmware update \u2014 RHE286"
+  title: "Mitsubishi TSB 2025-010 \u2014 Flare joints on ductless systems"
+  issuer: Mitsubishi (synthetic)
+  license: synthetic-internal
+  manufacturer: Mitsubishi
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2025-08-09
+- source_id: bulletin-mrcool-tsb-2026-010-minisplit-flare-connections
+  path: bulletins/mfr-mrcool-tsb-2026-010-minisplit-flare-connections.md
+  type: markdown
+  bucket: bulletins
+  title: "MrCool TSB 2026-010 \u2014 Flare joints on ductless systems"
+  issuer: MrCool (synthetic)
+  license: synthetic-internal
+  manufacturer: MrCool
+  refrigerants:
+  - R-454B
+  doc_date: 2026-10-01
+- source_id: bulletin-nu-calgon-tsb-2024-010-coil-cleaner-choice
+  path: bulletins/mfr-nu-calgon-tsb-2024-010-coil-cleaner-choice.md
+  type: markdown
+  bucket: bulletins
+  title: "Nu-Calgon TSB 2024-010 \u2014 Choosing the right coil cleaner"
+  issuer: Nu-Calgon (synthetic)
+  license: synthetic-internal
+  manufacturer: Nu-Calgon
+  doc_date: 2024-10-31
+- source_id: bulletin-paragon-tsb-2024-010-defrost-timer-replacement
+  path: bulletins/mfr-paragon-tsb-2024-010-defrost-timer-replacement.md
+  type: markdown
+  bucket: bulletins
+  title: "Paragon TSB 2024-010 \u2014 Replacing a mechanical defrost timer in a walk-in\
+    \ freezer"
+  issuer: Paragon (synthetic)
+  license: synthetic-internal
+  manufacturer: Paragon
+  doc_date: 2024-04-09
+- source_id: bulletin-pro1-tsb-2025-010-thermostat-heat-pump-setup
+  path: bulletins/mfr-pro1-tsb-2025-010-thermostat-heat-pump-setup.md
+  type: markdown
+  bucket: bulletins
+  title: "Pro1 TSB 2025-010 \u2014 Heat pump runs backwards after a thermostat change"
+  issuer: Pro1 (synthetic)
+  license: synthetic-internal
+  manufacturer: Pro1
+  doc_date: 2025-10-16
+- source_id: bulletin-ranco-tsb-2025-010-temperature-control-setup
+  path: bulletins/mfr-ranco-tsb-2025-010-temperature-control-setup.md
+  type: markdown
+  bucket: bulletins
+  title: "Ranco TSB 2025-010 \u2014 Setting up an electronic temperature control"
+  issuer: Ranco (synthetic)
+  license: synthetic-internal
+  manufacturer: Ranco
+  doc_date: 2025-08-15
+- source_id: bulletin-rheem-tsb-2024-010-condenser-fan-motor-replacement
+  path: bulletins/mfr-rheem-tsb-2024-010-condenser-fan-motor-replacement.md
+  type: markdown
+  bucket: bulletins
+  title: "Rheem TSB 2024-010 \u2014 Condenser fan motor replacement and capacitor\
+    \ matching"
   issuer: Rheem (synthetic)
   license: synthetic-internal
   manufacturer: Rheem
-  doc_date: 2024-11-07
-- source_id: bulletin-rheem-tsb-2024-004-thermostat-wifi-reconnect
-  path: bulletins/mfr-rheem-tsb-2024-004-thermostat-wifi-reconnect.md
+  refrigerants:
+  - R-410A
+  doc_date: 2024-03-21
+- source_id: bulletin-rheem-tsb-2024-011-blower-wheel-balance
+  path: bulletins/mfr-rheem-tsb-2024-011-blower-wheel-balance.md
   type: markdown
   bucket: bulletins
-  title: "Rheem TSB 2024-004 \u2014 Smart thermostat \u2014 Wi-Fi auto-reconnect behavior"
+  title: "Rheem TSB 2024-011 \u2014 Vibration after a blower wheel or motor change"
   issuer: Rheem (synthetic)
   license: synthetic-internal
   manufacturer: Rheem
-  doc_date: 2024-05-16
-- source_id: bulletin-rheem-tsb-2024-013-inducer-motor-bearing
-  path: bulletins/mfr-rheem-tsb-2024-013-inducer-motor-bearing.md
+  doc_date: 2024-05-20
+- source_id: bulletin-rheem-tsb-2024-012-igniter-handling
+  path: bulletins/mfr-rheem-tsb-2024-012-igniter-handling.md
   type: markdown
   bucket: bulletins
-  title: "Rheem TSB 2024-013 \u2014 Inducer motor \u2014 bearing wear pattern"
+  title: "Rheem TSB 2024-012 \u2014 Handling and testing hot surface igniters"
   issuer: Rheem (synthetic)
   license: synthetic-internal
   manufacturer: Rheem
-  doc_date: 2024-09-14
+  doc_date: 2024-08-01
+- source_id: bulletin-rheem-tsb-2024-013-defrost-board-checks
+  path: bulletins/mfr-rheem-tsb-2024-013-defrost-board-checks.md
+  type: markdown
+  bucket: bulletins
+  title: "Rheem TSB 2024-013 \u2014 Heat pump ices up or defrosts too often"
+  issuer: Rheem (synthetic)
+  license: synthetic-internal
+  manufacturer: Rheem
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2024-10-16
+- source_id: bulletin-rheem-tsb-2025-010-evaporator-coil-leaks
+  path: bulletins/mfr-rheem-tsb-2025-010-evaporator-coil-leaks.md
+  type: markdown
+  bucket: bulletins
+  title: "Rheem TSB 2025-010 \u2014 Finding and documenting evaporator coil leaks"
+  issuer: Rheem (synthetic)
+  license: synthetic-internal
+  manufacturer: Rheem
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2025-11-26
+- source_id: bulletin-rheem-tsb-2026-010-ecm-blower-static
+  path: bulletins/mfr-rheem-tsb-2026-010-ecm-blower-static.md
+  type: markdown
+  bucket: bulletins
+  title: "Rheem TSB 2026-010 \u2014 Blower noise and low airflow on high static duct\
+    \ systems"
+  issuer: Rheem (synthetic)
+  license: synthetic-internal
+  manufacturer: Rheem
+  refrigerants:
+  - R-454B
+  doc_date: 2026-07-11
+- source_id: bulletin-rheem-tsb-2026-011-inducer-motor-noise
+  path: bulletins/mfr-rheem-tsb-2026-011-inducer-motor-noise.md
+  type: markdown
+  bucket: bulletins
+  title: "Rheem TSB 2026-011 \u2014 Inducer motor noise and slow starts in cold weather"
+  issuer: Rheem (synthetic)
+  license: synthetic-internal
+  manufacturer: Rheem
+  doc_date: 2026-08-19
+- source_id: bulletin-sporlan-tsb-2024-010-txv-superheat-setting
+  path: bulletins/mfr-sporlan-tsb-2024-010-txv-superheat-setting.md
+  type: markdown
+  bucket: bulletins
+  title: "Sporlan TSB 2024-010 \u2014 Setting superheat on a refrigeration expansion\
+    \ valve"
+  issuer: Sporlan (synthetic)
+  license: synthetic-internal
+  manufacturer: Sporlan
+  refrigerants:
+  - R-134a
+  - R-448A
+  doc_date: 2024-09-06
+- source_id: bulletin-sporlan-tsb-2025-010-filter-drier-selection
+  path: bulletins/mfr-sporlan-tsb-2025-010-filter-drier-selection.md
+  type: markdown
+  bucket: bulletins
+  title: "Sporlan TSB 2025-010 \u2014 Choosing and replacing a liquid-line filter\
+    \ drier"
+  issuer: Sporlan (synthetic)
+  license: synthetic-internal
+  manufacturer: Sporlan
+  refrigerants:
+  - R-134a
+  - R-404A
+  - R-448A
+  doc_date: 2025-04-15
 - source_id: bulletin-trane-tsb-2024-002-r-32-launch
   path: bulletins/mfr-trane-tsb-2024-002-r-32-launch.md
   type: markdown
@@ -160,25 +902,168 @@ sources:
   regulations:
   - AIM-Act
   doc_date: 2024-05-15
-- source_id: bulletin-york-tsb-2024-002-capacitor-batch-recall
-  path: bulletins/mfr-york-tsb-2024-002-capacitor-batch-recall.md
+- source_id: bulletin-trane-tsb-2024-010-txv-sticking
+  path: bulletins/mfr-trane-tsb-2024-010-txv-sticking.md
   type: markdown
   bucket: bulletins
-  title: "York TSB 2024-002 \u2014 Capacitor batch \u2014 voluntary replacement program"
+  title: "Trane TSB 2024-010 \u2014 TXV sticking shortly after startup"
+  issuer: Trane (synthetic)
+  license: synthetic-internal
+  manufacturer: Trane
+  refrigerants:
+  - R-410A
+  doc_date: 2024-04-10
+- source_id: bulletin-trane-tsb-2024-011-pressure-switch-faults
+  path: bulletins/mfr-trane-tsb-2024-011-pressure-switch-faults.md
+  type: markdown
+  bucket: bulletins
+  title: "Trane TSB 2024-011 \u2014 Pressure switch codes: check the venting before\
+    \ the switch"
+  issuer: Trane (synthetic)
+  license: synthetic-internal
+  manufacturer: Trane
+  doc_date: 2024-11-21
+- source_id: bulletin-trane-tsb-2025-010-a2l-sensor-setup
+  path: bulletins/mfr-trane-tsb-2025-010-a2l-sensor-setup.md
+  type: markdown
+  bucket: bulletins
+  title: "Trane TSB 2025-010 \u2014 Refrigerant leak sensor setup after a control\
+    \ board change"
+  issuer: Trane (synthetic)
+  license: synthetic-internal
+  manufacturer: Trane
+  refrigerants:
+  - R-454B
+  doc_date: 2025-01-08
+- source_id: bulletin-trane-tsb-2025-011-run-capacitor-tolerance
+  path: bulletins/mfr-trane-tsb-2025-011-run-capacitor-tolerance.md
+  type: markdown
+  bucket: bulletins
+  title: "Trane TSB 2025-011 \u2014 When to replace a run capacitor"
+  issuer: Trane (synthetic)
+  license: synthetic-internal
+  manufacturer: Trane
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2025-08-27
+- source_id: bulletin-trane-tsb-2025-012-reversing-valve-test
+  path: bulletins/mfr-trane-tsb-2025-012-reversing-valve-test.md
+  type: markdown
+  bucket: bulletins
+  title: "Trane TSB 2025-012 \u2014 Testing a reversing valve before replacing it"
+  issuer: Trane (synthetic)
+  license: synthetic-internal
+  manufacturer: Trane
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2025-09-14
+- source_id: bulletin-trane-tsb-2026-010-line-set-reuse
+  path: bulletins/mfr-trane-tsb-2026-010-line-set-reuse.md
+  type: markdown
+  bucket: bulletins
+  title: "Trane TSB 2026-010 \u2014 Reusing an existing line set with a new A2L system"
+  issuer: Trane (synthetic)
+  license: synthetic-internal
+  manufacturer: Trane
+  refrigerants:
+  - R-454B
+  doc_date: 2026-06-11
+- source_id: bulletin-trane-tsb-2026-011-limit-circuit-open
+  path: bulletins/mfr-trane-tsb-2026-011-limit-circuit-open.md
+  type: markdown
+  bucket: bulletins
+  title: "Trane TSB 2026-011 \u2014 Furnace overheats and cycles on its limit switch"
+  issuer: Trane (synthetic)
+  license: synthetic-internal
+  manufacturer: Trane
+  doc_date: 2026-09-22
+- source_id: bulletin-white-rodgers-tsb-2024-010-universal-gas-valve-setup
+  path: bulletins/mfr-white-rodgers-tsb-2024-010-universal-gas-valve-setup.md
+  type: markdown
+  bucket: bulletins
+  title: "White-Rodgers TSB 2024-010 \u2014 Setting manifold pressure on a universal\
+    \ gas valve"
+  issuer: White-Rodgers (synthetic)
+  license: synthetic-internal
+  manufacturer: White-Rodgers
+  doc_date: 2024-11-14
+- source_id: bulletin-white-rodgers-tsb-2026-010-universal-furnace-board-setup
+  path: bulletins/mfr-white-rodgers-tsb-2026-010-universal-furnace-board-setup.md
+  type: markdown
+  bucket: bulletins
+  title: "White-Rodgers TSB 2026-010 \u2014 Setting up a universal furnace control\
+    \ board"
+  issuer: White-Rodgers (synthetic)
+  license: synthetic-internal
+  manufacturer: White-Rodgers
+  doc_date: 2026-02-05
+- source_id: bulletin-york-tsb-2024-010-run-capacitor-tolerance
+  path: bulletins/mfr-york-tsb-2024-010-run-capacitor-tolerance.md
+  type: markdown
+  bucket: bulletins
+  title: "York TSB 2024-010 \u2014 When to replace a run capacitor"
   issuer: York (synthetic)
   license: synthetic-internal
   manufacturer: York
-  doc_date: 2024-07-03
-- source_id: bulletin-york-tsb-2024-005-control-board-replacement
-  path: bulletins/mfr-york-tsb-2024-005-control-board-replacement.md
+  refrigerants:
+  - R-410A
+  doc_date: 2024-03-26
+- source_id: bulletin-york-tsb-2024-011-flame-sensor-low-signal
+  path: bulletins/mfr-york-tsb-2024-011-flame-sensor-low-signal.md
   type: markdown
   bucket: bulletins
-  title: "York TSB 2024-005 \u2014 Control board replacement procedure \u2014 YOR386\
-    \ series"
+  title: "York TSB 2024-011 \u2014 Furnace lights, then shuts off after a few seconds"
   issuer: York (synthetic)
   license: synthetic-internal
   manufacturer: York
-  doc_date: 2024-06-03
+  doc_date: 2024-12-03
+- source_id: bulletin-york-tsb-2025-010-inducer-motor-noise
+  path: bulletins/mfr-york-tsb-2025-010-inducer-motor-noise.md
+  type: markdown
+  bucket: bulletins
+  title: "York TSB 2025-010 \u2014 Inducer motor noise and slow starts in cold weather"
+  issuer: York (synthetic)
+  license: synthetic-internal
+  manufacturer: York
+  doc_date: 2025-07-03
+- source_id: bulletin-york-tsb-2025-011-ecm-blower-static
+  path: bulletins/mfr-york-tsb-2025-011-ecm-blower-static.md
+  type: markdown
+  bucket: bulletins
+  title: "York TSB 2025-011 \u2014 Blower noise and low airflow on high static duct\
+    \ systems"
+  issuer: York (synthetic)
+  license: synthetic-internal
+  manufacturer: York
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2025-07-31
+- source_id: bulletin-york-tsb-2025-012-transformer-failure
+  path: bulletins/mfr-york-tsb-2025-012-transformer-failure.md
+  type: markdown
+  bucket: bulletins
+  title: "York TSB 2025-012 \u2014 Repeated 24-volt transformer failures"
+  issuer: York (synthetic)
+  license: synthetic-internal
+  manufacturer: York
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2025-10-28
+- source_id: bulletin-york-tsb-2026-010-rooftop-economizer-startup
+  path: bulletins/mfr-york-tsb-2026-010-rooftop-economizer-startup.md
+  type: markdown
+  bucket: bulletins
+  title: "York TSB 2026-010 \u2014 Rooftop unit startup checks"
+  issuer: York (synthetic)
+  license: synthetic-internal
+  manufacturer: York
+  refrigerants:
+  - R-454B
+  doc_date: 2026-11-21
 - source_id: bulletin-r-32-transition-overview
   path: bulletins/r-32-transition-overview.md
   type: markdown
@@ -223,51 +1108,237 @@ sources:
   - ASHRAE-34
   - UL-60335-2-40
   doc_date: 2024-03-04
-- source_id: email-abco-distribution-2024-07-22-product-discontinuation-022
-  path: emails/abco-distribution-2024-07-22-product-discontinuation-022.md
+- source_id: email-a-gas-us-2025-03-11-r-22-reclaim-program
+  path: emails/a-gas-us-2025-03-11-r-22-reclaim-program.md
   type: email
   bucket: emails
-  title: "ABCO Distribution \u2014 End-of-life notice \u2014 YOR585 series"
+  title: 'A-Gas US: R-22 and R-410A reclaim program'
+  issuer: A-Gas US
+  license: synthetic-internal
+  refrigerants:
+  - R-22
+  doc_date: 2025-03-11
+  category: Refrigerant
+- source_id: email-abco-distribution-2025-04-22-chemours-r-454b-price
+  path: emails/abco-distribution-2025-04-22-chemours-r-454b-price.md
+  type: email
+  bucket: emails
+  title: 'ABCO Distribution: Chemours Opteon XL41 price increase, May 1'
   issuer: ABCO Distribution
   license: synthetic-internal
-  manufacturer: York
-  doc_date: 2024-07-22
-- source_id: email-baker-distributing-2024-09-06-product-discontinuation-016
-  path: emails/baker-distributing-2024-09-06-product-discontinuation-016.md
+  refrigerants:
+  - R-454B
+  doc_date: 2025-04-22
+  category: Refrigerant
+- source_id: email-abco-distribution-2025-12-04-r-454b-price-easing
+  path: emails/abco-distribution-2025-12-04-r-454b-price-easing.md
   type: email
   bucket: emails
-  title: "Baker Distributing \u2014 End-of-life notice \u2014 DAI136 series"
-  issuer: Baker Distributing
+  title: 'ABCO Distribution: R-454B pricing for the new year'
+  issuer: ABCO Distribution
   license: synthetic-internal
-  manufacturer: Daikin
-  doc_date: 2024-09-06
-- source_id: email-baker-distributing-2024-11-14-allocation-notice-000
-  path: emails/baker-distributing-2024-11-14-allocation-notice-000.md
+  refrigerants:
+  - R-454B
+  doc_date: 2025-12-04
+  category: Refrigerant
+- source_id: email-amato-heating-air-conditioning-llc-2025-11-28-online-ordering-access
+  path: emails/amato-heating-air-conditioning-llc-2025-11-28-online-ordering-access.md
   type: email
   bucket: emails
-  title: "Baker Distributing \u2014 Q2 allocation update \u2014 Motor"
-  issuer: Baker Distributing
+  title: 'Amato Heating & Air Conditioning LLC: Online ordering for our office manager'
+  issuer: Amato Heating & Air Conditioning LLC
   license: synthetic-internal
-  manufacturer: Daikin
-  doc_date: 2024-11-14
-- source_id: email-baker-distributing-2024-12-19-product-discontinuation-014
-  path: emails/baker-distributing-2024-12-19-product-discontinuation-014.md
+  doc_date: 2025-11-28
+  category: Filter
+- source_id: email-aprilaire-2024-03-18-price-increase-aprilaire
+  path: emails/aprilaire-2024-03-18-price-increase-aprilaire.md
   type: email
   bucket: emails
-  title: "Baker Distributing \u2014 End-of-life notice \u2014 DAI825 series"
-  issuer: Baker Distributing
+  title: 'Aprilaire: Aprilaire price change effective 2024-05-01'
+  issuer: Aprilaire
   license: synthetic-internal
-  manufacturer: Daikin
-  doc_date: 2024-12-19
-- source_id: email-carrier-enterprise-2024-12-12-delivery-delay-001
-  path: emails/carrier-enterprise-2024-12-12-delivery-delay-001.md
+  manufacturer: Aprilaire
+  doc_date: 2024-03-18
+- source_id: email-arkema-2025-02-25-r-32-supply-plan
+  path: emails/arkema-2025-02-25-r-32-supply-plan.md
   type: email
   bucket: emails
-  title: "Carrier Enterprise \u2014 Shipment delay notice \u2014 ControlBoard"
+  title: 'Arkema: R-32 supply for the 2025 season'
+  issuer: Arkema
+  license: synthetic-internal
+  refrigerants:
+  - R-32
+  doc_date: 2025-02-25
+  category: Refrigerant
+- source_id: email-berry-global-nashua-2025-03-26-price-increase-nashua
+  path: emails/berry-global-nashua-2025-03-26-price-increase-nashua.md
+  type: email
+  bucket: emails
+  title: 'Berry Global - Nashua: Nashua price change effective 2025-05-01'
+  issuer: Berry Global - Nashua
+  license: synthetic-internal
+  manufacturer: Nashua
+  doc_date: 2025-03-26
+- source_id: email-bluebird-heating-air-2026-03-19-wrong-coil-delivered
+  path: emails/bluebird-heating-air-2026-03-19-wrong-coil-delivered.md
+  type: email
+  bucket: emails
+  title: 'Bluebird Heating & Air: Wrong coil on this morning''s delivery'
+  issuer: Bluebird Heating & Air
+  license: synthetic-internal
+  doc_date: 2026-03-19
+  category: Coil
+- source_id: email-braeburn-systems-2025-02-06-braeburn-new-product
+  path: emails/braeburn-systems-2025-02-06-braeburn-new-product.md
+  type: email
+  bucket: emails
+  title: 'Braeburn Systems: Braeburn thermostats: stocking suggestions'
+  issuer: Braeburn Systems
+  license: synthetic-internal
+  manufacturer: Braeburn
+  doc_date: 2025-02-06
+  category: Thermostat
+- source_id: email-cardinal-development-group-2025-06-30-online-ordering-access
+  path: emails/cardinal-development-group-2025-06-30-online-ordering-access.md
+  type: email
+  bucket: emails
+  title: 'Cardinal Development Group: Online ordering for our office manager'
+  issuer: Cardinal Development Group
+  license: synthetic-internal
+  doc_date: 2025-06-30
+  category: Filter
+- source_id: email-cardinal-hvac-r-services-co-2025-01-16-townhome-quote
+  path: emails/cardinal-hvac-r-services-co-2025-01-16-townhome-quote.md
+  type: email
+  bucket: emails
+  title: 'Cardinal HVAC/R Services Co.: Quote for 36 townhomes in Matthews'
+  issuer: Cardinal HVAC/R Services Co.
+  license: synthetic-internal
+  doc_date: 2025-01-16
+  category: HeatPump
+- source_id: email-carrier-enterprise-2024-02-05-price-increase-bryant
+  path: emails/carrier-enterprise-2024-02-05-price-increase-bryant.md
+  type: email
+  bucket: emails
+  title: 'Carrier Enterprise: Bryant, Carrier and Heil price change effective 2024-03-04'
   issuer: Carrier Enterprise
   license: synthetic-internal
-  manufacturer: Mitsubishi
-  doc_date: 2024-12-12
+  manufacturer: Bryant
+  doc_date: 2024-02-05
+- source_id: email-carrier-enterprise-2024-04-17-carrier-delivery-delay
+  path: emails/carrier-enterprise-2024-04-17-carrier-delivery-delay.md
+  type: email
+  bucket: emails
+  title: 'Carrier Enterprise: Delay on your order for motors'
+  issuer: Carrier Enterprise
+  license: synthetic-internal
+  manufacturer: Carrier
+  doc_date: 2024-04-17
+  category: Motor
+- source_id: email-carrier-enterprise-2024-05-15-carrier-warranty-process
+  path: emails/carrier-enterprise-2024-05-15-carrier-warranty-process.md
+  type: email
+  bucket: emails
+  title: 'Carrier Enterprise: Carrier warranty returns: air conditioners'
+  issuer: Carrier Enterprise
+  license: synthetic-internal
+  manufacturer: Carrier
+  doc_date: 2024-05-15
+  category: AirConditioner
+- source_id: email-carrier-enterprise-2024-09-16-heil-r-410a-models-replaced
+  path: emails/carrier-enterprise-2024-09-16-heil-r-410a-models-replaced.md
+  type: email
+  bucket: emails
+  title: 'Carrier Enterprise: Heil: R-410A models replaced by R-454B'
+  issuer: Carrier Enterprise
+  license: synthetic-internal
+  manufacturer: Heil
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2024-09-16
+- source_id: email-carrier-enterprise-2024-10-28-carrier-r-410a-models-replaced
+  path: emails/carrier-enterprise-2024-10-28-carrier-r-410a-models-replaced.md
+  type: email
+  bucket: emails
+  title: 'Carrier Enterprise: Carrier: R-410A models replaced by R-454B'
+  issuer: Carrier Enterprise
+  license: synthetic-internal
+  manufacturer: Carrier
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2024-10-28
+- source_id: email-carrier-enterprise-2024-11-11-bryant-r-410a-models-replaced
+  path: emails/carrier-enterprise-2024-11-11-bryant-r-410a-models-replaced.md
+  type: email
+  bucket: emails
+  title: 'Carrier Enterprise: Bryant: R-410A models replaced by R-454B'
+  issuer: Carrier Enterprise
+  license: synthetic-internal
+  manufacturer: Bryant
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2024-11-11
+- source_id: email-carrier-enterprise-2025-04-28-price-increase-bryant
+  path: emails/carrier-enterprise-2025-04-28-price-increase-bryant.md
+  type: email
+  bucket: emails
+  title: 'Carrier Enterprise: Bryant and Carrier price change effective 2025-06-02'
+  issuer: Carrier Enterprise
+  license: synthetic-internal
+  manufacturer: Bryant
+  doc_date: 2025-04-28
+- source_id: email-carrier-enterprise-2026-04-08-bryant-delivery-delay
+  path: emails/carrier-enterprise-2026-04-08-bryant-delivery-delay.md
+  type: email
+  bucket: emails
+  title: 'Carrier Enterprise: Delay on your order for motors'
+  issuer: Carrier Enterprise
+  license: synthetic-internal
+  manufacturer: Bryant
+  doc_date: 2026-04-08
+  category: Motor
+- source_id: email-carrier-enterprise-2026-05-04-carrier-allocation-notice
+  path: emails/carrier-enterprise-2026-05-04-carrier-allocation-notice.md
+  type: email
+  bucket: emails
+  title: 'Carrier Enterprise: Carrier service parts: allocation through 2026-06-19'
+  issuer: Carrier Enterprise
+  license: synthetic-internal
+  manufacturer: Carrier
+  doc_date: 2026-05-04
+  category: ServicePart
+- source_id: email-carrier-enterprise-2026-08-24-price-increase-bryant
+  path: emails/carrier-enterprise-2026-08-24-price-increase-bryant.md
+  type: email
+  bucket: emails
+  title: 'Carrier Enterprise: Bryant, Carrier and Heil price change effective 2026-10-05'
+  issuer: Carrier Enterprise
+  license: synthetic-internal
+  manufacturer: Bryant
+  doc_date: 2026-08-24
+- source_id: email-carrier-enterprise-2026-09-14-heil-delivery-delay
+  path: emails/carrier-enterprise-2026-09-14-heil-delivery-delay.md
+  type: email
+  bucket: emails
+  title: 'Carrier Enterprise: Delay on your order for control boards'
+  issuer: Carrier Enterprise
+  license: synthetic-internal
+  manufacturer: Heil
+  doc_date: 2026-09-14
+  category: ControlBoard
+- source_id: email-carrier-enterprise-2026-11-17-carrier-delivery-delay
+  path: emails/carrier-enterprise-2026-11-17-carrier-delivery-delay.md
+  type: email
+  bucket: emails
+  title: 'Carrier Enterprise: Delay on your order for coils'
+  issuer: Carrier Enterprise
+  license: synthetic-internal
+  manufacturer: Carrier
+  doc_date: 2026-11-17
+  category: Coil
 - source_id: email-carrier-tariff-passthrough-2025-03
   path: emails/carrier-tariff-passthrough-2025-03.md
   type: email
@@ -277,106 +1348,615 @@ sources:
   license: synthetic-internal
   manufacturer: Carrier
   doc_date: 2025-03-02
-- source_id: email-coastal-hvac-supply-2024-01-10-allocation-notice-026
-  path: emails/coastal-hvac-supply-2024-01-10-allocation-notice-026.md
+- source_id: email-cerro-flow-products-2025-03-24-price-increase-cerro
+  path: emails/cerro-flow-products-2025-03-24-price-increase-cerro.md
   type: email
   bucket: emails
-  title: "Coastal HVAC Supply \u2014 Q4 allocation update \u2014 Capacitor"
-  issuer: Coastal HVAC Supply
+  title: 'Cerro Flow Products: Cerro price change effective 2025-04-22'
+  issuer: Cerro Flow Products
   license: synthetic-internal
-  manufacturer: Carrier
-  doc_date: 2024-01-10
-- source_id: email-coastal-hvac-supply-2024-01-21-rebate-program-017
-  path: emails/coastal-hvac-supply-2024-01-21-rebate-program-017.md
+  manufacturer: Cerro
+  doc_date: 2025-03-24
+- source_id: email-charlotte-pipe-2025-02-18-price-increase-charlotte-pipe
+  path: emails/charlotte-pipe-2025-02-18-price-increase-charlotte-pipe.md
   type: email
   bucket: emails
-  title: "Coastal HVAC Supply \u2014 2025 Loyalty rebate program \u2014 enrollment\
-    \ open"
-  issuer: Coastal HVAC Supply
+  title: 'Charlotte Pipe: Charlotte Pipe price change effective 2025-04-01'
+  issuer: Charlotte Pipe
   license: synthetic-internal
-  manufacturer: Goodman
-  doc_date: 2024-01-21
-- source_id: email-coastal-hvac-supply-2024-06-24-price-increase-018
-  path: emails/coastal-hvac-supply-2024-06-24-price-increase-018.md
+  manufacturer: Charlotte Pipe
+  doc_date: 2025-02-18
+- source_id: email-charlotte-pipe-2025-11-26-price-increase-charlotte-pipe
+  path: emails/charlotte-pipe-2025-11-26-price-increase-charlotte-pipe.md
   type: email
   bucket: emails
-  title: "Coastal HVAC Supply \u2014 Q3 price adjustment \u2014 Contactor line"
-  issuer: Coastal HVAC Supply
+  title: 'Charlotte Pipe: Charlotte Pipe price change effective 2026-01-01'
+  issuer: Charlotte Pipe
   license: synthetic-internal
-  manufacturer: Mitsubishi
-  doc_date: 2024-06-24
-- source_id: email-goodin-company-2024-02-24-allocation-notice-009
-  path: emails/goodin-company-2024-02-24-allocation-notice-009.md
+  manufacturer: Charlotte Pipe
+  doc_date: 2025-11-26
+- source_id: email-charlotte-pipe-2026-09-11-charlotte-pipe-lead-time-update
+  path: emails/charlotte-pipe-2026-09-11-charlotte-pipe-lead-time-update.md
   type: email
   bucket: emails
-  title: "Goodin Company \u2014 Q3 allocation update \u2014 Thermostat"
+  title: 'Charlotte Pipe: Lead time update: installation supplies'
+  issuer: Charlotte Pipe
+  license: synthetic-internal
+  manufacturer: Charlotte Pipe
+  doc_date: 2026-09-11
+  category: Supply
+- source_id: email-copeland-comfort-controls-2026-02-09-emerson-wrong-labels
+  path: emails/copeland-comfort-controls-2026-02-09-emerson-wrong-labels.md
+  type: email
+  bucket: emails
+  title: 'Copeland Comfort Controls: Wrong labels on a shipment of refrigeration parts'
+  issuer: Copeland Comfort Controls
+  license: synthetic-internal
+  manufacturer: Emerson
+  doc_date: 2026-02-09
+  category: Refrigeration
+- source_id: email-diversitech-2025-07-14-diversitech-rebate-program
+  path: emails/diversitech-2025-07-14-diversitech-rebate-program.md
+  type: email
+  bucket: emails
+  title: 'DiversiTech: DiversiTech volume rebate, second half of 2025'
+  issuer: DiversiTech
+  license: synthetic-internal
+  manufacturer: DiversiTech
+  doc_date: 2025-07-14
+  category: Supply
+- source_id: email-dobbs-refrigeration-air-2025-07-14-tariff-question
+  path: emails/dobbs-refrigeration-air-2025-07-14-tariff-question.md
+  type: email
+  bucket: emails
+  title: 'Dobbs Refrigeration & Air: How much of this increase is tariffs?'
+  issuer: Dobbs Refrigeration & Air
+  license: synthetic-internal
+  doc_date: 2025-07-14
+  category: AirConditioner
+- source_id: email-eaton-2024-12-30-price-increase-eaton
+  path: emails/eaton-2024-12-30-price-increase-eaton.md
+  type: email
+  bucket: emails
+  title: 'Eaton: Eaton price change effective 2025-02-01'
+  issuer: Eaton
+  license: synthetic-internal
+  manufacturer: Eaton
+  doc_date: 2024-12-30
+- source_id: email-eldridge-commercial-hvac-llc-2025-02-13-a2l-training-request
+  path: emails/eldridge-commercial-hvac-llc-2025-02-13-a2l-training-request.md
+  type: email
+  bucket: emails
+  title: 'Eldridge Commercial HVAC LLC: A2L training for our technicians'
+  issuer: Eldridge Commercial HVAC LLC
+  license: synthetic-internal
+  doc_date: 2025-02-13
+  category: Refrigerant
+- source_id: email-everflow-supplies-2025-11-19-price-increase-everflow
+  path: emails/everflow-supplies-2025-11-19-price-increase-everflow.md
+  type: email
+  bucket: emails
+  title: 'Everflow Supplies: Everflow price change effective 2026-01-01'
+  issuer: Everflow Supplies
+  license: synthetic-internal
+  manufacturer: Everflow
+  doc_date: 2025-11-19
+- source_id: email-fieldpiece-instruments-2026-02-25-price-increase-fieldpiece
+  path: emails/fieldpiece-instruments-2026-02-25-price-increase-fieldpiece.md
+  type: email
+  bucket: emails
+  title: 'Fieldpiece Instruments: Fieldpiece price change effective 2026-04-01'
+  issuer: Fieldpiece Instruments
+  license: synthetic-internal
+  manufacturer: Fieldpiece
+  doc_date: 2026-02-25
+- source_id: email-flanders-2025-05-13-flanders-wrong-labels
+  path: emails/flanders-2025-05-13-flanders-wrong-labels.md
+  type: email
+  bucket: emails
+  title: 'Flanders: Wrong labels on a shipment of filters'
+  issuer: Flanders
+  license: synthetic-internal
+  manufacturer: Flanders
+  doc_date: 2025-05-13
+  category: Filter
+- source_id: email-foley-air-2025-09-16-walk-in-cooler-down
+  path: emails/foley-air-2025-09-16-walk-in-cooler-down.md
+  type: email
+  bucket: emails
+  title: 'Foley Air: Walk-in cooler down at a restaurant'
+  issuer: Foley Air
+  license: synthetic-internal
+  doc_date: 2025-09-16
+  category: Refrigeration
+- source_id: email-fujitsu-general-america-2026-01-21-price-increase-fujitsu
+  path: emails/fujitsu-general-america-2026-01-21-price-increase-fujitsu.md
+  type: email
+  bucket: emails
+  title: 'Fujitsu General America: Fujitsu price change effective 2026-03-01'
+  issuer: Fujitsu General America
+  license: synthetic-internal
+  manufacturer: Fujitsu
+  doc_date: 2026-01-21
+- source_id: email-gemaire-distributors-2024-06-03-rheem-allocation-notice
+  path: emails/gemaire-distributors-2024-06-03-rheem-allocation-notice.md
+  type: email
+  bucket: emails
+  title: 'Gemaire Distributors: Rheem control boards: allocation through 2024-06-27'
+  issuer: Gemaire Distributors
+  license: synthetic-internal
+  manufacturer: Rheem
+  doc_date: 2024-06-03
+  category: ControlBoard
+- source_id: email-gemaire-distributors-2024-10-28-rheem-r-410a-models-replaced
+  path: emails/gemaire-distributors-2024-10-28-rheem-r-410a-models-replaced.md
+  type: email
+  bucket: emails
+  title: 'Gemaire Distributors: Rheem: R-410A models replaced by R-454B'
+  issuer: Gemaire Distributors
+  license: synthetic-internal
+  manufacturer: Rheem
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2024-10-28
+- source_id: email-gemaire-distributors-2025-02-28-price-increase-rheem
+  path: emails/gemaire-distributors-2025-02-28-price-increase-rheem.md
+  type: email
+  bucket: emails
+  title: 'Gemaire Distributors: Rheem price change effective 2025-04-01'
+  issuer: Gemaire Distributors
+  license: synthetic-internal
+  manufacturer: Rheem
+  doc_date: 2025-02-28
+- source_id: email-gemaire-distributors-2025-10-06-rheem-new-product
+  path: emails/gemaire-distributors-2025-10-06-rheem-new-product.md
+  type: email
+  bucket: emails
+  title: 'Gemaire Distributors: Rheem contactors: stocking suggestions'
+  issuer: Gemaire Distributors
+  license: synthetic-internal
+  manufacturer: Rheem
+  doc_date: 2025-10-06
+  category: Contactor
+- source_id: email-gemaire-distributors-2026-03-19-price-increase-rheem
+  path: emails/gemaire-distributors-2026-03-19-price-increase-rheem.md
+  type: email
+  bucket: emails
+  title: 'Gemaire Distributors: Rheem price change effective 2026-05-01'
+  issuer: Gemaire Distributors
+  license: synthetic-internal
+  manufacturer: Rheem
+  doc_date: 2026-03-19
+- source_id: email-gemaire-distributors-2026-12-18-rheem-line-review
+  path: emails/gemaire-distributors-2026-12-18-rheem-line-review.md
+  type: email
+  bucket: emails
+  title: 'Gemaire Distributors: Rheem annual line review'
+  issuer: Gemaire Distributors
+  license: synthetic-internal
+  manufacturer: Rheem
+  doc_date: 2026-12-18
+  category: Coil
+- source_id: email-gibbs-commercial-hvac-2026-04-20-refrigerant-price-lock
+  path: emails/gibbs-commercial-hvac-2026-04-20-refrigerant-price-lock.md
+  type: email
+  bucket: emails
+  title: 'Gibbs Commercial HVAC: Can you lock refrigerant prices?'
+  issuer: Gibbs Commercial HVAC
+  license: synthetic-internal
+  doc_date: 2026-04-20
+  category: Refrigerant
+- source_id: email-goodin-company-2025-03-11-price-increase-jmf
+  path: emails/goodin-company-2025-03-11-price-increase-jmf.md
+  type: email
+  bucket: emails
+  title: 'Goodin Company: JMF price change effective 2025-04-22'
   issuer: Goodin Company
   license: synthetic-internal
-  manufacturer: Heil
-  doc_date: 2024-02-24
-- source_id: email-goodin-company-2024-07-09-product-discontinuation-015
-  path: emails/goodin-company-2024-07-09-product-discontinuation-015.md
+  manufacturer: JMF
+  doc_date: 2025-03-11
+- source_id: email-goodman-distribution-2023-12-26-price-increase-amana
+  path: emails/goodman-distribution-2023-12-26-price-increase-amana.md
   type: email
   bucket: emails
-  title: "Goodin Company \u2014 End-of-life notice \u2014 HEI615 series"
-  issuer: Goodin Company
-  license: synthetic-internal
-  manufacturer: Heil
-  doc_date: 2024-07-09
-- source_id: email-goodin-company-2024-08-26-product-discontinuation-023
-  path: emails/goodin-company-2024-08-26-product-discontinuation-023.md
-  type: email
-  bucket: emails
-  title: "Goodin Company \u2014 End-of-life notice \u2014 HON390 series"
-  issuer: Goodin Company
-  license: synthetic-internal
-  manufacturer: Honeywell
-  doc_date: 2024-08-26
-- source_id: email-goodin-company-2024-09-16-delivery-delay-025
-  path: emails/goodin-company-2024-09-16-delivery-delay-025.md
-  type: email
-  bucket: emails
-  title: "Goodin Company \u2014 Shipment delay notice \u2014 Motor"
-  issuer: Goodin Company
-  license: synthetic-internal
-  manufacturer: Mitsubishi
-  doc_date: 2024-09-16
-- source_id: email-goodin-company-2024-10-24-price-increase-010
-  path: emails/goodin-company-2024-10-24-price-increase-010.md
-  type: email
-  bucket: emails
-  title: "Goodin Company \u2014 Q3 price adjustment \u2014 Coil line"
-  issuer: Goodin Company
-  license: synthetic-internal
-  manufacturer: Mitsubishi
-  doc_date: 2024-10-24
-- source_id: email-goodin-company-2025-03-25-allocation-notice-027
-  path: emails/goodin-company-2025-03-25-allocation-notice-027.md
-  type: email
-  bucket: emails
-  title: "Goodin Company \u2014 Q1 allocation update \u2014 Capacitor"
-  issuer: Goodin Company
-  license: synthetic-internal
-  manufacturer: Mitsubishi
-  doc_date: 2025-03-25
-- source_id: email-johnstone-supply-2024-06-22-price-increase-011
-  path: emails/johnstone-supply-2024-06-22-price-increase-011.md
-  type: email
-  bucket: emails
-  title: "Johnstone Supply \u2014 Q2 price adjustment \u2014 Motor line"
-  issuer: Johnstone Supply
+  title: 'Goodman Distribution: Amana, Daikin and Goodman price change effective 2024-02-01'
+  issuer: Goodman Distribution
   license: synthetic-internal
   manufacturer: Amana
-  doc_date: 2024-06-22
-- source_id: email-johnstone-supply-2025-05-09-product-discontinuation-002
-  path: emails/johnstone-supply-2025-05-09-product-discontinuation-002.md
+  doc_date: 2023-12-26
+- source_id: email-goodman-distribution-2024-01-12-daikin-warranty-process
+  path: emails/goodman-distribution-2024-01-12-daikin-warranty-process.md
   type: email
   bucket: emails
-  title: "Johnstone Supply \u2014 End-of-life notice \u2014 BRY627 series"
+  title: 'Goodman Distribution: Daikin warranty returns: motors'
+  issuer: Goodman Distribution
+  license: synthetic-internal
+  manufacturer: Daikin
+  doc_date: 2024-01-12
+  category: Motor
+- source_id: email-goodman-distribution-2024-02-12-goodman-wrong-labels
+  path: emails/goodman-distribution-2024-02-12-goodman-wrong-labels.md
+  type: email
+  bucket: emails
+  title: 'Goodman Distribution: Wrong labels on a shipment of gas and ignition parts'
+  issuer: Goodman Distribution
+  license: synthetic-internal
+  manufacturer: Goodman
+  doc_date: 2024-02-12
+  category: GasIgnition
+- source_id: email-goodman-distribution-2024-02-16-goodman-new-product
+  path: emails/goodman-distribution-2024-02-16-goodman-new-product.md
+  type: email
+  bucket: emails
+  title: 'Goodman Distribution: Goodman motors: stocking suggestions'
+  issuer: Goodman Distribution
+  license: synthetic-internal
+  manufacturer: Goodman
+  doc_date: 2024-02-16
+  category: Motor
+- source_id: email-goodman-distribution-2024-06-10-daikin-allocation-notice
+  path: emails/goodman-distribution-2024-06-10-daikin-allocation-notice.md
+  type: email
+  bucket: emails
+  title: 'Goodman Distribution: Daikin coils: allocation through 2024-08-09'
+  issuer: Goodman Distribution
+  license: synthetic-internal
+  manufacturer: Daikin
+  doc_date: 2024-06-10
+  category: Coil
+- source_id: email-goodman-distribution-2024-09-23-daikin-r-410a-models-replaced
+  path: emails/goodman-distribution-2024-09-23-daikin-r-410a-models-replaced.md
+  type: email
+  bucket: emails
+  title: 'Goodman Distribution: Daikin: R-410A models replaced by R-32'
+  issuer: Goodman Distribution
+  license: synthetic-internal
+  manufacturer: Daikin
+  refrigerants:
+  - R-410A
+  - R-32
+  doc_date: 2024-09-23
+- source_id: email-goodman-distribution-2024-10-29-amana-r-410a-models-replaced
+  path: emails/goodman-distribution-2024-10-29-amana-r-410a-models-replaced.md
+  type: email
+  bucket: emails
+  title: 'Goodman Distribution: Amana: R-410A models replaced by R-32'
+  issuer: Goodman Distribution
+  license: synthetic-internal
+  manufacturer: Amana
+  refrigerants:
+  - R-410A
+  - R-32
+  doc_date: 2024-10-29
+- source_id: email-goodman-distribution-2024-11-05-goodman-r-410a-models-replaced
+  path: emails/goodman-distribution-2024-11-05-goodman-r-410a-models-replaced.md
+  type: email
+  bucket: emails
+  title: 'Goodman Distribution: Goodman: R-410A models replaced by R-32'
+  issuer: Goodman Distribution
+  license: synthetic-internal
+  manufacturer: Goodman
+  refrigerants:
+  - R-410A
+  - R-32
+  doc_date: 2024-11-05
+- source_id: email-goodman-distribution-2024-12-11-daikin-delivery-delay
+  path: emails/goodman-distribution-2024-12-11-daikin-delivery-delay.md
+  type: email
+  bucket: emails
+  title: 'Goodman Distribution: Delay on your order for service parts'
+  issuer: Goodman Distribution
+  license: synthetic-internal
+  manufacturer: Daikin
+  doc_date: 2024-12-11
+  category: ServicePart
+- source_id: email-goodman-distribution-2025-02-18-price-increase-amana
+  path: emails/goodman-distribution-2025-02-18-price-increase-amana.md
+  type: email
+  bucket: emails
+  title: 'Goodman Distribution: Amana, Daikin and Goodman price change effective 2025-04-01'
+  issuer: Goodman Distribution
+  license: synthetic-internal
+  manufacturer: Amana
+  doc_date: 2025-02-18
+- source_id: email-goodman-distribution-2025-03-31-price-increase-amana
+  path: emails/goodman-distribution-2025-03-31-price-increase-amana.md
+  type: email
+  bucket: emails
+  title: 'Goodman Distribution: Amana, Daikin and Goodman price change effective 2025-05-01'
+  issuer: Goodman Distribution
+  license: synthetic-internal
+  manufacturer: Amana
+  doc_date: 2025-03-31
+- source_id: email-goodman-distribution-2025-04-01-amana-warranty-process
+  path: emails/goodman-distribution-2025-04-01-amana-warranty-process.md
+  type: email
+  bucket: emails
+  title: 'Goodman Distribution: Amana warranty returns: air conditioners'
+  issuer: Goodman Distribution
+  license: synthetic-internal
+  manufacturer: Amana
+  doc_date: 2025-04-01
+  category: AirConditioner
+- source_id: email-goodman-distribution-2025-10-06-amana-line-review
+  path: emails/goodman-distribution-2025-10-06-amana-line-review.md
+  type: email
+  bucket: emails
+  title: 'Goodman Distribution: Amana annual line review'
+  issuer: Goodman Distribution
+  license: synthetic-internal
+  manufacturer: Amana
+  doc_date: 2025-10-06
+  category: Furnace
+- source_id: email-goodman-distribution-2026-01-28-price-increase-amana
+  path: emails/goodman-distribution-2026-01-28-price-increase-amana.md
+  type: email
+  bucket: emails
+  title: 'Goodman Distribution: Amana, Daikin and Goodman price change effective 2026-03-02'
+  issuer: Goodman Distribution
+  license: synthetic-internal
+  manufacturer: Amana
+  doc_date: 2026-01-28
+- source_id: email-goodman-distribution-2026-07-06-price-increase-amana
+  path: emails/goodman-distribution-2026-07-06-price-increase-amana.md
+  type: email
+  bucket: emails
+  title: 'Goodman Distribution: Amana, Daikin and Goodman price change effective 2026-08-03'
+  issuer: Goodman Distribution
+  license: synthetic-internal
+  manufacturer: Amana
+  doc_date: 2026-07-06
+- source_id: email-goodman-distribution-2026-11-05-amana-line-review
+  path: emails/goodman-distribution-2026-11-05-amana-line-review.md
+  type: email
+  bucket: emails
+  title: 'Goodman Distribution: Amana annual line review'
+  issuer: Goodman Distribution
+  license: synthetic-internal
+  manufacturer: Amana
+  doc_date: 2026-11-05
+  category: ControlBoard
+- source_id: email-hart-cooley-2025-06-19-hart-cooley-allocation-notice
+  path: emails/hart-cooley-2025-06-19-hart-cooley-allocation-notice.md
+  type: email
+  bucket: emails
+  title: 'Hart & Cooley: Hart & Cooley grilles and registers: allocation through 2025-07-28'
+  issuer: Hart & Cooley
+  license: synthetic-internal
+  manufacturer: Hart & Cooley
+  doc_date: 2025-06-19
+  category: Grille
+- source_id: email-heatcraft-refrigeration-2025-01-02-larkin-rebate-program
+  path: emails/heatcraft-refrigeration-2025-01-02-larkin-rebate-program.md
+  type: email
+  bucket: emails
+  title: 'Heatcraft Refrigeration: Larkin volume rebate, first half of 2025'
+  issuer: Heatcraft Refrigeration
+  license: synthetic-internal
+  manufacturer: Larkin
+  doc_date: 2025-01-02
+  category: Refrigeration
+- source_id: email-highland-builders-2026-02-04-r-410a-units-remaining
+  path: emails/highland-builders-2026-02-04-r-410a-units-remaining.md
+  type: email
+  bucket: emails
+  title: 'Highland Builders: Do you still have R-410A condensers?'
+  issuer: Highland Builders
+  license: synthetic-internal
+  doc_date: 2026-02-04
+  category: AirConditioner
+- source_id: email-highland-sons-heating-air-2026-08-12-credit-limit-increase
+  path: emails/highland-sons-heating-air-2026-08-12-credit-limit-increase.md
+  type: email
+  bucket: emails
+  title: 'Highland & Sons Heating & Air: Raising our credit limit for summer'
+  issuer: Highland & Sons Heating & Air
+  license: synthetic-internal
+  doc_date: 2026-08-12
+  category: AirConditioner
+- source_id: email-hills-distribution-2024-10-09-york-r-410a-models-replaced
+  path: emails/hills-distribution-2024-10-09-york-r-410a-models-replaced.md
+  type: email
+  bucket: emails
+  title: 'Hills Distribution: York: R-410A models replaced by R-454B'
+  issuer: Hills Distribution
+  license: synthetic-internal
+  manufacturer: York
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2024-10-09
+- source_id: email-hills-distribution-2026-10-14-york-line-review
+  path: emails/hills-distribution-2026-10-14-york-line-review.md
+  type: email
+  bucket: emails
+  title: 'Hills Distribution: York annual line review'
+  issuer: Hills Distribution
+  license: synthetic-internal
+  manufacturer: York
+  doc_date: 2026-10-14
+  category: GasIgnition
+- source_id: email-honeywell-refrigerants-2025-02-06-r-454b-surcharge
+  path: emails/honeywell-refrigerants-2025-02-06-r-454b-surcharge.md
+  type: email
+  bucket: emails
+  title: 'Honeywell Refrigerants: Solstice 454B surcharge from February 15'
+  issuer: Honeywell Refrigerants
+  license: synthetic-internal
+  refrigerants:
+  - R-454B
+  doc_date: 2025-02-06
+  category: Refrigerant
+- source_id: email-honeywell-refrigerants-2025-04-02-r-454b-second-surcharge
+  path: emails/honeywell-refrigerants-2025-04-02-r-454b-second-surcharge.md
+  type: email
+  bucket: emails
+  title: 'Honeywell Refrigerants: R-454B: additional charge per pound from April 9'
+  issuer: Honeywell Refrigerants
+  license: synthetic-internal
+  refrigerants:
+  - R-454B
+  doc_date: 2025-04-02
+  category: Refrigerant
+- source_id: email-houston-heating-cooling-co-2025-11-07-apartment-thermostats
+  path: emails/houston-heating-cooling-co-2025-11-07-apartment-thermostats.md
+  type: email
+  bucket: emails
+  title: 'Houston Heating & Cooling Co.: Thermostats for 96 apartments'
+  issuer: Houston Heating & Cooling Co.
+  license: synthetic-internal
+  doc_date: 2025-11-07
+  category: Thermostat
+- source_id: email-huntersville-heat-air-llc-2025-02-24-walk-in-cooler-down
+  path: emails/huntersville-heat-air-llc-2025-02-24-walk-in-cooler-down.md
+  type: email
+  bucket: emails
+  title: 'Huntersville Heat & Air LLC: Walk-in cooler down at a restaurant'
+  issuer: Huntersville Heat & Air LLC
+  license: synthetic-internal
+  doc_date: 2025-02-24
+  category: Refrigeration
+- source_id: email-icm-controls-2024-03-11-icm-new-product
+  path: emails/icm-controls-2024-03-11-icm-new-product.md
+  type: email
+  bucket: emails
+  title: 'ICM Controls: ICM control boards: stocking suggestions'
+  issuer: ICM Controls
+  license: synthetic-internal
+  manufacturer: ICM
+  doc_date: 2024-03-11
+  category: ControlBoard
+- source_id: email-igas-usa-2025-06-10-r-454b-limited-supply
+  path: emails/igas-usa-2025-06-10-r-454b-limited-supply.md
+  type: email
+  bucket: emails
+  title: 'iGas USA: R-454B: limited quantities in June'
+  issuer: iGas USA
+  license: synthetic-internal
+  refrigerants:
+  - R-454B
+  doc_date: 2025-06-10
+  category: Refrigerant
+- source_id: email-internal-2024-11-11-hills-accounts-first-week
+  path: emails/internal-2024-11-11-hills-accounts-first-week.md
+  type: email
+  bucket: emails
+  title: 'Internal: Hills Distribution accounts: first week'
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: 2024-11-11
+- source_id: email-internal-2025-01-15-a2l-counter-questions
+  path: emails/internal-2025-01-15-a2l-counter-questions.md
+  type: email
+  bucket: emails
+  title: 'Internal: The questions we keep getting about A2L'
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: 2025-01-15
+- source_id: email-internal-2025-05-21-r-454b-counter-limit
+  path: emails/internal-2025-05-21-r-454b-counter-limit.md
+  type: email
+  bucket: emails
+  title: 'Internal: R-454B counter limit starts tomorrow'
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: 2025-05-21
+- source_id: email-internal-2025-07-08-capacitor-stock-check
+  path: emails/internal-2025-07-08-capacitor-stock-check.md
+  type: email
+  bucket: emails
+  title: 'Internal: Dual run capacitors: check your shelves'
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: 2025-07-08
+- source_id: email-internal-2025-10-14-assistant-pilot-start
+  path: emails/internal-2025-10-14-assistant-pilot-start.md
+  type: email
+  bucket: emails
+  title: 'Internal: Trying the AI assistant at the Atlanta counter'
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: 2025-10-14
+- source_id: email-internal-2025-11-03-assistant-pilot-notes
+  path: emails/internal-2025-11-03-assistant-pilot-notes.md
+  type: email
+  bucket: emails
+  title: 'Internal: What we learned from the assistant pilot'
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: 2025-11-03
+- source_id: email-internal-2026-02-10-dead-stock-list
+  path: emails/internal-2026-02-10-dead-stock-list.md
+  type: email
+  bucket: emails
+  title: 'Internal: Dead stock list for the supplier return window'
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: 2026-02-10
+- source_id: email-internal-2026-07-29-r-410a-rule-change
+  path: emails/internal-2026-07-29-r-410a-rule-change.md
+  type: email
+  bucket: emails
+  title: 'Internal: R-410A install deadline: what changed on Monday'
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: 2026-07-29
+- source_id: email-internal-2026-09-22-heating-season-build
+  path: emails/internal-2026-09-22-heating-season-build.md
+  type: email
+  bucket: emails
+  title: 'Internal: Heating season build'
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: 2026-09-22
+- source_id: email-internal-2026-12-02-year-end-count
+  path: emails/internal-2026-12-02-year-end-count.md
+  type: email
+  bucket: emails
+  title: 'Internal: Year-end count schedule'
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: 2026-12-02
+- source_id: email-jb-industries-2025-06-11-jb-warranty-process
+  path: emails/jb-industries-2025-06-11-jb-warranty-process.md
+  type: email
+  bucket: emails
+  title: 'JB Industries: JB warranty returns: tools'
+  issuer: JB Industries
+  license: synthetic-internal
+  manufacturer: JB
+  doc_date: 2025-06-11
+  category: Tool
+- source_id: email-johnson-controls-2025-01-08-johnson-controls-delivery-delay
+  path: emails/johnson-controls-2025-01-08-johnson-controls-delivery-delay.md
+  type: email
+  bucket: emails
+  title: 'Johnson Controls: Delay on your order for refrigeration parts'
+  issuer: Johnson Controls
+  license: synthetic-internal
+  manufacturer: Johnson Controls
+  doc_date: 2025-01-08
+  category: Refrigeration
+- source_id: email-johnstone-supply-2025-10-15-siemens-line-review
+  path: emails/johnstone-supply-2025-10-15-siemens-line-review.md
+  type: email
+  bucket: emails
+  title: 'Johnstone Supply: Siemens annual line review'
   issuer: Johnstone Supply
   license: synthetic-internal
-  manufacturer: Bryant
-  doc_date: 2025-05-09
+  manufacturer: Siemens
+  doc_date: 2025-10-15
+  category: Electrical
+- source_id: email-legacy-hvac-r-services-2026-11-25-a2l-training-request
+  path: emails/legacy-hvac-r-services-2026-11-25-a2l-training-request.md
+  type: email
+  bucket: emails
+  title: 'Legacy HVAC/R Services: A2L training for our technicians'
+  issuer: Legacy HVAC/R Services
+  license: synthetic-internal
+  doc_date: 2026-11-25
+  category: Refrigerant
 - source_id: email-lennox-2025-q1-allocations
   path: emails/lennox-2025-q1-allocations.md
   type: email
@@ -386,134 +1966,600 @@ sources:
   license: synthetic-internal
   manufacturer: Lennox
   doc_date: 2025-01-08
-- source_id: email-lennox-partsplus-2024-05-18-delivery-delay-006
-  path: emails/lennox-partsplus-2024-05-18-delivery-delay-006.md
+- source_id: email-lennox-partsplus-2023-12-26-price-increase-lennox
+  path: emails/lennox-partsplus-2023-12-26-price-increase-lennox.md
   type: email
   bucket: emails
-  title: "Lennox PartsPlus \u2014 Shipment delay notice \u2014 Motor"
+  title: 'Lennox PartsPlus: Lennox price change effective 2024-02-05'
   issuer: Lennox PartsPlus
-  license: synthetic-internal
-  manufacturer: York
-  doc_date: 2024-05-18
-- source_id: email-lennox-partsplus-2024-07-05-rebate-program-013
-  path: emails/lennox-partsplus-2024-07-05-rebate-program-013.md
-  type: email
-  bucket: emails
-  title: "Lennox PartsPlus \u2014 2025 Loyalty rebate program \u2014 enrollment open"
-  issuer: Lennox PartsPlus
-  license: synthetic-internal
-  manufacturer: Carrier
-  doc_date: 2024-07-05
-- source_id: email-lennox-partsplus-2024-12-12-rebate-program-028
-  path: emails/lennox-partsplus-2024-12-12-rebate-program-028.md
-  type: email
-  bucket: emails
-  title: "Lennox PartsPlus \u2014 2025 Loyalty rebate program \u2014 enrollment open"
-  issuer: Lennox PartsPlus
-  license: synthetic-internal
-  manufacturer: Rheem
-  doc_date: 2024-12-12
-- source_id: email-munch-s-supply-2024-06-28-rebate-program-019
-  path: emails/munch-s-supply-2024-06-28-rebate-program-019.md
-  type: email
-  bucket: emails
-  title: "Munch's Supply \u2014 2025 Volume Plus rebate program \u2014 enrollment\
-    \ open"
-  issuer: Munch's Supply
-  license: synthetic-internal
-  manufacturer: Honeywell
-  doc_date: 2024-06-28
-- source_id: email-munch-s-supply-2025-02-18-delivery-delay-024
-  path: emails/munch-s-supply-2025-02-18-delivery-delay-024.md
-  type: email
-  bucket: emails
-  title: "Munch's Supply \u2014 Shipment delay notice \u2014 Thermostat"
-  issuer: Munch's Supply
-  license: synthetic-internal
-  manufacturer: Honeywell
-  doc_date: 2025-02-18
-- source_id: email-munch-s-supply-2025-03-30-product-discontinuation-004
-  path: emails/munch-s-supply-2025-03-30-product-discontinuation-004.md
-  type: email
-  bucket: emails
-  title: "Munch's Supply \u2014 End-of-life notice \u2014 RHE482 series"
-  issuer: Munch's Supply
-  license: synthetic-internal
-  manufacturer: Rheem
-  doc_date: 2025-03-30
-- source_id: email-munch-s-supply-2025-05-11-delivery-delay-021
-  path: emails/munch-s-supply-2025-05-11-delivery-delay-021.md
-  type: email
-  bucket: emails
-  title: "Munch's Supply \u2014 Shipment delay notice \u2014 Motor"
-  issuer: Munch's Supply
-  license: synthetic-internal
-  manufacturer: Rheem
-  doc_date: 2025-05-11
-- source_id: email-northern-hvac-wholesale-2024-04-14-rebate-program-012
-  path: emails/northern-hvac-wholesale-2024-04-14-rebate-program-012.md
-  type: email
-  bucket: emails
-  title: "Northern HVAC Wholesale \u2014 2025 Loyalty rebate program \u2014 enrollment\
-    \ open"
-  issuer: Northern HVAC Wholesale
-  license: synthetic-internal
-  manufacturer: Daikin
-  doc_date: 2024-04-14
-- source_id: email-northern-hvac-wholesale-2025-04-21-product-discontinuation-029
-  path: emails/northern-hvac-wholesale-2025-04-21-product-discontinuation-029.md
-  type: email
-  bucket: emails
-  title: "Northern HVAC Wholesale \u2014 End-of-life notice \u2014 RHE198 series"
-  issuer: Northern HVAC Wholesale
-  license: synthetic-internal
-  manufacturer: Rheem
-  doc_date: 2025-04-21
-- source_id: email-re-michel-2024-07-30-product-discontinuation-007
-  path: emails/re-michel-2024-07-30-product-discontinuation-007.md
-  type: email
-  bucket: emails
-  title: "RE Michel \u2014 End-of-life notice \u2014 DAI743 series"
-  issuer: RE Michel
-  license: synthetic-internal
-  manufacturer: Daikin
-  doc_date: 2024-07-30
-- source_id: email-re-michel-2025-03-01-price-increase-020
-  path: emails/re-michel-2025-03-01-price-increase-020.md
-  type: email
-  bucket: emails
-  title: "RE Michel \u2014 Q3 price adjustment \u2014 Coil line"
-  issuer: RE Michel
-  license: synthetic-internal
-  manufacturer: Heil
-  doc_date: 2025-03-01
-- source_id: email-trane-supply-2024-02-15-allocation-notice-003
-  path: emails/trane-supply-2024-02-15-allocation-notice-003.md
-  type: email
-  bucket: emails
-  title: "Trane Supply \u2014 Q3 allocation update \u2014 Thermostat"
-  issuer: Trane Supply
   license: synthetic-internal
   manufacturer: Lennox
-  doc_date: 2024-02-15
-- source_id: email-trane-supply-2024-04-22-price-increase-005
-  path: emails/trane-supply-2024-04-22-price-increase-005.md
+  doc_date: 2023-12-26
+- source_id: email-lennox-partsplus-2024-09-18-lennox-r-410a-models-replaced
+  path: emails/lennox-partsplus-2024-09-18-lennox-r-410a-models-replaced.md
   type: email
   bucket: emails
-  title: "Trane Supply \u2014 Q4 price adjustment \u2014 ControlBoard line"
-  issuer: Trane Supply
+  title: 'Lennox PartsPlus: Lennox: R-410A models replaced by R-454B'
+  issuer: Lennox PartsPlus
+  license: synthetic-internal
+  manufacturer: Lennox
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2024-09-18
+- source_id: email-lennox-partsplus-2026-01-02-price-increase-lennox
+  path: emails/lennox-partsplus-2026-01-02-price-increase-lennox.md
+  type: email
+  bucket: emails
+  title: 'Lennox PartsPlus: Lennox price change effective 2026-02-16'
+  issuer: Lennox PartsPlus
+  license: synthetic-internal
+  manufacturer: Lennox
+  doc_date: 2026-01-02
+- source_id: email-lg-air-conditioning-technologies-2024-01-26-price-increase-lg
+  path: emails/lg-air-conditioning-technologies-2024-01-26-price-increase-lg.md
+  type: email
+  bucket: emails
+  title: 'LG Air Conditioning Technologies: LG price change effective 2024-03-01'
+  issuer: LG Air Conditioning Technologies
+  license: synthetic-internal
+  manufacturer: LG
+  doc_date: 2024-01-26
+- source_id: email-maddox-heating-cooling-co-2026-08-27-townhome-quote
+  path: emails/maddox-heating-cooling-co-2026-08-27-townhome-quote.md
+  type: email
+  bucket: emails
+  title: 'Maddox Heating & Cooling Co.: Quote for 60 townhomes in Mesa'
+  issuer: Maddox Heating & Cooling Co.
+  license: synthetic-internal
+  doc_date: 2026-08-27
+  category: HeatPump
+- source_id: email-mars-master-2025-07-09-amrad-wrong-labels
+  path: emails/mars-master-2025-07-09-amrad-wrong-labels.md
+  type: email
+  bucket: emails
+  title: 'MARS (Master): Wrong labels on a shipment of capacitors'
+  issuer: MARS (Master)
+  license: synthetic-internal
+  manufacturer: AmRad
+  doc_date: 2025-07-09
+  category: Capacitor
+- source_id: email-mars-master-2026-03-19-price-increase-amrad
+  path: emails/mars-master-2026-03-19-price-increase-amrad.md
+  type: email
+  bucket: emails
+  title: 'MARS (Master): AmRad price change effective 2026-05-01'
+  issuer: MARS (Master)
+  license: synthetic-internal
+  manufacturer: AmRad
+  doc_date: 2026-03-19
+- source_id: email-mitsubishi-electric-trane-hvac-2025-01-17-price-increase-mitsubishi
+  path: emails/mitsubishi-electric-trane-hvac-2025-01-17-price-increase-mitsubishi.md
+  type: email
+  bucket: emails
+  title: 'Mitsubishi Electric Trane HVAC: Mitsubishi price change effective 2025-03-01'
+  issuer: Mitsubishi Electric Trane HVAC
+  license: synthetic-internal
+  manufacturer: Mitsubishi
+  doc_date: 2025-01-17
+- source_id: email-mitsubishi-electric-trane-hvac-2026-01-23-price-increase-mitsubishi
+  path: emails/mitsubishi-electric-trane-hvac-2026-01-23-price-increase-mitsubishi.md
+  type: email
+  bucket: emails
+  title: 'Mitsubishi Electric Trane HVAC: Mitsubishi price change effective 2026-03-01'
+  issuer: Mitsubishi Electric Trane HVAC
+  license: synthetic-internal
+  manufacturer: Mitsubishi
+  doc_date: 2026-01-23
+- source_id: email-moreno-air-conditioning-2026-09-29-missing-credit
+  path: emails/moreno-air-conditioning-2026-09-29-missing-credit.md
+  type: email
+  bucket: emails
+  title: 'Moreno Air Conditioning: Credit missing from our statement'
+  issuer: Moreno Air Conditioning
+  license: synthetic-internal
+  doc_date: 2026-09-29
+  category: Motor
+- source_id: email-mrcool-2023-12-18-price-increase-mrcool
+  path: emails/mrcool-2023-12-18-price-increase-mrcool.md
+  type: email
+  bucket: emails
+  title: 'MRCOOL: MrCool price change effective 2024-01-01'
+  issuer: MRCOOL
+  license: synthetic-internal
+  manufacturer: MrCool
+  doc_date: 2023-12-18
+- source_id: email-mrcool-2025-12-01-price-increase-mrcool
+  path: emails/mrcool-2025-12-01-price-increase-mrcool.md
+  type: email
+  bucket: emails
+  title: 'MRCOOL: MrCool price change effective 2026-01-01'
+  issuer: MRCOOL
+  license: synthetic-internal
+  manufacturer: MrCool
+  doc_date: 2025-12-01
+- source_id: email-mueller-streamline-2025-03-18-price-increase-mueller
+  path: emails/mueller-streamline-2025-03-18-price-increase-mueller.md
+  type: email
+  bucket: emails
+  title: 'Mueller Streamline: Mueller price change effective 2025-04-22'
+  issuer: Mueller Streamline
+  license: synthetic-internal
+  manufacturer: Mueller
+  doc_date: 2025-03-18
+- source_id: email-mueller-streamline-2025-08-04-price-increase-mueller
+  path: emails/mueller-streamline-2025-08-04-price-increase-mueller.md
+  type: email
+  bucket: emails
+  title: 'Mueller Streamline: Mueller price change effective 2025-09-08'
+  issuer: Mueller Streamline
+  license: synthetic-internal
+  manufacturer: Mueller
+  doc_date: 2025-08-04
+- source_id: email-munch-s-supply-2025-12-25-price-increase-ecobee
+  path: emails/munch-s-supply-2025-12-25-price-increase-ecobee.md
+  type: email
+  bucket: emails
+  title: 'Munch''s Supply: Ecobee price change effective 2026-02-01'
+  issuer: Munch's Supply
+  license: synthetic-internal
+  manufacturer: Ecobee
+  doc_date: 2025-12-25
+- source_id: email-national-refrigerants-2025-05-14-r-454b-cylinder-shortage
+  path: emails/national-refrigerants-2025-05-14-r-454b-cylinder-shortage.md
+  type: email
+  bucket: emails
+  title: 'National Refrigerants: R-454B cylinder shortage and allocation'
+  issuer: National Refrigerants
+  license: synthetic-internal
+  refrigerants:
+  - R-454B
+  doc_date: 2025-05-14
+  category: Refrigerant
+- source_id: email-national-refrigerants-2025-09-16-r-454b-supply-improving
+  path: emails/national-refrigerants-2025-09-16-r-454b-supply-improving.md
+  type: email
+  bucket: emails
+  title: 'National Refrigerants: R-454B allocation lifted'
+  issuer: National Refrigerants
+  license: synthetic-internal
+  refrigerants:
+  - R-454B
+  doc_date: 2025-09-16
+  category: Refrigerant
+- source_id: email-national-refrigerants-2026-04-08-r-404a-alternatives
+  path: emails/national-refrigerants-2026-04-08-r-404a-alternatives.md
+  type: email
+  bucket: emails
+  title: 'National Refrigerants: R-404A and the lower-GWP replacements'
+  issuer: National Refrigerants
+  license: synthetic-internal
+  refrigerants:
+  - R-404A
+  doc_date: 2026-04-08
+  category: Refrigerant
+- source_id: email-national-refrigerants-2026-11-12-r-22-price-rise
+  path: emails/national-refrigerants-2026-11-12-r-22-price-rise.md
+  type: email
+  bucket: emails
+  title: 'National Refrigerants: R-22 price rising into year end'
+  issuer: National Refrigerants
+  license: synthetic-internal
+  refrigerants:
+  - R-22
+  doc_date: 2026-11-12
+  category: Refrigerant
+- source_id: email-nidec-motor-2024-08-02-us-motors-rebate-program
+  path: emails/nidec-motor-2024-08-02-us-motors-rebate-program.md
+  type: email
+  bucket: emails
+  title: 'Nidec Motor: US Motors volume rebate, second half of 2024'
+  issuer: Nidec Motor
+  license: synthetic-internal
+  manufacturer: US Motors
+  doc_date: 2024-08-02
+  category: Motor
+- source_id: email-northern-hvac-wholesale-2023-12-18-price-increase-white-rodgers
+  path: emails/northern-hvac-wholesale-2023-12-18-price-increase-white-rodgers.md
+  type: email
+  bucket: emails
+  title: 'Northern HVAC Wholesale: White-Rodgers price change effective 2024-01-01'
+  issuer: Northern HVAC Wholesale
+  license: synthetic-internal
+  manufacturer: White-Rodgers
+  doc_date: 2023-12-18
+- source_id: email-northern-hvac-wholesale-2024-02-12-white-rodgers-new-product
+  path: emails/northern-hvac-wholesale-2024-02-12-white-rodgers-new-product.md
+  type: email
+  bucket: emails
+  title: 'Northern HVAC Wholesale: White-Rodgers control boards: stocking suggestions'
+  issuer: Northern HVAC Wholesale
+  license: synthetic-internal
+  manufacturer: White-Rodgers
+  doc_date: 2024-02-12
+  category: ControlBoard
+- source_id: email-nu-calgon-2024-01-30-price-increase-nu-calgon
+  path: emails/nu-calgon-2024-01-30-price-increase-nu-calgon.md
+  type: email
+  bucket: emails
+  title: 'Nu-Calgon: Nu-Calgon price change effective 2024-03-01'
+  issuer: Nu-Calgon
+  license: synthetic-internal
+  manufacturer: Nu-Calgon
+  doc_date: 2024-01-30
+- source_id: email-odom-plumbing-heating-air-2025-09-01-apartment-thermostats
+  path: emails/odom-plumbing-heating-air-2025-09-01-apartment-thermostats.md
+  type: email
+  bucket: emails
+  title: 'Odom Plumbing, Heating & Air: Thermostats for 48 apartments'
+  issuer: Odom Plumbing, Heating & Air
+  license: synthetic-internal
+  doc_date: 2025-09-01
+  category: Thermostat
+- source_id: email-paragon-controls-2024-12-30-price-increase-paragon
+  path: emails/paragon-controls-2024-12-30-price-increase-paragon.md
+  type: email
+  bucket: emails
+  title: 'Paragon Controls: Paragon price change effective 2025-02-01'
+  issuer: Paragon Controls
+  license: synthetic-internal
+  manufacturer: Paragon
+  doc_date: 2024-12-30
+- source_id: email-parker-hannifin-sporlan-2024-03-21-price-increase-sporlan
+  path: emails/parker-hannifin-sporlan-2024-03-21-price-increase-sporlan.md
+  type: email
+  bucket: emails
+  title: 'Parker Hannifin - Sporlan: Sporlan price change effective 2024-05-01'
+  issuer: Parker Hannifin - Sporlan
+  license: synthetic-internal
+  manufacturer: Sporlan
+  doc_date: 2024-03-21
+- source_id: email-patel-a-c-heating-2026-04-23-r-410a-units-remaining
+  path: emails/patel-a-c-heating-2026-04-23-r-410a-units-remaining.md
+  type: email
+  bucket: emails
+  title: 'Patel A/C & Heating: Do you still have R-410A condensers?'
+  issuer: Patel A/C & Heating
+  license: synthetic-internal
+  doc_date: 2026-04-23
+  category: AirConditioner
+- source_id: email-pro1-iaq-2025-03-12-pro1-lead-time-update
+  path: emails/pro1-iaq-2025-03-12-pro1-lead-time-update.md
+  type: email
+  bucket: emails
+  title: 'Pro1 IAQ: Lead time update: thermostats'
+  issuer: Pro1 IAQ
+  license: synthetic-internal
+  manufacturer: Pro1
+  doc_date: 2025-03-12
+  category: Thermostat
+- source_id: email-ransom-air-2025-01-24-refrigerant-price-lock
+  path: emails/ransom-air-2025-01-24-refrigerant-price-lock.md
+  type: email
+  bucket: emails
+  title: 'Ransom Air: Can you lock refrigerant prices?'
+  issuer: Ransom Air
+  license: synthetic-internal
+  doc_date: 2025-01-24
+  category: Refrigerant
+- source_id: email-re-michel-2024-01-01-price-increase-fasco
+  path: emails/re-michel-2024-01-01-price-increase-fasco.md
+  type: email
+  bucket: emails
+  title: 'RE Michel: Fasco price change effective 2024-02-01'
+  issuer: RE Michel
+  license: synthetic-internal
+  manufacturer: Fasco
+  doc_date: 2024-01-01
+- source_id: email-re-michel-2026-09-16-fasco-new-product
+  path: emails/re-michel-2026-09-16-fasco-new-product.md
+  type: email
+  bucket: emails
+  title: 'RE Michel: Fasco motors: stocking suggestions'
+  issuer: RE Michel
+  license: synthetic-internal
+  manufacturer: Fasco
+  doc_date: 2026-09-16
+  category: Motor
+- source_id: email-redwood-hvac-2025-01-27-credit-limit-increase
+  path: emails/redwood-hvac-2025-01-27-credit-limit-increase.md
+  type: email
+  bucket: emails
+  title: 'Redwood HVAC: Raising our credit limit for summer'
+  issuer: Redwood HVAC
+  license: synthetic-internal
+  doc_date: 2025-01-27
+  category: AirConditioner
+- source_id: email-refrigeration-sales-corp-2025-04-10-price-increase-copeland
+  path: emails/refrigeration-sales-corp-2025-04-10-price-increase-copeland.md
+  type: email
+  bucket: emails
+  title: 'Refrigeration Sales Corp: Copeland price change effective 2025-05-19'
+  issuer: Refrigeration Sales Corp
+  license: synthetic-internal
+  manufacturer: Copeland
+  doc_date: 2025-04-10
+- source_id: email-refrigeration-sales-corp-2025-08-25-price-increase-copeland
+  path: emails/refrigeration-sales-corp-2025-08-25-price-increase-copeland.md
+  type: email
+  bucket: emails
+  title: 'Refrigeration Sales Corp: Copeland price change effective 2025-10-06'
+  issuer: Refrigeration Sales Corp
+  license: synthetic-internal
+  manufacturer: Copeland
+  doc_date: 2025-08-25
+- source_id: email-refrigeration-technologies-2024-03-11-viper-wrong-labels
+  path: emails/refrigeration-technologies-2024-03-11-viper-wrong-labels.md
+  type: email
+  bucket: emails
+  title: 'Refrigeration Technologies: Wrong labels on a shipment of chemicals'
+  issuer: Refrigeration Technologies
+  license: synthetic-internal
+  manufacturer: Viper
+  doc_date: 2024-03-11
+  category: Chemical
+- source_id: email-refrigeration-technologies-2026-04-01-price-increase-viper
+  path: emails/refrigeration-technologies-2026-04-01-price-increase-viper.md
+  type: email
+  bucket: emails
+  title: 'Refrigeration Technologies: Viper price change effective 2026-05-01'
+  issuer: Refrigeration Technologies
+  license: synthetic-internal
+  manufacturer: Viper
+  doc_date: 2026-04-01
+- source_id: email-regal-rexnord-2024-02-14-genteq-lead-time-update
+  path: emails/regal-rexnord-2024-02-14-genteq-lead-time-update.md
+  type: email
+  bucket: emails
+  title: 'Regal Rexnord: Lead time update: capacitors'
+  issuer: Regal Rexnord
+  license: synthetic-internal
+  manufacturer: Genteq
+  doc_date: 2024-02-14
+  category: Capacitor
+- source_id: email-regal-rexnord-2024-04-19-marathon-allocation-notice
+  path: emails/regal-rexnord-2024-04-19-marathon-allocation-notice.md
+  type: email
+  bucket: emails
+  title: 'Regal Rexnord: Marathon motors: allocation through 2024-05-15'
+  issuer: Regal Rexnord
+  license: synthetic-internal
+  manufacturer: Marathon
+  doc_date: 2024-04-19
+  category: Motor
+- source_id: email-regal-rexnord-2025-02-18-price-increase-century
+  path: emails/regal-rexnord-2025-02-18-price-increase-century.md
+  type: email
+  bucket: emails
+  title: 'Regal Rexnord: Century price change effective 2025-04-01'
+  issuer: Regal Rexnord
+  license: synthetic-internal
+  manufacturer: Century
+  doc_date: 2025-02-18
+- source_id: email-resideo-2024-08-13-honeywell-warranty-process
+  path: emails/resideo-2024-08-13-honeywell-warranty-process.md
+  type: email
+  bucket: emails
+  title: 'Resideo: Honeywell warranty returns: filters'
+  issuer: Resideo
   license: synthetic-internal
   manufacturer: Honeywell
-  doc_date: 2024-04-22
-- source_id: email-trane-supply-2024-07-02-product-discontinuation-008
-  path: emails/trane-supply-2024-07-02-product-discontinuation-008.md
+  doc_date: 2024-08-13
+  category: Filter
+- source_id: email-resideo-2025-09-15-honeywell-lead-time-update
+  path: emails/resideo-2025-09-15-honeywell-lead-time-update.md
   type: email
   bucket: emails
-  title: "Trane Supply \u2014 End-of-life notice \u2014 RHE283 series"
+  title: 'Resideo: Lead time update: contactors'
+  issuer: Resideo
+  license: synthetic-internal
+  manufacturer: Honeywell
+  doc_date: 2025-09-15
+  category: Contactor
+- source_id: email-ritchie-engineering-2024-02-12-yellow-jacket-warranty-process
+  path: emails/ritchie-engineering-2024-02-12-yellow-jacket-warranty-process.md
+  type: email
+  bucket: emails
+  title: 'Ritchie Engineering: Yellow Jacket warranty returns: tools'
+  issuer: Ritchie Engineering
+  license: synthetic-internal
+  manufacturer: Yellow Jacket
+  doc_date: 2024-02-12
+  category: Tool
+- source_id: email-rls-press-fittings-2024-06-03-rls-wrong-labels
+  path: emails/rls-press-fittings-2024-06-03-rls-wrong-labels.md
+  type: email
+  bucket: emails
+  title: 'RLS Press Fittings: Wrong labels on a shipment of copper tube and fittings'
+  issuer: RLS Press Fittings
+  license: synthetic-internal
+  manufacturer: RLS
+  doc_date: 2024-06-03
+  category: Copper
+- source_id: email-rls-press-fittings-2025-08-04-price-increase-rls
+  path: emails/rls-press-fittings-2025-08-04-price-increase-rls.md
+  type: email
+  bucket: emails
+  title: 'RLS Press Fittings: RLS price change effective 2025-09-08'
+  issuer: RLS Press Fittings
+  license: synthetic-internal
+  manufacturer: RLS
+  doc_date: 2025-08-04
+- source_id: email-royal-metal-products-2025-08-01-royal-metal-lead-time-update
+  path: emails/royal-metal-products-2025-08-01-royal-metal-lead-time-update.md
+  type: email
+  bucket: emails
+  title: 'Royal Metal Products: Lead time update: ductwork'
+  issuer: Royal Metal Products
+  license: synthetic-internal
+  manufacturer: Royal Metal
+  doc_date: 2025-08-01
+  category: Ductwork
+- source_id: email-sawyer-facilities-services-llc-2026-07-06-missing-credit
+  path: emails/sawyer-facilities-services-llc-2026-07-06-missing-credit.md
+  type: email
+  bucket: emails
+  title: 'Sawyer Facilities Services LLC: Credit missing from our statement'
+  issuer: Sawyer Facilities Services LLC
+  license: synthetic-internal
+  doc_date: 2026-07-06
+  category: Motor
+- source_id: email-schneider-electric-square-d-2026-01-07-square-d-rebate-program
+  path: emails/schneider-electric-square-d-2026-01-07-square-d-rebate-program.md
+  type: email
+  bucket: emails
+  title: 'Schneider Electric - Square D: Square D volume rebate, first half of 2026'
+  issuer: Schneider Electric - Square D
+  license: synthetic-internal
+  manufacturer: Square D
+  doc_date: 2026-01-07
+  category: Electrical
+- source_id: email-solis-construction-co-2025-01-21-wrong-coil-delivered
+  path: emails/solis-construction-co-2025-01-21-wrong-coil-delivered.md
+  type: email
+  bucket: emails
+  title: 'Solis Construction Co.: Wrong coil on this morning''s delivery'
+  issuer: Solis Construction Co.
+  license: synthetic-internal
+  doc_date: 2025-01-21
+  category: Coil
+- source_id: email-supco-2025-12-26-price-increase-supco
+  path: emails/supco-2025-12-26-price-increase-supco.md
+  type: email
+  bucket: emails
+  title: 'Supco: Supco price change effective 2026-02-01'
+  issuer: Supco
+  license: synthetic-internal
+  manufacturer: Supco
+  doc_date: 2025-12-26
+- source_id: email-thermaflex-2024-08-19-thermaflex-lead-time-update
+  path: emails/thermaflex-2024-08-19-thermaflex-lead-time-update.md
+  type: email
+  bucket: emails
+  title: 'Thermaflex: Lead time update: ductwork'
+  issuer: Thermaflex
+  license: synthetic-internal
+  manufacturer: Thermaflex
+  doc_date: 2024-08-19
+  category: Ductwork
+- source_id: email-trane-supply-2024-11-11-trane-r-410a-models-replaced
+  path: emails/trane-supply-2024-11-11-trane-r-410a-models-replaced.md
+  type: email
+  bucket: emails
+  title: 'Trane Supply: Trane: R-410A models replaced by R-454B'
   issuer: Trane Supply
   license: synthetic-internal
-  manufacturer: Rheem
-  doc_date: 2024-07-02
+  manufacturer: Trane
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2024-11-11
+- source_id: email-trane-supply-2024-11-29-american-standard-r-410a-models-replaced
+  path: emails/trane-supply-2024-11-29-american-standard-r-410a-models-replaced.md
+  type: email
+  bucket: emails
+  title: 'Trane Supply: American Standard: R-410A models replaced by R-454B'
+  issuer: Trane Supply
+  license: synthetic-internal
+  manufacturer: American Standard
+  refrigerants:
+  - R-410A
+  - R-454B
+  doc_date: 2024-11-29
+- source_id: email-trane-supply-2025-01-01-price-increase-american-standard
+  path: emails/trane-supply-2025-01-01-price-increase-american-standard.md
+  type: email
+  bucket: emails
+  title: 'Trane Supply: American Standard and Trane price change effective 2025-02-01'
+  issuer: Trane Supply
+  license: synthetic-internal
+  manufacturer: American Standard
+  doc_date: 2025-01-01
+- source_id: email-trane-supply-2025-07-09-trane-allocation-notice
+  path: emails/trane-supply-2025-07-09-trane-allocation-notice.md
+  type: email
+  bucket: emails
+  title: 'Trane Supply: Trane service parts: allocation through 2025-08-20'
+  issuer: Trane Supply
+  license: synthetic-internal
+  manufacturer: Trane
+  doc_date: 2025-07-09
+  category: ServicePart
+- source_id: email-trane-supply-2025-07-09-trane-rebate-program
+  path: emails/trane-supply-2025-07-09-trane-rebate-program.md
+  type: email
+  bucket: emails
+  title: 'Trane Supply: Trane volume rebate, second half of 2025'
+  issuer: Trane Supply
+  license: synthetic-internal
+  manufacturer: Trane
+  doc_date: 2025-07-09
+  category: Contactor
+- source_id: email-trane-supply-2025-12-04-price-increase-american-standard
+  path: emails/trane-supply-2025-12-04-price-increase-american-standard.md
+  type: email
+  bucket: emails
+  title: 'Trane Supply: American Standard and Trane price change effective 2026-01-01'
+  issuer: Trane Supply
+  license: synthetic-internal
+  manufacturer: American Standard
+  doc_date: 2025-12-04
+- source_id: email-trane-supply-2025-12-15-trane-line-review
+  path: emails/trane-supply-2025-12-15-trane-line-review.md
+  type: email
+  bucket: emails
+  title: 'Trane Supply: Trane annual line review'
+  issuer: Trane Supply
+  license: synthetic-internal
+  manufacturer: Trane
+  doc_date: 2025-12-15
+  category: Coil
+- source_id: email-truaire-2025-01-22-price-increase-truaire
+  path: emails/truaire-2025-01-22-price-increase-truaire.md
+  type: email
+  bucket: emails
+  title: 'TruAire: TruAire price change effective 2025-03-01'
+  issuer: TruAire
+  license: synthetic-internal
+  manufacturer: TruAire
+  doc_date: 2025-01-22
+- source_id: email-truaire-2025-08-18-truaire-rebate-program
+  path: emails/truaire-2025-08-18-truaire-rebate-program.md
+  type: email
+  bucket: emails
+  title: 'TruAire: TruAire volume rebate, second half of 2025'
+  issuer: TruAire
+  license: synthetic-internal
+  manufacturer: TruAire
+  doc_date: 2025-08-18
+  category: Grille
+- source_id: email-walton-commercial-hvac-2026-08-19-tariff-question
+  path: emails/walton-commercial-hvac-2026-08-19-tariff-question.md
+  type: email
+  bucket: emails
+  title: 'Walton Commercial HVAC: How much of this increase is tariffs?'
+  issuer: Walton Commercial HVAC
+  license: synthetic-internal
+  doc_date: 2026-08-19
+  category: AirConditioner
+- source_id: email-whitaker-air-conditioning-llc-2025-10-06-certification-expired
+  path: emails/whitaker-air-conditioning-llc-2025-10-06-certification-expired.md
+  type: email
+  bucket: emails
+  title: 'Whitaker Air Conditioning LLC: Refrigerant order refused at the counter'
+  issuer: Whitaker Air Conditioning LLC
+  license: synthetic-internal
+  doc_date: 2025-10-06
+  category: Refrigerant
+- source_id: email-york-plumbing-heating-air-inc-2025-04-30-certification-expired
+  path: emails/york-plumbing-heating-air-inc-2025-04-30-certification-expired.md
+  type: email
+  bucket: emails
+  title: 'York Plumbing, Heating & Air Inc.: Refrigerant order refused at the counter'
+  issuer: York Plumbing, Heating & Air Inc.
+  license: synthetic-internal
+  doc_date: 2025-04-30
+  category: Refrigerant
 - source_id: manual-synth-install-residential-condenser
   path: manuals/synth-install-residential-condenser.md
   type: markdown
@@ -522,14 +2568,38 @@ sources:
   issuer: Internal Training (synthetic)
   license: synthetic-internal
   doc_date: 2024-04-01
+- source_id: sop-a2l-storage-and-handling
+  path: sops/a2l-storage-and-handling.md
+  type: markdown
+  bucket: sops
+  title: Storing and moving A2L refrigerants
+  issuer: Internal Ops
+  license: synthetic-internal
+  doc_date: 2024-10-07
+- source_id: sop-ai-assistant-use
+  path: sops/ai-assistant-use.md
+  type: markdown
+  bucket: sops
+  title: Using the AI assistant
+  issuer: Internal Ops
+  license: synthetic-internal
+  doc_date: 2025-11-17
 - source_id: sop-backorder-communication
   path: sops/backorder-communication.md
   type: markdown
   bucket: sops
-  title: Backorder communication SLA
+  title: Backorder communication
   issuer: Internal Ops
   license: synthetic-internal
-  doc_date: 2023-12-14
+  doc_date: 2026-01-23
+- source_id: sop-compressor-core-returns
+  path: sops/compressor-core-returns.md
+  type: markdown
+  bucket: sops
+  title: Compressor cores
+  issuer: Internal Ops
+  license: synthetic-internal
+  doc_date: 2025-12-23
 - source_id: sop-counter-day-runbook
   path: sops/counter-day-runbook.md
   type: markdown
@@ -537,7 +2607,7 @@ sources:
   title: Counter day runbook
   issuer: Internal Ops
   license: synthetic-internal
-  doc_date: 2023-11-10
+  doc_date: 2024-06-25
 - source_id: sop-credit-hold-procedure
   path: sops/credit-hold-procedure.md
   type: markdown
@@ -545,7 +2615,7 @@ sources:
   title: Credit hold procedure
   issuer: Internal Ops
   license: synthetic-internal
-  doc_date: 2023-09-29
+  doc_date: 2024-05-14
 - source_id: sop-customer-concentration-review
   path: sops/customer-concentration-review.md
   type: markdown
@@ -553,15 +2623,47 @@ sources:
   title: Customer concentration review
   issuer: Internal Ops
   license: synthetic-internal
-  doc_date: 2025-01-20
+  doc_date: 2025-10-12
+- source_id: sop-customer-price-tiers
+  path: sops/customer-price-tiers.md
+  type: markdown
+  bucket: sops
+  title: Customer price tiers
+  issuer: Internal Ops
+  license: synthetic-internal
+  doc_date: 2024-02-14
+- source_id: sop-cycle-counting
+  path: sops/cycle-counting.md
+  type: markdown
+  bucket: sops
+  title: Cycle counting
+  issuer: Internal Ops
+  license: synthetic-internal
+  doc_date: 2026-04-25
+- source_id: sop-delivery-and-will-call
+  path: sops/delivery-and-will-call.md
+  type: markdown
+  bucket: sops
+  title: Delivery and will-call
+  issuer: Internal Ops
+  license: synthetic-internal
+  doc_date: 2024-11-09
 - source_id: sop-emergency-stock-allocation
   path: sops/emergency-stock-allocation.md
   type: markdown
   bucket: sops
-  title: Emergency stock allocation between warehouses
+  title: Emergency stock allocation between branches
   issuer: Internal Ops
   license: synthetic-internal
-  doc_date: 2025-03-09
+  doc_date: 2025-10-23
+- source_id: sop-epa-608-refrigerant-sales
+  path: sops/epa-608-refrigerant-sales.md
+  type: markdown
+  bucket: sops
+  title: Selling refrigerant under EPA 608
+  issuer: Internal Ops
+  license: synthetic-internal
+  doc_date: 2025-09-05
 - source_id: sop-inventory-reorder-policy
   path: sops/inventory-reorder-policy.md
   type: markdown
@@ -569,7 +2671,7 @@ sources:
   title: Inventory reorder policy
   issuer: Internal Ops
   license: synthetic-internal
-  doc_date: 2023-11-30
+  doc_date: 2024-07-15
 - source_id: sop-new-customer-onboarding
   path: sops/new-customer-onboarding.md
   type: markdown
@@ -577,7 +2679,23 @@ sources:
   title: New customer onboarding
   issuer: Internal Ops
   license: synthetic-internal
-  doc_date: 2024-10-30
+  doc_date: 2024-07-29
+- source_id: sop-new-sku-setup
+  path: sops/new-sku-setup.md
+  type: markdown
+  bucket: sops
+  title: Setting up a new SKU
+  issuer: Internal Ops
+  license: synthetic-internal
+  doc_date: 2025-05-24
+- source_id: sop-payment-terms-and-discounts
+  path: sops/payment-terms-and-discounts.md
+  type: markdown
+  bucket: sops
+  title: Payment terms and early-payment discounts
+  issuer: Internal Ops
+  license: synthetic-internal
+  doc_date: 2024-04-18
 - source_id: sop-price-book-update-procedure
   path: sops/price-book-update-procedure.md
   type: markdown
@@ -585,7 +2703,15 @@ sources:
   title: Price book update procedure
   issuer: Internal Ops
   license: synthetic-internal
-  doc_date: 2024-10-05
+  doc_date: 2025-05-21
+- source_id: sop-r-410a-equipment-sell-through
+  path: sops/r-410a-equipment-sell-through.md
+  type: markdown
+  bucket: sops
+  title: Selling the remaining R-410A equipment
+  issuer: Internal Ops
+  license: synthetic-internal
+  doc_date: 2026-08-03
 - source_id: sop-r-410a-retrofit-customer-outreach
   path: sops/r-410a-retrofit-customer-outreach.md
   type: markdown
@@ -622,7 +2748,7 @@ sources:
   title: Return and RMA policy
   issuer: Internal Ops
   license: synthetic-internal
-  doc_date: 2025-02-26
+  doc_date: 2026-04-13
 - source_id: sop-seasonal-stocking-plan
   path: sops/seasonal-stocking-plan.md
   type: markdown
@@ -630,7 +2756,23 @@ sources:
   title: Seasonal stocking plan
   issuer: Internal Ops
   license: synthetic-internal
-  doc_date: 2023-07-01
+  doc_date: 2024-07-19
+- source_id: sop-special-order-procedure
+  path: sops/special-order-procedure.md
+  type: markdown
+  bucket: sops
+  title: Special orders
+  issuer: Internal Ops
+  license: synthetic-internal
+  doc_date: 2026-02-01
+- source_id: sop-storm-and-heat-wave-readiness
+  path: sops/storm-and-heat-wave-readiness.md
+  type: markdown
+  bucket: sops
+  title: Storm and heat wave readiness
+  issuer: Internal Ops
+  license: synthetic-internal
+  doc_date: 2024-11-23
 - source_id: sop-supplier-bulletin-triage
   path: sops/supplier-bulletin-triage.md
   type: markdown
@@ -647,6 +2789,14 @@ sources:
   issuer: Internal Ops
   license: synthetic-internal
   doc_date: 2024-01-22
+- source_id: sop-supplier-defective-returns
+  path: sops/supplier-defective-returns.md
+  type: markdown
+  bucket: sops
+  title: Returning defective goods to suppliers
+  issuer: Internal Ops
+  license: synthetic-internal
+  doc_date: 2025-06-25
 - source_id: sop-supplier-rebate-tracking
   path: sops/supplier-rebate-tracking.md
   type: markdown
@@ -654,7 +2804,7 @@ sources:
   title: Supplier rebate tracking
   issuer: Internal Ops
   license: synthetic-internal
-  doc_date: 2024-03-26
+  doc_date: 2025-06-15
 - source_id: sop-tariff-response-playbook
   path: sops/tariff-response-playbook.md
   type: markdown
@@ -667,10 +2817,10 @@ sources:
   path: sops/top-customer-pricing-communication.md
   type: markdown
   bucket: sops
-  title: Top customer pricing communication template
+  title: Top customer pricing communication
   issuer: Internal Ops
   license: synthetic-internal
-  doc_date: 2023-12-04
+  doc_date: 2026-03-21
 - source_id: sop-warranty-claim-escalation
   path: sops/warranty-claim-escalation.md
   type: markdown
@@ -679,125 +2829,683 @@ sources:
   issuer: Internal Ops
   license: synthetic-internal
   doc_date: 2023-11-08
-- source_id: spec-baker-2025-blower-motors
-  path: specs/baker-2025-blower-motors.csv
+- source_id: spec-parts-a2l-mitigation-boards-2026-12
+  path: specs/parts-a2l-mitigation-boards-2026-12.csv
   type: csv
   bucket: specs
-  title: Baker 2025 Blower Motors
-  issuer: US Motors
+  title: 'A2L mitigation boards: best sellers and prices, December 2026'
+  issuer: Distributor
   license: synthetic-internal
-  manufacturer: US Motors
-  doc_date: '2025-01-15'
-  category: Motor
-- source_id: spec-carrier-2025-residential-condensers
-  path: specs/carrier-2025-residential-condensers.csv
+  doc_date: '2026-12-23'
+  category: ControlBoard
+- source_id: spec-parts-condenser-fan-motors-2026-12
+  path: specs/parts-condenser-fan-motors-2026-12.csv
   type: csv
   bucket: specs
-  title: Carrier 2025 Residential Condensers
-  issuer: Carrier
+  title: 'Condenser fan motors: best sellers and prices, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  doc_date: '2026-12-23'
+  category: Motor
+- source_id: spec-parts-copper-line-sets-2026-12
+  path: specs/parts-copper-line-sets-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Copper line sets: best sellers and prices, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  doc_date: '2026-12-23'
+  category: Copper
+- source_id: spec-parts-dual-run-capacitors-2026-12
+  path: specs/parts-dual-run-capacitors-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Dual run capacitors: best sellers and prices, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  doc_date: '2026-12-23'
+  category: Capacitor
+- source_id: spec-parts-ecm-blower-motors-2026-12
+  path: specs/parts-ecm-blower-motors-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'ECM blower motors: best sellers and prices, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  doc_date: '2026-12-23'
+  category: Motor
+- source_id: spec-parts-furnace-control-boards-2026-12
+  path: specs/parts-furnace-control-boards-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Furnace control boards: best sellers and prices, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  doc_date: '2026-12-23'
+  category: ControlBoard
+- source_id: spec-parts-gas-valves-2026-12
+  path: specs/parts-gas-valves-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Gas valves: best sellers and prices, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  doc_date: '2026-12-23'
+  category: GasIgnition
+- source_id: spec-parts-hot-surface-igniters-2026-12
+  path: specs/parts-hot-surface-igniters-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Hot surface igniters: best sellers and prices, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  doc_date: '2026-12-23'
+  category: GasIgnition
+- source_id: spec-parts-refrigeration-expansion-valves-2026-12
+  path: specs/parts-refrigeration-expansion-valves-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Refrigeration expansion valves: best sellers and prices, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  doc_date: '2026-12-23'
+  category: Refrigeration
+- source_id: spec-parts-scroll-compressors-2026-12
+  path: specs/parts-scroll-compressors-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Scroll compressors: best sellers and prices, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  doc_date: '2026-12-23'
+  category: Compressor
+- source_id: spec-parts-smart-thermostats-2026-12
+  path: specs/parts-smart-thermostats-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Smart thermostats: best sellers and prices, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  doc_date: '2026-12-23'
+  category: Thermostat
+- source_id: spec-parts-two-pole-contactors-2026-12
+  path: specs/parts-two-pole-contactors-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Two-pole contactors: best sellers and prices, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  doc_date: '2026-12-23'
+  category: Contactor
+- source_id: spec-price-book-amana-air-conditioners-2026-12
+  path: specs/price-book-amana-air-conditioners-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Amana air conditioners: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Amana
+  doc_date: '2026-12-23'
+  category: AirConditioner
+- source_id: spec-price-book-amana-furnaces-2026-12
+  path: specs/price-book-amana-furnaces-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Amana furnaces: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Amana
+  doc_date: '2026-12-23'
+  category: Furnace
+- source_id: spec-price-book-amana-heat-pumps-2026-12
+  path: specs/price-book-amana-heat-pumps-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Amana heat pumps: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Amana
+  doc_date: '2026-12-23'
+  category: HeatPump
+- source_id: spec-price-book-american-standard-air-conditioners-2026-12
+  path: specs/price-book-american-standard-air-conditioners-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'American Standard air conditioners: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: American Standard
+  doc_date: '2026-12-23'
+  category: AirConditioner
+- source_id: spec-price-book-american-standard-furnaces-2026-12
+  path: specs/price-book-american-standard-furnaces-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'American Standard furnaces: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: American Standard
+  doc_date: '2026-12-23'
+  category: Furnace
+- source_id: spec-price-book-american-standard-heat-pumps-2026-12
+  path: specs/price-book-american-standard-heat-pumps-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'American Standard heat pumps: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: American Standard
+  doc_date: '2026-12-23'
+  category: HeatPump
+- source_id: spec-price-book-bryant-air-conditioners-2026-12
+  path: specs/price-book-bryant-air-conditioners-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Bryant air conditioners: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Bryant
+  doc_date: '2026-12-23'
+  category: AirConditioner
+- source_id: spec-price-book-bryant-furnaces-2026-12
+  path: specs/price-book-bryant-furnaces-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Bryant furnaces: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Bryant
+  doc_date: '2026-12-23'
+  category: Furnace
+- source_id: spec-price-book-bryant-heat-pumps-2026-12
+  path: specs/price-book-bryant-heat-pumps-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Bryant heat pumps: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Bryant
+  doc_date: '2026-12-23'
+  category: HeatPump
+- source_id: spec-price-book-carrier-air-conditioners-2026-12
+  path: specs/price-book-carrier-air-conditioners-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Carrier air conditioners: price book, December 2026'
+  issuer: Distributor
   license: synthetic-internal
   manufacturer: Carrier
-  doc_date: '2025-01-15'
-  category: Condenser
-- source_id: spec-goodman-2024-furnace-ifc-boards
-  path: specs/goodman-2024-furnace-ifc-boards.csv
+  doc_date: '2026-12-23'
+  category: AirConditioner
+- source_id: spec-price-book-carrier-furnaces-2026-12
+  path: specs/price-book-carrier-furnaces-2026-12.csv
   type: csv
   bucket: specs
-  title: Goodman 2024 Furnace Ifc Boards
-  issuer: Goodman
+  title: 'Carrier furnaces: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Carrier
+  doc_date: '2026-12-23'
+  category: Furnace
+- source_id: spec-price-book-carrier-heat-pumps-2026-12
+  path: specs/price-book-carrier-heat-pumps-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Carrier heat pumps: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Carrier
+  doc_date: '2026-12-23'
+  category: HeatPump
+- source_id: spec-price-book-daikin-air-conditioners-2026-12
+  path: specs/price-book-daikin-air-conditioners-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Daikin air conditioners: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Daikin
+  doc_date: '2026-12-23'
+  category: AirConditioner
+- source_id: spec-price-book-daikin-furnaces-2026-12
+  path: specs/price-book-daikin-furnaces-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Daikin furnaces: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Daikin
+  doc_date: '2026-12-23'
+  category: Furnace
+- source_id: spec-price-book-daikin-heat-pumps-2026-12
+  path: specs/price-book-daikin-heat-pumps-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Daikin heat pumps: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Daikin
+  doc_date: '2026-12-23'
+  category: HeatPump
+- source_id: spec-price-book-goodman-air-conditioners-2026-12
+  path: specs/price-book-goodman-air-conditioners-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Goodman air conditioners: price book, December 2026'
+  issuer: Distributor
   license: synthetic-internal
   manufacturer: Goodman
-  doc_date: '2024-01-15'
-  category: ControlBoard
-- source_id: spec-johnstone-2025-q1-capacitors
-  path: specs/johnstone-2025-q1-capacitors.csv
+  doc_date: '2026-12-23'
+  category: AirConditioner
+- source_id: spec-price-book-goodman-furnaces-2026-12
+  path: specs/price-book-goodman-furnaces-2026-12.csv
   type: csv
   bucket: specs
-  title: Johnstone 2025 Q1 Capacitors
+  title: 'Goodman furnaces: price book, December 2026'
   issuer: Distributor
   license: synthetic-internal
-  doc_date: '2025-01-15'
-  category: Capacitor
-- source_id: spec-lennox-2025-condenser-pricebook-excerpt
-  path: specs/lennox-2025-condenser-pricebook-excerpt.csv
+  manufacturer: Goodman
+  doc_date: '2026-12-23'
+  category: Furnace
+- source_id: spec-price-book-goodman-heat-pumps-2026-12
+  path: specs/price-book-goodman-heat-pumps-2026-12.csv
   type: csv
   bucket: specs
-  title: Lennox 2025 Condenser Pricebook Excerpt
-  issuer: Lennox
+  title: 'Goodman heat pumps: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Goodman
+  doc_date: '2026-12-23'
+  category: HeatPump
+- source_id: spec-price-book-heil-air-conditioners-2026-12
+  path: specs/price-book-heil-air-conditioners-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Heil air conditioners: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Heil
+  doc_date: '2026-12-23'
+  category: AirConditioner
+- source_id: spec-price-book-heil-furnaces-2026-12
+  path: specs/price-book-heil-furnaces-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Heil furnaces: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Heil
+  doc_date: '2026-12-23'
+  category: Furnace
+- source_id: spec-price-book-heil-heat-pumps-2026-12
+  path: specs/price-book-heil-heat-pumps-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Heil heat pumps: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Heil
+  doc_date: '2026-12-23'
+  category: HeatPump
+- source_id: spec-price-book-lennox-air-conditioners-2026-12
+  path: specs/price-book-lennox-air-conditioners-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Lennox air conditioners: price book, December 2026'
+  issuer: Distributor
   license: synthetic-internal
   manufacturer: Lennox
-  doc_date: '2025-01-15'
-  category: Condenser
-- source_id: spec-re-michel-2025-q1-contactors
-  path: specs/re-michel-2025-q1-contactors.csv
+  doc_date: '2026-12-23'
+  category: AirConditioner
+- source_id: spec-price-book-lennox-furnaces-2026-12
+  path: specs/price-book-lennox-furnaces-2026-12.csv
   type: csv
   bucket: specs
-  title: Re Michel 2025 Q1 Contactors
+  title: 'Lennox furnaces: price book, December 2026'
   issuer: Distributor
   license: synthetic-internal
-  doc_date: '2025-01-15'
-  category: Contactor
-- source_id: spec-rheem-2025-r-454b-condensers
-  path: specs/rheem-2025-r-454b-condensers.csv
+  manufacturer: Lennox
+  doc_date: '2026-12-23'
+  category: Furnace
+- source_id: spec-price-book-lennox-heat-pumps-2026-12
+  path: specs/price-book-lennox-heat-pumps-2026-12.csv
   type: csv
   bucket: specs
-  title: Rheem 2025 R 454B Condensers
-  issuer: Rheem
+  title: 'Lennox heat pumps: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Lennox
+  doc_date: '2026-12-23'
+  category: HeatPump
+- source_id: spec-price-book-rheem-air-conditioners-2026-12
+  path: specs/price-book-rheem-air-conditioners-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Rheem air conditioners: price book, December 2026'
+  issuer: Distributor
   license: synthetic-internal
   manufacturer: Rheem
-  doc_date: '2025-01-15'
-  category: Condenser
-- source_id: spec-trane-2024-commercial-r-32
-  path: specs/trane-2024-commercial-r-32.csv
+  doc_date: '2026-12-23'
+  category: AirConditioner
+- source_id: spec-price-book-rheem-furnaces-2026-12
+  path: specs/price-book-rheem-furnaces-2026-12.csv
   type: csv
   bucket: specs
-  title: Trane 2024 Commercial R 32
-  issuer: Trane
+  title: 'Rheem furnaces: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Rheem
+  doc_date: '2026-12-23'
+  category: Furnace
+- source_id: spec-price-book-rheem-heat-pumps-2026-12
+  path: specs/price-book-rheem-heat-pumps-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Rheem heat pumps: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Rheem
+  doc_date: '2026-12-23'
+  category: HeatPump
+- source_id: spec-price-book-trane-air-conditioners-2026-12
+  path: specs/price-book-trane-air-conditioners-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Trane air conditioners: price book, December 2026'
+  issuer: Distributor
   license: synthetic-internal
   manufacturer: Trane
-  doc_date: '2024-01-15'
-  category: Condenser
-- source_id: ticket-contractor-notes-2024-q3
-  path: tickets/contractor-notes-2024-q3.jsonl
+  doc_date: '2026-12-23'
+  category: AirConditioner
+- source_id: spec-price-book-trane-furnaces-2026-12
+  path: specs/price-book-trane-furnaces-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Trane furnaces: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Trane
+  doc_date: '2026-12-23'
+  category: Furnace
+- source_id: spec-price-book-trane-heat-pumps-2026-12
+  path: specs/price-book-trane-heat-pumps-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'Trane heat pumps: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: Trane
+  doc_date: '2026-12-23'
+  category: HeatPump
+- source_id: spec-price-book-york-air-conditioners-2026-12
+  path: specs/price-book-york-air-conditioners-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'York air conditioners: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: York
+  doc_date: '2026-12-23'
+  category: AirConditioner
+- source_id: spec-price-book-york-furnaces-2026-12
+  path: specs/price-book-york-furnaces-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'York furnaces: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: York
+  doc_date: '2026-12-23'
+  category: Furnace
+- source_id: spec-price-book-york-heat-pumps-2026-12
+  path: specs/price-book-york-heat-pumps-2026-12.csv
+  type: csv
+  bucket: specs
+  title: 'York heat pumps: price book, December 2026'
+  issuer: Distributor
+  license: synthetic-internal
+  manufacturer: York
+  doc_date: '2026-12-23'
+  category: HeatPump
+- source_id: spec-refrigerant-price-history-2024-2026
+  path: specs/refrigerant-price-history-2024-2026.csv
+  type: csv
+  bucket: specs
+  title: Refrigerant list price per cylinder, 2024 to 2026
+  issuer: Distributor
+  license: synthetic-internal
+  doc_date: '2026-12-23'
+  category: Refrigerant
+- source_id: spec-refrigerant-price-sheet-2026-12
+  path: specs/refrigerant-price-sheet-2026-12.csv
+  type: csv
+  bucket: specs
+  title: Refrigerant price sheet, December 2026
+  issuer: Distributor
+  license: synthetic-internal
+  doc_date: '2026-12-23'
+  category: Refrigerant
+- source_id: ticket-counter-notes-2024-q1
+  path: tickets/counter-notes-2024-q1.jsonl
   type: ticket
   bucket: tickets
-  title: Contractor Notes 2024 Q3
+  title: Counter notes, 2024 Q1
   issuer: Internal
   license: synthetic-internal
-  doc_date: '2024-09-30'
-  record_count: 10
-- source_id: ticket-contractor-notes-2024-q4
-  path: tickets/contractor-notes-2024-q4.jsonl
+  doc_date: '2024-03-21'
+  record_count: 35
+- source_id: ticket-counter-notes-2024-q2
+  path: tickets/counter-notes-2024-q2.jsonl
   type: ticket
   bucket: tickets
-  title: Contractor Notes 2024 Q4
+  title: Counter notes, 2024 Q2
   issuer: Internal
   license: synthetic-internal
-  doc_date: '2024-12-31'
-  record_count: 10
-- source_id: ticket-counter-day-2025-q1
-  path: tickets/counter-day-2025-q1.jsonl
+  doc_date: '2024-06-18'
+  record_count: 39
+- source_id: ticket-counter-notes-2024-q3
+  path: tickets/counter-notes-2024-q3.jsonl
   type: ticket
   bucket: tickets
-  title: Counter Day 2025 Q1
+  title: Counter notes, 2024 Q3
   issuer: Internal
   license: synthetic-internal
-  doc_date: '2025-03-31'
-  record_count: 9
-- source_id: ticket-warranty-claims-2024
-  path: tickets/warranty-claims-2024.jsonl
+  doc_date: '2024-09-20'
+  record_count: 39
+- source_id: ticket-counter-notes-2024-q4
+  path: tickets/counter-notes-2024-q4.jsonl
   type: ticket
   bucket: tickets
-  title: Warranty Claims 2024
+  title: Counter notes, 2024 Q4
   issuer: Internal
   license: synthetic-internal
-  doc_date: '2024-12-20'
-  record_count: 9
+  doc_date: '2024-12-22'
+  record_count: 35
+- source_id: ticket-counter-notes-2025-q1
+  path: tickets/counter-notes-2025-q1.jsonl
+  type: ticket
+  bucket: tickets
+  title: Counter notes, 2025 Q1
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2025-03-23'
+  record_count: 35
+- source_id: ticket-counter-notes-2025-q2
+  path: tickets/counter-notes-2025-q2.jsonl
+  type: ticket
+  bucket: tickets
+  title: Counter notes, 2025 Q2
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2025-06-20'
+  record_count: 38
+- source_id: ticket-counter-notes-2025-q3
+  path: tickets/counter-notes-2025-q3.jsonl
+  type: ticket
+  bucket: tickets
+  title: Counter notes, 2025 Q3
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2025-09-21'
+  record_count: 34
+- source_id: ticket-counter-notes-2025-q4
+  path: tickets/counter-notes-2025-q4.jsonl
+  type: ticket
+  bucket: tickets
+  title: Counter notes, 2025 Q4
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2025-12-21'
+  record_count: 35
+- source_id: ticket-counter-notes-2026-q1
+  path: tickets/counter-notes-2026-q1.jsonl
+  type: ticket
+  bucket: tickets
+  title: Counter notes, 2026 Q1
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2026-03-23'
+  record_count: 38
+- source_id: ticket-counter-notes-2026-q2
+  path: tickets/counter-notes-2026-q2.jsonl
+  type: ticket
+  bucket: tickets
+  title: Counter notes, 2026 Q2
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2026-06-21'
+  record_count: 36
+- source_id: ticket-counter-notes-2026-q3
+  path: tickets/counter-notes-2026-q3.jsonl
+  type: ticket
+  bucket: tickets
+  title: Counter notes, 2026 Q3
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2026-09-21'
+  record_count: 37
+- source_id: ticket-counter-notes-2026-q4
+  path: tickets/counter-notes-2026-q4.jsonl
+  type: ticket
+  bucket: tickets
+  title: Counter notes, 2026 Q4
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2026-12-22'
+  record_count: 34
+- source_id: ticket-warranty-claims-2024-q1
+  path: tickets/warranty-claims-2024-q1.jsonl
+  type: ticket
+  bucket: tickets
+  title: Warranty claims, 2024 Q1
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2024-03-21'
+  record_count: 36
+- source_id: ticket-warranty-claims-2024-q2
+  path: tickets/warranty-claims-2024-q2.jsonl
+  type: ticket
+  bucket: tickets
+  title: Warranty claims, 2024 Q2
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2024-06-18'
+  record_count: 37
+- source_id: ticket-warranty-claims-2024-q3
+  path: tickets/warranty-claims-2024-q3.jsonl
+  type: ticket
+  bucket: tickets
+  title: Warranty claims, 2024 Q3
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2024-09-18'
+  record_count: 37
+- source_id: ticket-warranty-claims-2024-q4
+  path: tickets/warranty-claims-2024-q4.jsonl
+  type: ticket
+  bucket: tickets
+  title: Warranty claims, 2024 Q4
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2024-12-21'
+  record_count: 40
+- source_id: ticket-warranty-claims-2025-q1
+  path: tickets/warranty-claims-2025-q1.jsonl
+  type: ticket
+  bucket: tickets
+  title: Warranty claims, 2025 Q1
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2025-03-19'
+  record_count: 40
+- source_id: ticket-warranty-claims-2025-q2
+  path: tickets/warranty-claims-2025-q2.jsonl
+  type: ticket
+  bucket: tickets
+  title: Warranty claims, 2025 Q2
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2025-06-22'
+  record_count: 43
+- source_id: ticket-warranty-claims-2025-q3
+  path: tickets/warranty-claims-2025-q3.jsonl
+  type: ticket
+  bucket: tickets
+  title: Warranty claims, 2025 Q3
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2025-09-19'
+  record_count: 37
+- source_id: ticket-warranty-claims-2025-q4
+  path: tickets/warranty-claims-2025-q4.jsonl
+  type: ticket
+  bucket: tickets
+  title: Warranty claims, 2025 Q4
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2025-12-19'
+  record_count: 38
+- source_id: ticket-warranty-claims-2026-q1
+  path: tickets/warranty-claims-2026-q1.jsonl
+  type: ticket
+  bucket: tickets
+  title: Warranty claims, 2026 Q1
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2026-03-20'
+  record_count: 37
+- source_id: ticket-warranty-claims-2026-q2
+  path: tickets/warranty-claims-2026-q2.jsonl
+  type: ticket
+  bucket: tickets
+  title: Warranty claims, 2026 Q2
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2026-06-22'
+  record_count: 33
+- source_id: ticket-warranty-claims-2026-q3
+  path: tickets/warranty-claims-2026-q3.jsonl
+  type: ticket
+  bucket: tickets
+  title: Warranty claims, 2026 Q3
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2026-09-21'
+  record_count: 38
+- source_id: ticket-warranty-claims-2026-q4
+  path: tickets/warranty-claims-2026-q4.jsonl
+  type: ticket
+  bucket: tickets
+  title: Warranty claims, 2026 Q4
+  issuer: Internal
+  license: synthetic-internal
+  doc_date: '2026-12-18'
+  record_count: 41
 - source_id: anchor-epa-aim-act-final-rule
   path: bulletins/anchor-epa-aim-act-final-rule.pdf
   type: pdf
   bucket: bulletins
-  title: EPA AIM Act Technology Transitions Final Rule — Fact Sheet (2023)
+  title: EPA AIM Act Final Rule on HFC Phase-down
   issuer: EPA
   refrigerants:
   - R-410A
@@ -807,12 +3515,12 @@ sources:
   regulations:
   - AIM-Act
   license: reference-only
-  fetch: https://www.epa.gov/system/files/documents/2023-10/technology-transitions-final-rule-fact-sheet-2023.pdf
+  fetch: https://www.epa.gov/system/files/documents/2021-09/aim-act-final-rule.pdf
 - source_id: anchor-epa-snap-rule-23-summary
   path: bulletins/anchor-epa-snap-rule-23-summary.pdf
   type: pdf
   bucket: bulletins
-  title: EPA SNAP Rule 23 (Refrigerant Alternatives) — Fact Sheet
+  title: EPA SNAP Rule 23 (Refrigerant Alternatives)
   issuer: EPA
   refrigerants:
   - R-410A
@@ -821,12 +3529,12 @@ sources:
   regulations:
   - EPA-SNAP
   license: reference-only
-  fetch: https://www.epa.gov/sites/default/files/2021-04/documents/fact_sheet_snap_final_rule_23_final_4-23-21_508.pdf
+  fetch: https://www.epa.gov/snap/snap-final-rule-23
 - source_id: anchor-doe-residential-cac-rule
   path: bulletins/anchor-doe-residential-cac-rule.pdf
   type: pdf
   bucket: bulletins
-  title: "DOE Energy Conservation Standards \u2014 Residential Central AC (Federal Register, 2017)"
+  title: "DOE Energy Conservation Standards \u2014 Residential Central AC"
   issuer: DOE
   license: reference-only
-  fetch: https://www.govinfo.gov/content/pkg/FR-2017-01-06/pdf/2016-29992.pdf
+  fetch: https://www.energy.gov/eere/buildings/articles/residential-central-air-conditioners-and-heat-pumps

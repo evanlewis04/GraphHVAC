@@ -1,0 +1,18 @@
+part,description,list_price,tier_a,tier_b,tier_c
+25R410A,National R-410A Refrigerant 25 lb Cylinder,211.43,192.40,198.74,205.09
+100R410A,National R-410A Refrigerant 100 lb Cylinder,789.60,718.54,742.22,765.91
+20R454B,National R-454B Refrigerant 20 lb Cylinder,400.00,364.00,376.00,388.00
+100R454B,National R-454B Refrigerant 100 lb Cylinder,1769.63,1610.36,1663.45,1716.54
+25R454B,National R-454B Refrigerant 25 lb Cylinder,525.40,478.11,493.88,509.64
+20R32,National R-32 Refrigerant 20 lb Cylinder,214.29,195.00,201.43,207.86
+25R32,National R-32 Refrigerant 25 lb Cylinder,273.61,248.99,257.19,265.40
+30R22,National R-22 Refrigerant 30 lb Cylinder,871.43,793.00,819.14,845.29
+100R22,National R-22 Refrigerant 100 lb Cylinder,2794.09,2542.62,2626.44,2710.27
+30R134a,National R-134a Refrigerant 30 lb Cylinder,321.43,292.50,302.14,311.79
+100R134a,National R-134a Refrigerant 100 lb Cylinder,960.33,873.90,902.71,931.52
+24R404A,National R-404A Refrigerant 24 lb Cylinder,311.43,283.40,292.74,302.09
+100R404A,National R-404A Refrigerant 100 lb Cylinder,1183.18,1076.69,1112.19,1147.68
+25R407C,National R-407C Refrigerant 25 lb Cylinder,311.43,283.40,292.74,302.09
+25R448A,National R-448A Refrigerant 25 lb Cylinder,340.00,309.40,319.60,329.80
+25R449A,National R-449A Refrigerant 25 lb Cylinder,291.43,265.20,273.94,282.69
+10R1234yf,National R-1234yf Refrigerant 10 lb Cylinder,370.00,336.70,347.80,358.90

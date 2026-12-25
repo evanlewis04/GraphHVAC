@@ -4,18 +4,18 @@ entity_id: Goodman
 slug: goodman
 template_version: 2
 template_name: manufacturer.md.j2
-last_built: '2026-05-26T14:06:22+00:00'
+last_built: '2026-12-25T18:54:49+00:00'
 source_chunks:
-- bulletin-goodman-tsb-2024-003-inducer-motor-bearing:0000:24f0e85c6e
-- ticket-counter-day-2025-q1#TKT-2025-Q1-009:0000:b87f1db753
-- bulletin-goodman-tsb-2024-012-capacitor-batch-recall:0000:1feb570a29
-- bulletin-r-454b-overview:0000:5abf4e6fa7
-- bulletin-r-32-transition-overview:0000:29e90451bd
-- sop-r-410a-retrofit-customer-outreach:0000:2349bfb54c
-- bulletin-epa-aim-act-summary:0000:2219085edc
-- spec-goodman-2024-furnace-ifc-boards:0000:a5e051befa
-- sop-warranty-claim-escalation:0000:f84fc045a9
-- sop-tariff-response-playbook:0000:48e5f73ab0
+- bulletin-goodman-tsb-2025-012-package-unit-model-change:0000:be859db3f4
+- bulletin-goodman-tsb-2024-012-run-capacitor-tolerance:0000:9128b2264b
+- ticket-warranty-claims-2026-q4#WC-2026Q4-016:0000:ea8d06c0dc
+- ticket-warranty-claims-2025-q4#WC-2025Q4-019:0000:6b1a3cc5d1
+- bulletin-goodman-tsb-2026-010-inducer-motor-noise:0000:7310154fc9
+- bulletin-goodman-tsb-2025-011-a2l-mitigation-wiring:0000:cc68755407
+- ticket-warranty-claims-2024-q3#WC-2024Q3-036:0000:0ead5da832
+- ticket-warranty-claims-2024-q3#WC-2024Q3-013:0000:05389fdf8c
+- ticket-warranty-claims-2024-q4#WC-2024Q4-001:0000:449fd26d6e
+- bulletin-goodman-tsb-2026-011-line-set-reuse:0000:3684102070
 synthesizer: llm
 ---
 
@@ -23,29 +23,37 @@ synthesizer: llm
 
 ## Overview
 
-Goodman is a major U.S. residential and light-commercial HVAC equipment manufacturer, commonly stocked alongside [[manufacturers/amana]] (a sibling brand under the same parent structure). Goodman is owned by [[manufacturers/daikin]], which also influences its refrigerant transition strategy [bulletin-r-32-transition-overview:0000:29e90451bd]. The brand appears regularly in distributor order flows and tariff-monitoring watchlists alongside [[manufacturers/carrier]], [[manufacturers/trane]], [[manufacturers/lennox]], [[manufacturers/rheem]], and [[manufacturers/york]] as a top-tier OEM whose price-list changes outside normal Q1/Q3 cadence trigger the [[procedures/tariff-response-playbook]] [sop-tariff-response-playbook:0000:48e5f73ab0].
+Goodman is a mass-market HVAC equipment manufacturer operating under the [[manufacturers/daikin]] corporate umbrella, producing residential and light-commercial heating, cooling, and air-handling equipment sold primarily through wholesale distribution. Field evidence in this vault spans gas furnaces, split-system condensers, evaporator coils, package units, and air handlers across multiple warehouses (WH-DAL, WH-RAL, WH-SAT, WH-PHX), indicating broad geographic distribution coverage [ticket-warranty-claims-2026-q4#WC-2026Q4-016:0000:ea8d06c0dc][ticket-warranty-claims-2024-q3#WC-2024Q3-036:0000:0ead5da832][ticket-warranty-claims-2024-q4#WC-2024Q4-001:0000:449fd26d6e].
 
-Goodman equipment covered in this vault spans gas furnaces, air conditioners, and heat pumps. Active technical service bulletins (TSBs) in 2024 address inducer motor bearing failures and a capacitor batch recall, indicating a mid-volume service parts demand profile at the counter [bulletin-goodman-tsb-2024-003-inducer-motor-bearing:0000:24f0e85c6e][bulletin-goodman-tsb-2024-012-capacitor-batch-recall:0000:1feb570a29].
+Warranty claims consistently require the installing contractor to supply an install date and startup sheet before processing [ticket-warranty-claims-2025-q4#WC-2025Q4-019:0000:6b1a3cc5d1][ticket-warranty-claims-2024-q3#WC-2024Q3-013:0000:05389fdf8c]. Setup and commissioning labor is explicitly excluded from parts warranty coverage [bulletin-goodman-tsb-2025-011-a2l-mitigation-wiring:0000:cc68755407][bulletin-goodman-tsb-2026-011-line-set-reuse:0000:3684102070].
 
 ---
 
 ## Product Categories
 
-**Gas Furnaces** — Goodman's 2024 furnace lineup covers GMV, GME, and GMS model series. IFC (integrated furnace control) boards are stocked across 25+ model-fit SKUs, with list prices ranging from approximately $158 to $286 and tier-2 pricing varying by model [spec-goodman-2024-furnace-ifc-boards:0000:a5e051befa].
+### Gas Furnaces
+Goodman offers 80% AFUE (GR9S family) and 96% AFUE (GM9C/GM9S families) gas furnaces. Known field failure modes include inducer motor bearing wear causing cold-weather slow starts and pressure-switch faults (2- and 3-flash codes), addressed by replacing assembly 0131M74153S with a new gasket [bulletin-goodman-tsb-2026-010-inducer-motor-noise:0000:7310154fc9]. Control board failures (PCBBF132S, PCBBF663S) with 1-flash lockout codes are also active warranty drivers [ticket-warranty-claims-2026-q4#WC-2026Q4-016:0000:ea8d06c0dc][ticket-warranty-claims-2025-q4#WC-2025Q4-019:0000:6b1a3cc5d1].
 
-**Air Conditioners / Heat Pumps** — Field tickets reference equipment models such as GOO769 and GOO823, indicating active installed base in the field requiring refrigerant and component support [ticket-counter-day-2025-q1#TKT-2025-Q1-009:0000:b87f1db753][bulletin-goodman-tsb-2024-003-inducer-motor-bearing:0000:24f0e85c6e].
+### Split-System Condensers
+Current condenser lineup includes both legacy [[refrigerants/r-410a]] models (GSXN3N family, 13.4 SEER2) and active [[refrigerants/r-32]] models (GLXS3BN and GLXS4BA families, 13.4–14.3 SEER2) [bulletin-goodman-tsb-2024-012-run-capacitor-tolerance:0000:9128b2264b][bulletin-goodman-tsb-2026-011-line-set-reuse:0000:3684102070]. Run capacitor B3306923S is the OEM replacement for these families; replace when reading is >6% below rated value or case is swollen [bulletin-goodman-tsb-2024-012-run-capacitor-tolerance:0000:9128b2264b].
 
-**Service Parts** — Two notable 2024 service actions:
+### Evaporator Coils and Air Handlers
+Cased coils (CAPTA, CHPTA families) now ship with leak sensors for [[refrigerants/r-32]] service and require an A2L mitigation board (PCBBF091S) wired between the thermostat and furnace control [bulletin-goodman-tsb-2025-011-a2l-mitigation-wiring:0000:cc68755407]. Air handler AMST series warranty tickets include drain pan cracking as a documented failure mode [ticket-warranty-claims-2024-q3#WC-2024Q3-036:0000:0ead5da832]. Evaporator coil leaks at return bends (CAPTA series) are a recurring warranty issue [ticket-warranty-claims-2024-q3#WC-2024Q3-013:0000:05389fdf8c].
 
-- **Inducer motor (GO-62231):** Sealed-bearing replacement for bearing wear on model GOO823, covered under standard 5-year parts warranty. Environmental filtration is contractor responsibility [bulletin-goodman-tsb-2024-003-inducer-motor-bearing:0000:24f0e85c6e].
-- **Dual-run capacitor (batch GO-67105):** Voluntary replacement program for 35 MFD / 440V units measuring 8–12% under rated capacitance, causing compressor hard-start and short-cycling. Full credit within 90 days; standard 1-year warranty on replacements [bulletin-goodman-tsb-2024-012-capacitor-batch-recall:0000:1feb570a29].
+### Package Units
+Residential package units (GPCH, GPGM, GPHH families) have transitioned from [[refrigerants/r-410a]] to [[refrigerants/r-32]]. The model number digit changes from 4 to 3 to indicate refrigerant type; footprint, duct openings, curbs, and pads are unchanged between generations. Units ship factory-charged with integrated leak sensor and mitigation control — no additional board is required [bulletin-goodman-tsb-2025-012-package-unit-model-change:0000:be859db3f4].
 
 ---
 
 ## Regulatory Posture
 
-Goodman's refrigerant transition path diverges from [[manufacturers/carrier]], [[manufacturers/trane]], and [[manufacturers/lennox]], which have standardized on [[refrigerants/r-454b]]. Goodman/[[manufacturers/amana]] is primarily adopting [[refrigerants/r-32]] for residential lines, with some [[refrigerants/r-454b]] SKUs appearing in the commercial lineup [bulletin-r-32-transition-overview:0000:29e90451bd][bulletin-r-454b-overview:0000:5abf4e6fa7]. This aligns with parent [[manufacturers/daikin]]'s long-standing global commitment to R-32 [bulletin-r-32-transition-overview:0000:29e90451bd].
+Goodman is actively executing the transition away from [[refrigerants/r-410a]] (GWP ~2,088) to [[refrigerants/r-32]] (A2L, lower-GWP) across its split-system condenser, evaporator coil, and package unit product lines, consistent with [[regulations/aim-act]] phasedown obligations [bulletin-goodman-tsb-2025-012-package-unit-model-change:0000:be859db3f4][bulletin-goodman-tsb-2026-011-line-set-reuse:0000:3684102070][bulletin-goodman-tsb-2025-011-a2l-mitigation-wiring:0000:cc68755407].
 
-Both paths satisfy the [[regulations/aim-act]] Technology Transitions Rule mandate restricting new residential and light-commercial equipment to refrigerants with GWP < 700 starting January 1, 2025 — [[refrigerants/r-410a]] (GWP ~2088) does not qualify, while R-32 (GWP ~675) and [[refrigerants/r-454b]] (GWP ~466) both clear the threshold [bulletin-epa-aim-act-summary:0000:2219085edc].
+Key compliance implementation details:
 
-Distributor implication: counter staff must verify per-model refrigerant type on Goodman equipment orders. R-32 and [[refrigerants/r-410a]] **cannot** be mixed in the same system; bulk inventory must be strictly segregated [bulletin-r-32-transition-overview:0000:29e90451bd]. Field inquiries for [[refrigerants/r-454b]] cylinders have also been logged against Goodman commercial equipment (model GOO769), so dual-refrigerant stocking is required [ticket-counter-day-2025-q1#TKT-2025-Q1-009:0000:b87f1db753].
+- **A2L tooling mandate:** Technicians must use A2L-rated recovery and leak detection equipment before opening any R-32 refrigerant circuit [bulletin-goodman-tsb-2025-012-package-unit-model-change:0000:be859db3f4].
+- **Mitigation controls:** R-32 coils ship with integrated leak sensors; the A2L mitigation board must be correctly wired to stop the compressor and start the indoor blower on a detected leak. A test button verification is required at commissioning [bulletin-goodman-tsb-2025-011-a2l-mitigation-wiring:0000:cc68755407].
+- **Line-set reuse rules:** Existing copper line sets are acceptable for R-32 retrofits only when sized correctly, clean (triple-flushed, no burnout history), pressure-tested to 500 microns, and fitted with A2L-listed fittings at any in-wall joints. A new filter drier is mandatory on every changeout [bulletin-goodman-tsb-2026-011-line-set-reuse:0000:3684102070].
+- **Model numbering:** The refrigerant-type digit in model numbers (4 = R-410A, 3 = R-32) provides a quick field identifier for compliance and parts sourcing purposes [bulletin-goodman-tsb-2025-012-package-unit-model-change:0000:be859db3f4].
+
+Setup and A2L commissioning tasks are explicitly excluded from warranty reimbursement, placing compliance labor cost on the installing contractor [bulletin-goodman-tsb-2025-011-a2l-mitigation-wiring:0000:cc68755407][bulletin-goodman-tsb-2025-012-package-unit-model-change:0000:be859db3f4].

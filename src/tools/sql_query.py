@@ -25,10 +25,12 @@ def _connect() -> duckdb.DuckDBPyConnection:
         )
     # read_only only protects the database itself. Without these, a query can
     # still read and write any file the server can.
+    # The memory limit makes a huge query fail on its own instead of taking down
+    # the 1 GB demo server.
     return duckdb.connect(
         str(settings.duckdb_path),
         read_only=True,
-        config={"enable_external_access": False, "lock_configuration": True},
+        config={"enable_external_access": False, "lock_configuration": True, "memory_limit": "400MB"},
     )
 
 

@@ -1,0 +1,8 @@
+source_id: spec-refrigerant-price-sheet-2026-12
+type: csv
+bucket: specs
+title: Refrigerant price sheet, December 2026
+issuer: Distributor
+category: Refrigerant
+doc_date: '2026-12-23'
+license: synthetic-internal

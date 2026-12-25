@@ -1,0 +1,9 @@
+source_id: spec-price-book-american-standard-heat-pumps-2026-12
+type: csv
+bucket: specs
+title: 'American Standard heat pumps: price book, December 2026'
+issuer: Distributor
+manufacturer: American Standard
+category: HeatPump
+doc_date: '2026-12-23'
+license: synthetic-internal

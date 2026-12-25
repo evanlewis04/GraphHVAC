@@ -4,27 +4,26 @@ type: markdown
 bucket: sops
 title: Price book update procedure
 issuer: Internal Ops
-doc_date: 2024-10-05
+doc_date: 2025-05-21
 license: synthetic-internal
 ---
 
 # Price book update procedure
 
-Owner: Operations. Internal SOP.
+Owner: Pricing. Internal SOP. Last reviewed 2025-05-21.
 
-## Section 1
+## Cadence
 
-Quarterly price book refresh is the primary cadence. Off-cycle updates triggered by supplier price changes follow the tariff playbook (see sops/tariff-response-playbook).
+The price book is refreshed every quarter. Supplier changes between refreshes follow [[sops/tariff-response-playbook]].
 
-## Section 2
+## Steps
 
-Mechanics: pull updated supplier costs into the staging table, apply category margin policy, generate the proposed price book, review with sales and pricing committee, publish to the ERP and the counter terminals.
+Load the new supplier costs into staging, apply the margin policy for each category, produce the proposed price book, review it with sales and the pricing committee, then publish it to the ERP and the counter terminals.
 
-## Section 3
+## Audit
 
-Audit: every off-cycle update is logged with the supplier bulletin source, the SKUs affected, and the date of effect.
+Every update between refreshes is logged with the supplier letter it came from, the SKUs affected and the effective date.
 
-## Section 4
+## Telling customers
 
-Customer comms: top-25 customers by 24-mo revenue receive direct rep contact; remainder receive the bulletin email.
-
+The top 25 customers by 24-month revenue hear from their rep directly. Everyone else gets the bulletin email.

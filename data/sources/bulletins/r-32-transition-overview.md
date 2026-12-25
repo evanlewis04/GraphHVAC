@@ -37,9 +37,10 @@ charges.
 As of 2024-Q4, U.S. OEMs are split between R-32 and R-454B for
 residential models:
 
-- **R-32 adopters:** Daikin (long-standing), Mitsubishi, parts of the
-  Goodman/Amana lineup.
-- **R-454B adopters:** Carrier, Trane, Lennox, parts of Rheem and York.
+- **R-32 adopters:** Daikin (long-standing), parts of the Goodman/Amana
+  lineup.
+- **R-454B adopters:** Carrier, Trane, Lennox, Mitsubishi, parts of Rheem
+  and York.
 
 Distributor implications: stocking two replacement refrigerants in
 parallel through the transition. Verify per-line OEM choice on every

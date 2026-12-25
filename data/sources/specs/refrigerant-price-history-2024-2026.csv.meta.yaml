@@ -1,0 +1,8 @@
+source_id: spec-refrigerant-price-history-2024-2026
+type: csv
+bucket: specs
+title: Refrigerant list price per cylinder, 2024 to 2026
+issuer: Distributor
+category: Refrigerant
+doc_date: '2026-12-23'
+license: synthetic-internal

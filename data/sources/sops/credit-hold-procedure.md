@@ -4,27 +4,26 @@ type: markdown
 bucket: sops
 title: Credit hold procedure
 issuer: Internal Ops
-doc_date: 2023-09-29
+doc_date: 2024-05-14
 license: synthetic-internal
 ---
 
 # Credit hold procedure
 
-Owner: Operations. Internal SOP.
+Owner: Credit. Internal SOP. Last reviewed 2024-05-14.
 
-## Section 1
+## Triggers
 
-Customer accounts move to credit hold when (a) any invoice ages > 60 days, (b) total AR exceeds approved credit limit, or (c) NSF/check-return event within 12 months.
+An account moves to credit hold when any invoice is more than 60 days old, when the balance passes the approved credit limit, or after a returned payment within the last 12 months.
 
-## Section 2
+## What a hold does
 
-Credit hold blocks new orders at the counter and through online ordering.
+New orders are blocked at the counter and online. The customer can still buy with a card or cash.
 
-## Section 3
+## Notice and release
 
-Sales rep is notified the same day. Customer must clear the trigger to come off hold; VP Sales can grant a 7-day grace window for top-50 customers (24-mo revenue rank).
+The account rep is told the same day. The customer must clear the trigger to come off hold. The VP Sales can grant a seven-day grace period to a top-50 customer by 24-month revenue.
 
-## Section 4
+## Repeat holds
 
-Recurring offenders (3 holds in 12 months) require a deposit at order placement.
-
+Three holds in 12 months means a deposit is needed with each order.

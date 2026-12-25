@@ -4,18 +4,18 @@ entity_id: Trane
 slug: trane
 template_version: 2
 template_name: manufacturer.md.j2
-last_built: '2026-05-26T14:07:47+00:00'
+last_built: '2026-12-25T18:55:23+00:00'
 source_chunks:
-- email-trane-supply-2024-07-02-product-discontinuation-008:0000:fa3faaecba
-- ticket-contractor-notes-2024-q3#TKT-2024-Q3-010:0000:693f5461f3
-- sop-supplier-consolidation-post-mna:0000:014bd6862b
-- ticket-warranty-claims-2024#TKT-MS-2024-002:0000:316c595b2e
+- bulletin-trane-tsb-2026-010-line-set-reuse:0000:a1f046f5d3
+- bulletin-trane-tsb-2024-010-txv-sticking:0000:b77e2fe7fc
+- bulletin-trane-tsb-2025-011-run-capacitor-tolerance:0000:c7f8f47116
+- bulletin-trane-tsb-2025-010-a2l-sensor-setup:0000:733c43a6df
+- ticket-warranty-claims-2024-q1#WC-2024Q1-013:0000:bae4d627f3
+- ticket-warranty-claims-2024-q3#WC-2024Q3-001:0000:b603eff68e
 - bulletin-trane-tsb-2024-002-r-32-launch:0000:d16e4c2761
-- email-trane-supply-2024-04-22-price-increase-005:0000:527a7ef590
-- sop-r-410a-retrofit-customer-outreach:0000:2349bfb54c
-- bulletin-r-32-transition-overview:0000:29e90451bd
-- ticket-warranty-claims-2024#TKT-MS-2024-007:0000:f3482ff171
-- bulletin-r-454b-overview:0000:5abf4e6fa7
+- ticket-warranty-claims-2026-q2#WC-2026Q2-026:0000:58750e46e0
+- ticket-warranty-claims-2025-q3#WC-2025Q3-019:0000:afbf3d1813
+- ticket-warranty-claims-2025-q4#WC-2025Q4-026:0000:b5a1fbe58a
 synthesizer: llm
 ---
 
@@ -23,25 +23,35 @@ synthesizer: llm
 
 ## Overview
 
-Trane is a major U.S. HVAC OEM whose products appear across residential and commercial segments. The company distributes parts and equipment through its Trane Supply channel, which maintains active volume-tier and rebate programs relevant to distributors post-acquisition [sop-supplier-consolidation-post-mna:0000:014bd6862b]. Trane Supply has been an active correspondent on pricing and product lifecycle notices, including an 8% list price adjustment on its ControlBoard line effective 2024-05-10, attributed to raw material cost pressure on copper and aluminum [email-trane-supply-2024-04-22-price-increase-005:0000:527a7ef590].
+Trane is a major North American HVAC equipment manufacturer producing residential and commercial heating, cooling, and refrigeration systems. Active service bulletins and warranty claims in this distributor's corpus span split-system condensers, air handlers, rooftop units, and gas furnaces, confirming Trane as a high-volume line across multiple warehouses (WH-CHI, WH-CHA, WH-DAL) [ticket-warranty-claims-2024-q1#WC-2024Q1-013:0000:bae4d627f3][ticket-warranty-claims-2024-q3#WC-2024Q3-001:0000:b603eff68e][ticket-warranty-claims-2026-q2#WC-2026Q2-026:0000:58750e46e0]. Trane is a close sibling brand to [[manufacturers/american-standard]], and competes directly with [[manufacturers/carrier]], [[manufacturers/lennox]], [[manufacturers/york]], and [[manufacturers/daikin]] in the premium equipment tier.
 
-For distributor procurement context, Trane Supply is grouped alongside [[manufacturers/carrier]], [[manufacturers/lennox]], and others as a major supplier where consolidated post-M&A volume should be leveraged for best-tier pricing [sop-supplier-consolidation-post-mna:0000:014bd6862b].
+---
 
 ## Product Categories
 
-Trane's catalog as seen through distributor interactions spans:
+**Residential Split-System Condensers (AC & Heat Pump)**
+The core volume line. The 4TTR4 family runs on [[refrigerants/r-410a]] and covers 1.5–5 ton in 14.3 SEER2 configurations [bulletin-trane-tsb-2024-010-txv-sticking:0000:b77e2fe7fc]. The 5TTR4 and 5TTR5 families are the equivalent A2L platforms charged with [[refrigerants/r-454b]], covering 2–4 ton at 14.3–15.2 SEER2 [bulletin-trane-tsb-2026-010-line-set-reuse:0000:a1f046f5d3][bulletin-trane-tsb-2025-011-run-capacitor-tolerance:0000:c7f8f47116].
 
-- **Residential heat pumps** — the 4TWR series is the primary platform. The 4TWR7 series runs on [[refrigerants/r-410a]] and was in end-of-life inventory burn-down as of 2024-Q4. The 4TWR8 series is the successor, built on [[refrigerants/r-454b]], with production starting 2024-Q3 for 2025 model year [bulletin-trane-tsb-2024-002-r-32-launch:0000:d16e4c2761].
-- **Control boards** — the ControlBoard line is a tracked SKU category subject to its own pricing cycles [email-trane-supply-2024-04-22-price-increase-005:0000:527a7ef590].
-- **RHE-series components** — the RHE283 series reached end-of-production 2024-08-23; replacement model RHE689 is in standard production. No new POs against RHE283 were accepted after 2024-08-09 [email-trane-supply-2024-07-02-product-discontinuation-008:0000:fa3faaecba].
-- **TRA-series equipment models** — service tickets reference models TRA414, TRA780, and TRA462 across Atlanta and Charlotte warehouses, with fault code E21 appearing on multiple warranty claims [ticket-warranty-claims-2024#TKT-MS-2024-002:0000:316c595b2e][ticket-warranty-claims-2024#TKT-MS-2024-007:0000:f3482ff171][ticket-contractor-notes-2024-q3#TKT-2024-Q3-010:0000:693f5461f3].
+**Residential Heat Pumps (4TWR platform)**
+The 4TWR7 series uses [[refrigerants/r-410a]] and was run out through 2024-Q4 inventory burn-down. The 4TWR8 series, launching production in 2024-Q3 for the 2025 model year, is Trane's first residential heat-pump line built on [[refrigerants/r-454b]] [bulletin-trane-tsb-2024-002-r-32-launch:0000:d16e4c2761]. The 5TWR4 family (R-454B) is also in active field service [ticket-warranty-claims-2025-q3#WC-2025Q3-019:0000:afbf3d1813].
 
-Refrigerant charge specifications differ between the 4TWR7 and 4TWR8 platforms — for example, the 3-ton 4TWR7 carries 7 lb 0 oz of R-410A versus 7 lb 4 oz of [[refrigerants/r-454b]] in the 4TWR8 [bulletin-trane-tsb-2024-002-r-32-launch:0000:d16e4c2761]. The 4TWR8 cannot be retrofitted from R-410A; full system replacement (condenser, evaporator, line set flush, new TXV) is required [bulletin-trane-tsb-2024-002-r-32-launch:0000:d16e4c2761].
+**Air Handlers**
+The TEM4 family (e.g., TEM4B0C60M31SA) is represented in warranty claims for drain pan failures [ticket-warranty-claims-2024-q3#WC-2024Q3-001:0000:b603eff68e].
+
+**Commercial Rooftop Units (TSK / YSK)**
+The TSK and YSK platforms cover 3–15+ ton cooling and gas/electric configurations in both 208/230-3 and 460-3 voltages. Current production units in this range are charged with [[refrigerants/r-454b]] and include integrated A2L leak mitigation boards [bulletin-trane-tsb-2025-010-a2l-sensor-setup:0000:733c43a6df].
+
+**Gas Furnaces**
+The S8X1B and S9X1B series (80% and 90%+ AFUE, respectively) appear in control board and blower wheel warranty claims [ticket-warranty-claims-2024-q1#WC-2024Q1-013:0000:bae4d627f3][ticket-warranty-claims-2025-q4#WC-2025Q4-026:0000:b5a1fbe58a].
+
+---
 
 ## Regulatory Posture
 
-Trane is firmly in the [[refrigerants/r-454b]] camp for its 2025+ residential lines, alongside [[manufacturers/carrier]], [[manufacturers/lennox]], and [[manufacturers/bryant]] [bulletin-r-454b-overview:0000:5abf4e6fa7]. This positions Trane's product roadmap as a direct response to the [[regulations/aim-act]] phase-down of high-GWP refrigerants, with [[refrigerants/r-410a]] equipment being wound down in favor of A2L-rated platforms [bulletin-trane-tsb-2024-002-r-32-launch:0000:d16e4c2761][bulletin-r-32-transition-overview:0000:29e90451bd].
+Trane is in active transition away from [[refrigerants/r-410a]] toward [[refrigerants/r-454b]] across both residential and commercial product lines, consistent with [[regulations/aim-act]] GWP reduction requirements [bulletin-trane-tsb-2024-002-r-32-launch:0000:d16e4c2761]. New split-system condensers and rooftop units are already shipping on R-454B, and the 4TWR8 heat-pump platform is specifically cited as the first residential line built on that refrigerant [bulletin-trane-tsb-2024-002-r-32-launch:0000:d16e4c2761].
 
-The 4TWR8 launch bulletin mandates A2L-compliant tooling for service: A2L-rated leak detectors (per UL 60335-2-40 §GG.6.2.4), A2L-rated digital manifold gauge sets, A2L-rated recovery machines with R-454B blend-preservation rating, and liquid-line charging hoses — vapor-charging from a virgin cylinder will fractionate the blend [bulletin-trane-tsb-2024-002-r-32-launch:0000:d16e4c2761]. These requirements flow directly to contractor training and distributor tool stocking obligations under the transition.
+The A2L transition carries mandatory tooling and field-practice requirements. Contractors servicing R-454B equipment must carry A2L-rated leak detectors (per UL 60335-2-40 §GG.6.2.4), A2L-rated digital manifold gauge sets, A2L-rated recovery machines with blend-preservation rating, and a liquid-line charging hose — vapor-charging from a virgin cylinder is explicitly prohibited to prevent blend fractionation [bulletin-trane-tsb-2024-002-r-32-launch:0000:d16e4c2761].
 
-Distributor outreach on R-410A exposure should flag Trane's 4TWR8 as the replacement quote option for contractors with 4TWR7 installed base, given that retrofit is not a supported path [bulletin-trane-tsb-2024-002-r-32-launch:0000:d16e4c2761][sop-r-410a-retrofit-customer-outreach:0000:2349bfb54c].
+Trane does not support refrigerant retrofits between platforms: an R-410A 4TWR7 cannot be converted to R-454B; full system replacement (condenser, evaporator, line set flush, new TXV) is required [bulletin-trane-tsb-2024-002-r-32-launch:0000:d16e4c2761]. Line-set reuse on new A2L installs is permitted only after size verification, nitrogen pressure testing, and triple-flushing; prior burnout requires full line-set replacement [bulletin-trane-tsb-2026-010-line-set-reuse:0000:a1f046f5d3]. Joints inside walls must use brazing or A2L-listed fittings, and a new filter drier is required on every changeout — neither labor nor parts for these setup steps are covered under warranty [bulletin-trane-tsb-2026-010-line-set-reuse:0000:a1f046f5d3].
+
+For commercial R-454B rooftop units, the A2L mitigation board must be re-initialized to the correct refrigerant type after any control board replacement; failure to do so causes false leak-sensor faults [bulletin-trane-tsb-2025-010-a2l-sensor-setup:0000:733c43a6df]. This setup step is likewise excluded from warranty coverage [bulletin-trane-tsb-2025-010-a2l-sensor-setup:0000:733c43a6df].

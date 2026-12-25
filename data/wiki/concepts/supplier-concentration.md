@@ -14,38 +14,56 @@ operating team can see where second-source effort would pay off.
 
 | Supplier | Name | Category | SKUs | Revenue |
 |---|---|---|---|---|
-| [[suppliers/SUP-005]] | Johnstone Supply | Motor | 238 | $4,571,226 |
-| [[suppliers/SUP-001]] | Global Industries | Motor | 240 | $4,118,341 |
-| [[suppliers/SUP-002]] | MARS (Master) | Motor | 236 | $3,926,994 |
-| [[suppliers/SUP-001]] | Global Industries | Thermostat | 369 | $2,782,252 |
-| [[suppliers/SUP-002]] | MARS (Master) | Thermostat | 345 | $2,615,131 |
-| [[suppliers/SUP-018]] | Hills Distribution | Capacitor | 95 | $1,727,086 |
-| [[suppliers/SUP-001]] | Global Industries | Capacitor | 88 | $1,714,646 |
-| [[suppliers/SUP-014]] | Coastal HVAC Supply | Capacitor | 91 | $1,608,324 |
-| [[suppliers/SUP-010]] | Lennox PartsPlus | Capacitor | 92 | $1,594,995 |
-| [[suppliers/SUP-016]] | Pacific Coast Parts | Refrigerant | 262 | $1,588,717 |
-| [[suppliers/SUP-019]] | Team Air Distributing | Capacitor | 83 | $1,571,080 |
-| [[suppliers/SUP-002]] | MARS (Master) | Capacitor | 95 | $1,488,972 |
-| [[suppliers/SUP-003]] | RE Michel | Capacitor | 78 | $1,455,201 |
-| [[suppliers/SUP-017]] | Shearer Supply | Capacitor | 92 | $1,364,916 |
-| [[suppliers/SUP-001]] | Global Industries | Refrigerant | 221 | $1,328,023 |
-| [[suppliers/SUP-002]] | MARS (Master) | Refrigerant | 231 | $1,304,079 |
-| [[suppliers/SUP-002]] | MARS (Master) | Coil | 195 | $1,189,579 |
-| [[suppliers/SUP-011]] | Refrigeration Sales Corp | ControlBoard | 117 | $1,180,040 |
-| [[suppliers/SUP-015]] | Northern HVAC Wholesale | Coil | 178 | $1,119,294 |
-| [[suppliers/SUP-004]] | ABCO Distribution | ControlBoard | 113 | $1,106,728 |
-| [[suppliers/SUP-002]] | MARS (Master) | ControlBoard | 126 | $1,097,892 |
-| [[suppliers/SUP-009]] | Trane Supply | ControlBoard | 123 | $1,096,779 |
-| [[suppliers/SUP-001]] | Global Industries | ControlBoard | 120 | $1,091,574 |
-| [[suppliers/SUP-012]] | Gemaire Distributors | ControlBoard | 115 | $981,245 |
-| [[suppliers/SUP-013]] | Baker Distributing | Coil | 179 | $966,418 |
-| [[suppliers/SUP-002]] | MARS (Master) | Contactor | 143 | $893,018 |
-| [[suppliers/SUP-001]] | Global Industries | Coil | 162 | $855,154 |
-| [[suppliers/SUP-001]] | Global Industries | Contactor | 134 | $739,540 |
-| [[suppliers/SUP-008]] | Carrier Enterprise | Contactor | 117 | $725,370 |
-| [[suppliers/SUP-007]] | Munch's Supply | Contactor | 125 | $716,749 |
-| [[suppliers/SUP-006]] | Goodin Company | Contactor | 104 | $618,690 |
-| [[suppliers/SUP-020]] | Everflow Supplies | Contactor | 91 | $510,362 |
+| [[suppliers/SUP-045]] | National Refrigerants | Refrigerant | 17 | $23,376,627 |
+| [[suppliers/SUP-008]] | Carrier Enterprise | AirConditioner | 84 | $18,902,767 |
+| [[suppliers/SUP-021]] | Goodman Distribution | AirConditioner | 91 | $17,685,964 |
+| [[suppliers/SUP-008]] | Carrier Enterprise | HeatPump | 56 | $17,017,005 |
+| [[suppliers/SUP-021]] | Goodman Distribution | HeatPump | 63 | $15,565,575 |
+| [[suppliers/SUP-021]] | Goodman Distribution | PackageUnit | 124 | $14,580,666 |
+| [[suppliers/SUP-009]] | Trane Supply | PackageUnit | 100 | $12,487,436 |
+| [[suppliers/SUP-022]] | Mitsubishi Electric Trane HVAC | MiniSplit | 24 | $11,881,568 |
+| [[suppliers/SUP-009]] | Trane Supply | AirConditioner | 49 | $11,532,381 |
+| [[suppliers/SUP-009]] | Trane Supply | HeatPump | 42 | $10,966,727 |
+| [[suppliers/SUP-012]] | Gemaire Distributors | HeatPump | 21 | $10,193,342 |
+| [[suppliers/SUP-012]] | Gemaire Distributors | AirConditioner | 28 | $10,031,061 |
+| [[suppliers/SUP-008]] | Carrier Enterprise | PackageUnit | 106 | $9,933,780 |
+| [[suppliers/SUP-008]] | Carrier Enterprise | Furnace | 49 | $9,162,213 |
+| [[suppliers/SUP-021]] | Goodman Distribution | Furnace | 49 | $9,105,904 |
+| [[suppliers/SUP-010]] | Lennox PartsPlus | AirConditioner | 35 | $8,983,533 |
+| [[suppliers/SUP-010]] | Lennox PartsPlus | HeatPump | 21 | $8,575,814 |
+| [[suppliers/SUP-021]] | Goodman Distribution | AirHandler | 56 | $8,472,423 |
+| [[suppliers/SUP-008]] | Carrier Enterprise | AirHandler | 42 | $7,899,086 |
+| [[suppliers/SUP-010]] | Lennox PartsPlus | PackageUnit | 44 | $6,972,703 |
+| [[suppliers/SUP-018]] | Hills Distribution | AirConditioner | 21 | $6,325,551 |
+| [[suppliers/SUP-046]] | Honeywell Refrigerants | Refrigerant | 17 | $6,082,054 |
+| [[suppliers/SUP-050]] | Mueller Streamline | Copper | 178 | $5,937,710 |
+| [[suppliers/SUP-008]] | Carrier Enterprise | Coil | 210 | $5,899,370 |
+| [[suppliers/SUP-011]] | Refrigeration Sales Corp | Compressor | 135 | $5,662,033 |
+| [[suppliers/SUP-021]] | Goodman Distribution | Coil | 210 | $5,642,210 |
+| [[suppliers/SUP-006]] | Goodin Company | Copper | 85 | $5,492,601 |
+| [[suppliers/SUP-018]] | Hills Distribution | HeatPump | 14 | $5,320,625 |
+| [[suppliers/SUP-073]] | DiversiTech | Copper | 86 | $5,200,629 |
+| [[suppliers/SUP-009]] | Trane Supply | Furnace | 35 | $4,959,929 |
+| [[suppliers/SUP-009]] | Trane Supply | AirHandler | 28 | $4,877,560 |
+| [[suppliers/SUP-011]] | Refrigeration Sales Corp | Refrigeration | 75 | $4,487,544 |
+| [[suppliers/SUP-012]] | Gemaire Distributors | AirHandler | 14 | $4,449,294 |
+| [[suppliers/SUP-021]] | Goodman Distribution | MiniSplit | 12 | $4,267,788 |
+| [[suppliers/SUP-021]] | Goodman Distribution | Motor | 274 | $4,210,076 |
+| [[suppliers/SUP-016]] | Pacific Coast Parts | MiniSplit | 12 | $4,156,442 |
+| [[suppliers/SUP-001]] | Global Industries | Ductwork | 326 | $4,017,717 |
+| [[suppliers/SUP-012]] | Gemaire Distributors | Furnace | 12 | $3,896,733 |
+| [[suppliers/SUP-061]] | Flanders | Filter | 330 | $3,738,378 |
+| [[suppliers/SUP-010]] | Lennox PartsPlus | Furnace | 21 | $3,684,237 |
+| [[suppliers/SUP-009]] | Trane Supply | Coil | 112 | $3,641,001 |
+| [[suppliers/SUP-056]] | Hart & Cooley | Grille | 165 | $3,607,568 |
+| [[suppliers/SUP-062]] | Glasfloss Industries | Filter | 327 | $3,560,610 |
+| [[suppliers/SUP-010]] | Lennox PartsPlus | AirHandler | 14 | $3,285,439 |
+| [[suppliers/SUP-008]] | Carrier Enterprise | Motor | 272 | $3,249,034 |
+| [[suppliers/SUP-056]] | Hart & Cooley | Ductwork | 63 | $3,242,523 |
+| [[suppliers/SUP-060]] | Royal Metal Products | Ductwork | 358 | $3,205,981 |
+| [[suppliers/SUP-004]] | ABCO Distribution | Refrigerant | 17 | $3,123,072 |
+| [[suppliers/SUP-012]] | Gemaire Distributors | Coil | 56 | $3,020,416 |
+| [[suppliers/SUP-019]] | Team Air Distributing | Ductwork | 60 | $2,980,188 |
 
 ## Sources
 - DuckDB: `SELECT primary_supplier_id, category, COUNT(*), SUM(extended_price) FROM skus JOIN orders USING(sku_id... -- see query above`

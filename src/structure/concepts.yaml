@@ -65,7 +65,10 @@ regulations:
   required_fields: [summary, effective_dates, affected_equipment]
 
 manufacturers:
-  source_query: "SELECT DISTINCT manufacturer FROM skus"
+  # Equipment makers and the main parts brands: the catalog has 88 brands in all.
+  source_query: >-
+    SELECT DISTINCT manufacturer FROM skus WHERE category IN ('AirConditioner', 'MiniSplit')
+    OR manufacturer IN ('Copeland', 'Ecobee', 'Emerson', 'Fasco', 'Honeywell', 'Marathon', 'US Motors', 'White-Rodgers')
   retrieve_query: "{value} install service technical bulletin"
   retrieve_k: 10
   filters: {manufacturer: "{value}"}

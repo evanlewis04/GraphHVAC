@@ -4,31 +4,26 @@ type: markdown
 bucket: sops
 title: Return and RMA policy
 issuer: Internal Ops
-doc_date: 2025-02-26
+doc_date: 2026-04-13
 license: synthetic-internal
 ---
 
 # Return and RMA policy
 
-Owner: Operations. Internal SOP.
+Owner: Branch operations. Internal SOP. Last reviewed 2026-04-13.
 
-## Section 1
+## Within 30 days
 
-Counter returns within 30 days, original receipt, original packaging — full credit.
+Full credit with the original receipt and packaging.
 
-## Section 2
+## 30 to 60 days
 
-Counter returns 30–60 days — restocking fee (15%) at counter manager discretion.
+15% restocking fee, at the counter manager's discretion.
 
-## Section 3
+## After 60 days
 
-Beyond 60 days — case-by-case; default deny.
+Reviewed case by case. The default answer is no.
 
-## Section 4
+## Not returnable
 
-Refrigerant returns are not accepted under any circumstance unless an unopened cylinder from a clearly damaged shipment is returned within 14 days of delivery.
-
-## Section 5
-
-Special-order SKUs (non-stock, brought in for a specific job) are non-returnable except for warranty defect.
-
+Electrical parts that have been installed or had power applied, cut tubing, and special-order items, except for a warranty defect. Refrigerant is only accepted as an unopened cylinder from a damaged shipment, within 14 days of delivery.

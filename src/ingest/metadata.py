@@ -27,18 +27,27 @@ import sqlite3
 from pathlib import Path
 from typing import Any, Sequence
 
+from src.ingest.catalog import TAGS
 from src.ingest.chunking import Chunk
 
 DEFAULT_MODEL = os.environ.get("GRAPH_METADATA_MODEL", "claude-haiku-4-5")
 DEFAULT_CACHE_PATH = Path(os.environ.get("GRAPH_DATA_DIR", "./data")) / "metadata_cache.sqlite"
 
+# Matching ignores case, so brands that are also ordinary words (National,
+# Global, Century, Nest, Mars) are left out.
 MANUFACTURERS = [
     "Lennox", "Carrier", "Trane", "Goodman", "Rheem", "York", "Daikin",
     "Mitsubishi", "Bryant", "Heil", "Amana", "Honeywell", "White-Rodgers",
     "Ecobee", "Emerson", "Copeland", "GE", "Marathon", "US Motors", "Fasco",
+    "American Standard", "LG", "Gree", "Fujitsu", "MrCool", "Packard", "Genteq",
+    "Sporlan", "Danfoss", "Heatcraft", "Bohn", "Larkin", "Mueller", "Cerro",
+    "DiversiTech", "Hart & Cooley", "TruAire", "Flanders", "Glasfloss",
+    "Aprilaire", "RectorSeal", "Nu-Calgon", "Fieldpiece", "Supco", "Ranco",
+    "Pro1", "Braeburn", "Chemours", "Arkema", "iGas", "A-Gas",
 ]
 
-REFRIGERANTS = ["R-22", "R-410A", "R-32", "R-454B", "R-1234yf"]
+REFRIGERANTS = ["R-22", "R-410A", "R-32", "R-454B", "R-1234yf",
+                "R-407C", "R-134a", "R-404A", "R-448A", "R-449A"]
 
 REGULATIONS = [
     "AIM Act", "AIM-Act",
@@ -62,8 +71,8 @@ _REG_RE = re.compile(
     "(" + "|".join(re.escape(r) for r in REGULATIONS) + ")",
     re.IGNORECASE,
 )
-# SKU IDs look like the existing synthetic data: e.g. CAP-LEN-30MFD-0001.
-_SKU_RE = re.compile(r"\b[A-Z]{3}-[A-Z]{2,4}-[A-Z0-9]{3,8}-\d{3,4}\b")
+# SKU IDs are category tag, maker code, part number: e.g. CAP-MAR-14283.
+_SKU_RE = re.compile(rf"\b(?:{'|'.join(TAGS.values())})-[A-Z0-9]{{2,3}}-[A-Z0-9][A-Z0-9-]*\b")
 
 
 def _sha(text: str) -> str:

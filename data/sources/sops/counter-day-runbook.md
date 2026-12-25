@@ -4,27 +4,26 @@ type: markdown
 bucket: sops
 title: Counter day runbook
 issuer: Internal Ops
-doc_date: 2023-11-10
+doc_date: 2024-06-25
 license: synthetic-internal
 ---
 
 # Counter day runbook
 
-Owner: Operations. Internal SOP.
+Owner: Branch operations. Internal SOP. Last reviewed 2024-06-25.
 
-## Section 1
+## Hours
 
-Counter opens 7am, closes 5pm at all warehouses except Phoenix (6am open).
+Counters open at 7 am and close at 5 pm. Phoenix and Las Vegas open at 6 am from May to September.
 
-## Section 2
+## Before opening
 
-Pre-open: counter staff confirms cash drawer, prints day's open POs, verifies high-demand SKU on-hand against the morning replenishment.
+Check the cash drawer, print the day's open purchase orders, and compare on-hand counts of the fast movers with the morning delivery.
 
-## Section 3
+## Usual transactions
 
-Standard transactions: cash sale, account sale (charge to customer account), pickup of online order, warranty swap, return.
+Cash sale, account sale, online order pickup, warranty exchange and return.
 
-## Section 4
+## Special cases
 
-Edge cases: refrigerant sale (record EPA 608 cert # on receipt), credit-hold customer (direct to billing), refused delivery (return to receiving), allocated SKU (see allocation log before promising delivery).
-
+Refrigerant: record the EPA 608 certification, see [[sops/epa-608-refrigerant-sales]]. Customer on credit hold: send to billing. Refused delivery: send back to receiving. Allocated SKU: check the allocation log before promising a date.

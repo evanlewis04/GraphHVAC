@@ -10,6 +10,7 @@ __pycache__/
 .env.*
 .graph-local/
 data/part-evidence/
+data/raw/
 data/audit.sqlite*
 *.pem
 *.key

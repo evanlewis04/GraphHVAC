@@ -1,4 +1,4 @@
-"""Generate one markdown page per SKU.
+"""Generate one markdown page per best-selling SKU (see ``top_sellers``).
 
 Each page combines templated structure (identity, supplier, manufacturer,
 pricing band, warehouse availability) with optional LLM-written narrative
@@ -17,6 +17,7 @@ import duckdb
 from tqdm import tqdm
 
 from src.compile.narrative import Narrative
+from src.compile.top_sellers import link, top_customer_ids, top_sku_ids
 
 
 def _slug(name: str) -> str:
@@ -62,6 +63,7 @@ def _render_sku_page(
     supplier_name: str,
     inventory: list[dict],
     top_customers: list[dict],
+    customer_pages: set[str],
     narrative: Narrative | None = None,
 ) -> str:
     inventory_lines = "\n".join(
@@ -71,7 +73,7 @@ def _render_sku_page(
     ) or "- _No active inventory._"
 
     customer_lines = "\n".join(
-        f"- [[customers/{r['customer_id']}]] - {r['units']} units, ${r['revenue']:,.0f}"
+        f"- {link('customers', r['customer_id'], customer_pages)} - {r['units']} units, ${r['revenue']:,.0f}"
         for r in top_customers
     ) or "- _No order history._"
 
@@ -113,7 +115,7 @@ llm_enriched: {enriched_flag}
 ## Sources
 - DuckDB: `SELECT * FROM skus WHERE id = '{sku['id']}'`
 - DuckDB: `SELECT * FROM inventory WHERE sku_id = '{sku['id']}'`
-- DuckDB: `SELECT customer_id, SUM(qty), SUM(extended_price) FROM orders WHERE sku_id = '{sku['id']}' GROUP BY 1`
+- DuckDB: `SELECT customer_id, SUM(qty), SUM(extended_price) FROM orders_24mo WHERE sku_id = '{sku['id']}' GROUP BY 1`
 """
 
 
@@ -162,7 +164,7 @@ def _prefetch_top_customers(conn: duckdb.DuckDBPyConnection, k: int = 5) -> dict
             SELECT sku_id, customer_id,
                    SUM(qty)            AS units,
                    SUM(extended_price) AS revenue
-            FROM orders
+            FROM orders_24mo
             GROUP BY sku_id, customer_id
         ),
         ranked AS (
@@ -218,7 +220,7 @@ def generate_all(
     enricher: Enricher | None = None,
     enrich_limit: int | None = None,
 ) -> int:
-    """Generate every SKU page.
+    """Generate the SKU pages, best seller first.
 
     If ``enricher`` is given, the first ``enrich_limit`` SKUs (or all of
     them if ``enrich_limit`` is None) get LLM-written narrative.
@@ -226,8 +228,12 @@ def generate_all(
     """
     out_dir = wiki_dir / "skus"
     out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("*.md"):
+        old.unlink()
 
-    skus = conn.execute("SELECT * FROM skus").fetchdf().to_dict("records")
+    by_id = {r["id"]: r for r in conn.execute("SELECT * FROM skus").fetchdf().to_dict("records")}
+    skus = [by_id[i] for i in top_sku_ids(conn)]
+    customer_pages = set(top_customer_ids(conn))
     suppliers = {
         r["id"]: r["name"]
         for r in conn.execute("SELECT id, name FROM suppliers").fetchdf().to_dict("records")
@@ -254,7 +260,7 @@ def generate_all(
 
         page = _render_sku_page(
             sku, suppliers.get(sku["primary_supplier_id"], "?"),
-            inventory, top_customers, narrative=narrative,
+            inventory, top_customers, customer_pages, narrative=narrative,
         )
         (out_dir / f"{sku['id']}.md").write_text(page, encoding="utf-8")
         count += 1

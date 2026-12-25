@@ -63,7 +63,8 @@ class Workflow:
         }
 
 
-REFRIGERANTS = ["R-22", "R-410A", "R-32", "R-454B", "R-1234yf"]
+REFRIGERANTS = ["R-22", "R-410A", "R-32", "R-454B", "R-1234yf",
+                "R-407C", "R-134a", "R-404A", "R-448A", "R-449A"]
 
 # Supplier and manufacturer choices are NOT hardcoded — workflows take
 # free-text input. The system is robust to "Lennox" vs "Lennox PartsPlus"
@@ -221,7 +222,7 @@ TARIFF_RESPONSE = Workflow(
             type="string",
             required=False,
             default="",
-            help="Narrow to one category (e.g. 'Condenser', 'Motor'). Leave blank for all.",
+            help="Narrow to one category (e.g. 'AirConditioner', 'Motor'). Leave blank for all.",
         ),
     ],
     prompt_template="""\

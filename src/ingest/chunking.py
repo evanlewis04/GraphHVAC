@@ -85,7 +85,8 @@ class _Section:
     body: str                # prose between this heading and the first child
     children: list["_Section"] = field(default_factory=list)
     start_char: int = 0
-    end_char: int = 0
+    body_char: int = 0       # where ``body`` starts in the document text
+    end_char: int = 0        # end of the body, not of the children
 
 
 def _parse_sections(text: str) -> _Section:
@@ -99,6 +100,8 @@ def _parse_sections(text: str) -> _Section:
 
     if headings and headings[0][0] > 0:
         root.body = text[:headings[0][0]].strip()
+        root.body_char = text.find(root.body)
+        root.end_char = headings[0][0]
 
     for i in range(len(headings) - 1):
         start, _, level, title = headings[i]
@@ -112,6 +115,7 @@ def _parse_sections(text: str) -> _Section:
             title=title,
             body=body,
             start_char=start,
+            body_char=text.find(body, body_start),
             end_char=next_start,
         )
         while stack and stack[-1].level >= level:
@@ -136,6 +140,11 @@ def _section_text(section: _Section) -> str:
     return "\n\n".join(p for p in parts if p)
 
 
+def _section_end(section: _Section) -> int:
+    """End of the section including its children."""
+    return _section_end(section.children[-1]) if section.children else section.end_char
+
+
 # ---------------------------------------------------------------------------
 # Paragraph splitter (fallback when a single leaf section is too big)
 # ---------------------------------------------------------------------------
@@ -150,19 +159,35 @@ def _take_tail_tokens(text: str, n: int) -> str:
     return _encoder().decode(tokens[-n:])
 
 
-def _split_by_paragraphs(text: str, max_tokens: int, overlap_tokens: int) -> list[str]:
+def _split_by_paragraphs(
+    text: str, max_tokens: int, overlap_tokens: int
+) -> list[tuple[str, int, int]]:
+    """Split into ``(piece, start, end)`` with positions in ``text``.
+
+    ``start`` covers the overlap a piece repeats from the one before it.
+    """
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
-    chunks: list[str] = []
-    buffer: list[str] = []
+    chunks: list[tuple[str, int, int]] = []
+    buffer: list[tuple[str, int]] = []
     buffer_tokens = 0
+    cursor = 0
+
+    def _add(part: str, tokens: int) -> None:
+        nonlocal buffer_tokens, cursor
+        # Parts come out in order, so the next match is the real position.
+        start = text.index(part, cursor)
+        cursor = start + len(part)
+        buffer.append((part, start))
+        buffer_tokens += tokens
 
     def _flush() -> None:
         nonlocal buffer, buffer_tokens
         if not buffer:
             return
-        chunks.append("\n\n".join(buffer))
-        tail = _take_tail_tokens("\n\n".join(buffer), overlap_tokens)
-        buffer = [tail] if tail else []
+        joined = "\n\n".join(part for part, _ in buffer)
+        chunks.append((joined, buffer[0][1], cursor))
+        tail = _take_tail_tokens(joined, overlap_tokens)
+        buffer = [(tail, _tail_start(buffer, len(tail)))] if tail else []
         buffer_tokens = _ntokens(tail) if tail else 0
 
     for para in paragraphs:
@@ -173,18 +198,25 @@ def _split_by_paragraphs(text: str, max_tokens: int, overlap_tokens: int) -> lis
                 s_tokens = _ntokens(sent)
                 if buffer_tokens + s_tokens > max_tokens and buffer:
                     _flush()
-                buffer.append(sent)
-                buffer_tokens += s_tokens
+                _add(sent, s_tokens)
             continue
 
         if buffer_tokens + para_tokens > max_tokens and buffer:
             _flush()
-        buffer.append(para)
-        buffer_tokens += para_tokens
+        _add(para, para_tokens)
 
     if buffer:
-        chunks.append("\n\n".join(buffer))
+        chunks.append(("\n\n".join(part for part, _ in buffer), buffer[0][1], cursor))
     return chunks
+
+
+def _tail_start(buffer: list[tuple[str, int]], tail_len: int) -> int:
+    """Position of the last ``tail_len`` characters of the joined buffer."""
+    for part, start in reversed(buffer):
+        if tail_len <= len(part):
+            return start + len(part) - tail_len
+        tail_len -= len(part) + 2  # the "\n\n" joiner
+    return buffer[0][1]
 
 
 # ---------------------------------------------------------------------------
@@ -202,17 +234,21 @@ def _walk(
 ) -> None:
     full_text = _section_text(section)
     if _ntokens(full_text) <= max_tokens and section.level > 0:
-        out.append((full_text, path[:], (section.start_char, section.end_char)))
+        out.append((full_text, path[:], (section.start_char, _section_end(section))))
         return
 
     if section.body:
         prefix = ("#" * section.level + " " + section.title + "\n\n") if section.level else ""
         body_with_heading = prefix + section.body
         if _ntokens(body_with_heading) <= max_tokens:
-            out.append((body_with_heading, path[:], (section.start_char, section.start_char)))
+            out.append((body_with_heading, path[:], (section.start_char, section.end_char)))
         else:
-            for piece in _split_by_paragraphs(body_with_heading, max_tokens, overlap_tokens):
-                out.append((piece, path[:], (section.start_char, section.start_char)))
+            shift = section.body_char - len(prefix)
+            for piece, start, end in _split_by_paragraphs(
+                body_with_heading, max_tokens, overlap_tokens
+            ):
+                start_char = section.start_char if start < len(prefix) else start + shift
+                out.append((piece, path[:], (start_char, end + shift)))
 
     for child in section.children:
         _walk(
@@ -260,7 +296,7 @@ def _page_range_for_char_range(
     for page, offset in page_offsets:
         if offset <= start_char:
             start_page = page
-        if offset <= end_char:
+        if offset < end_char:
             end_page = page
     return (start_page, end_page)
 

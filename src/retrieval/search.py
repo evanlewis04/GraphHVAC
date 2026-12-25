@@ -26,7 +26,6 @@ filters are applied post-fetch in Python.
 from __future__ import annotations
 
 import json
-import math
 import os
 import pickle
 import re
@@ -36,6 +35,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable
 
 import lancedb
+import numpy as np
 import yaml
 from rank_bm25 import BM25Okapi
 
@@ -125,11 +125,11 @@ def _minmax(scores: dict[str, float]) -> dict[str, float]:
     return {k: (v - lo) / (hi - lo) for k, v in scores.items()}
 
 
-def _cosine(a: list[float], b: list[float]) -> float:
-    dot = sum(x * y for x, y in zip(a, b))
-    na = math.sqrt(sum(x * x for x in a)) or 1.0
-    nb = math.sqrt(sum(x * x for x in b)) or 1.0
-    return dot / (na * nb)
+def _cosine(query: list[float], vectors: list[list[float]]) -> list[float]:
+    """Similarity of ``query`` to each vector; 0.0 for a zero vector."""
+    q, m = np.asarray(query, dtype=float), np.asarray(vectors, dtype=float)
+    norms = np.linalg.norm(m, axis=1) * np.linalg.norm(q)
+    return (m @ q / np.where(norms == 0, 1.0, norms)).tolist()
 
 
 def _passes_metadata_filters(row: dict[str, Any], filters: dict[str, Any]) -> bool:
@@ -316,12 +316,9 @@ def rank_hybrid(
     # --- Vector cosine over the (filtered) corpus -------------------------
     q_vec = encode_query(query)
     vec_scores: dict[str, float] = {}
-    for cid in allowed_ids:
-        row = chunks[cid]
-        v = row.get("vector")
-        if v is None:
-            continue
-        vec_scores[cid] = _cosine(q_vec, list(v))
+    vec_ids = [cid for cid in allowed_ids if chunks[cid].get("vector") is not None]
+    if vec_ids:
+        vec_scores = dict(zip(vec_ids, _cosine(q_vec, [chunks[cid]["vector"] for cid in vec_ids])))
 
     # --- Combine ----------------------------------------------------------
     bm_n = _minmax(bm25_scores)

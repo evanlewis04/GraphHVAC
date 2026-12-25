@@ -24,7 +24,7 @@ def synthetic_pipeline(tmp_path_factory):
     from src.ingest.csv_loader import load_csvs
     from src.ingest.synthetic import generate
 
-    generate(settings.raw_dir, seed=7)
+    generate(settings.raw_dir, seed=7, scale=0.02)
     conn = load_csvs(settings.raw_dir, settings.duckdb_path)
     counts = compile_wiki(conn, settings.wiki_dir)
     return settings, counts
@@ -39,7 +39,7 @@ def test_synthetic_data_has_expected_shape(synthetic_pipeline):
 def test_wiki_compilation_produces_pages(synthetic_pipeline):
     _, counts = synthetic_pipeline
     assert counts["skus"] > 1000
-    assert counts["suppliers"] == 20
+    assert counts["suppliers"] == 80
     assert counts["customers"] == 500
     assert counts["concepts"] >= 3
 

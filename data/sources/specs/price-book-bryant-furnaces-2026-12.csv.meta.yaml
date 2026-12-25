@@ -1,0 +1,9 @@
+source_id: spec-price-book-bryant-furnaces-2026-12
+type: csv
+bucket: specs
+title: 'Bryant furnaces: price book, December 2026'
+issuer: Distributor
+manufacturer: Bryant
+category: Furnace
+doc_date: '2026-12-23'
+license: synthetic-internal

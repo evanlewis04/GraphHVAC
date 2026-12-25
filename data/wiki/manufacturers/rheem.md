@@ -4,17 +4,18 @@ entity_id: Rheem
 slug: rheem
 template_version: 2
 template_name: manufacturer.md.j2
-last_built: '2026-05-26T14:05:54+00:00'
+last_built: '2026-12-25T18:55:28+00:00'
 source_chunks:
-- bulletin-rheem-tsb-2024-004-thermostat-wifi-reconnect:0000:be8d51ddf1
-- bulletin-rheem-tsb-2024-013-inducer-motor-bearing:0000:29c0ae84bb
-- ticket-contractor-notes-2024-q4#TKT-2024-Q4-009:0000:fc69e53e57
-- bulletin-rheem-tsb-2024-001-ecm-blower-firmware:0000:a52fb5a5e4
-- bulletin-r-32-transition-overview:0000:29e90451bd
-- bulletin-r-454b-overview:0000:5abf4e6fa7
-- spec-rheem-2025-r-454b-condensers:0000:bb87b1f4eb
-- sop-r-410a-retrofit-customer-outreach:0000:2349bfb54c
-- sop-tariff-response-playbook:0000:48e5f73ab0
+- bulletin-rheem-tsb-2024-011-blower-wheel-balance:0000:0fa04c2935
+- bulletin-rheem-tsb-2024-012-igniter-handling:0000:afcd2021e6
+- bulletin-rheem-tsb-2026-011-inducer-motor-noise:0000:6d98b767d4
+- ticket-warranty-claims-2025-q3#WC-2025Q3-028:0000:d133e2f678
+- bulletin-rheem-tsb-2024-013-defrost-board-checks:0000:44a561b5c1
+- ticket-warranty-claims-2024-q1#WC-2024Q1-014:0000:588632cb3e
+- bulletin-rheem-tsb-2026-010-ecm-blower-static:0000:9b31ad9468
+- ticket-warranty-claims-2024-q1#WC-2024Q1-018:0000:77bd2aecaf
+- ticket-warranty-claims-2026-q3#WC-2026Q3-007:0000:943b835606
+- ticket-warranty-claims-2024-q1#WC-2024Q1-008:0000:31f354eb2d
 synthesizer: llm
 ---
 
@@ -22,33 +23,27 @@ synthesizer: llm
 
 ## Overview
 
-Rheem is a major U.S. HVAC equipment manufacturer producing residential and light-commercial heating, cooling, and water-heating systems. Within this distributor's operations, Rheem is tracked as one of the primary OEM accounts alongside [[manufacturers/carrier]], [[manufacturers/trane]], [[manufacturers/lennox]], [[manufacturers/goodman]], [[manufacturers/york]], and [[manufacturers/daikin]] [sop-tariff-response-playbook:0000:48e5f73ab0]. Active field support includes multiple 2024 technical service bulletins covering firmware, motor, and connectivity issues across the RHE-series platform [bulletin-rheem-tsb-2024-001-ecm-blower-firmware:0000:a52fb5a5e4][bulletin-rheem-tsb-2024-013-inducer-motor-bearing:0000:29c0ae84bb][bulletin-rheem-tsb-2024-004-thermostat-wifi-reconnect:0000:be8d51ddf1].
+Rheem is an HVAC equipment manufacturer producing gas furnaces, heat pumps, air handlers, and condensing units for residential and light commercial applications. Field service activity in this vault spans furnace families in the 80% and 95% AFUE range, split-system heat pump condensers, and air handlers — covering both [[refrigerants/r-410a]]- and [[refrigerants/r-454b]]-charged equipment [bulletin-rheem-tsb-2024-013-defrost-board-checks:0000:44a561b5c1][bulletin-rheem-tsb-2026-010-ecm-blower-static:0000:9b31ad9468]. Warranty claims and technical service bulletins from 2024–2026 show active fleet presence across multiple distribution warehouses including Dallas, Houston, San Antonio, Orlando, and Birmingham [ticket-warranty-claims-2025-q3#WC-2025Q3-028:0000:d133e2f678][ticket-warranty-claims-2024-q1#WC-2024Q1-008:0000:31f354eb2d].
 
 ## Product Categories
 
-**Condensers**
-Rheem's 2025 condenser lineup spans 2.0–5.0 ton and covers three refrigerant platforms — [[refrigerants/r-410a]], [[refrigerants/r-454b]], and [[refrigerants/r-32]] — simultaneously. Representative models include the RHE371 (5.0T, R-454B), RHE290 (3.5T, R-454B), RHE703 (2.5T, R-454B), RHE177 (2.5T, R-32), RHE348 (5.0T, R-32), and multiple R-410A carryover SKUs such as the RHE491, RHE108, and RHE612 [spec-rheem-2025-r-454b-condensers:0000:bb87b1f4eb].
+**Gas Furnaces**
+Rheem's furnace lineup includes 80% AFUE (R801T series) and 95% AFUE (R951T series) gas furnaces ranging from 40K to 120K BTU. Known service issues across these families include blower wheel balance after service [bulletin-rheem-tsb-2024-011-blower-wheel-balance:0000:0fa04c2935], hot surface igniter failures from handling and voltage mismatch [bulletin-rheem-tsb-2024-012-igniter-handling:0000:afcd2021e6], inducer motor noise and cold-weather slow starts [bulletin-rheem-tsb-2026-011-inducer-motor-noise:0000:6d98b767d4], and control board relay failures [ticket-warranty-claims-2024-q1#WC-2024Q1-014:0000:588632cb3e].
 
-**Air Handlers / Furnaces (RHE-series platforms)**
-Field bulletins reference the RHE286 platform (ECM blower module) and RHE792 (inducer motor), indicating active gas furnace and air-handler lines in the current catalog [bulletin-rheem-tsb-2024-001-ecm-blower-firmware:0000:a52fb5a5e4][bulletin-rheem-tsb-2024-013-inducer-motor-bearing:0000:29c0ae84bb].
+Key OEM parts stocked for this category:
+- Blower wheel AS-04631-16 [bulletin-rheem-tsb-2024-011-blower-wheel-balance:0000:0fa04c2935]
+- Hot surface igniter AS-16697-20 [bulletin-rheem-tsb-2024-012-igniter-handling:0000:afcd2021e6]
+- Inducer motor with gasket 70-24157-03 [bulletin-rheem-tsb-2026-011-inducer-motor-noise:0000:6d98b767d4]
+- Control board 62-31566-87 [ticket-warranty-claims-2024-q1#WC-2024Q1-014:0000:588632cb3e]
 
-**Controls / Thermostats**
-The RHE101 smart thermostat is an active SKU with cloud/app connectivity. TSB 2024-004 addresses a Wi-Fi auto-reconnect defect resolved via firmware update RH-53514; OTA delivery is supported for connected units, with manual USB update as fallback [bulletin-rheem-tsb-2024-004-thermostat-wifi-reconnect:0000:be8d51ddf1].
+**Heat Pump Condensers**
+Split heat pump condensers span both [[refrigerants/r-410a]] (RP14AZ series, 14.3 SEER2) and [[refrigerants/r-454b]] (RP15AY series, 15.2 SEER2) platforms [bulletin-rheem-tsb-2024-013-defrost-board-checks:0000:44a561b5c1]. Field issues include defrost board failures and condenser header leaks. The defrost board 62-68438-57 covers icing and over-defrost complaints [bulletin-rheem-tsb-2024-013-defrost-board-checks:0000:44a561b5c1]. A condenser header leak on model RA14AY30AJ1NA (part AS-76760-74) was escalated to Tier 2 without a matching bulletin [ticket-warranty-claims-2025-q3#WC-2025Q3-028:0000:d133e2f678]. Fan motor bearing failures have also been documented on condenser model RA16AZ48AJ1NA [ticket-warranty-claims-2024-q1#WC-2024Q1-008:0000:31f354eb2d].
 
-**Known Active Service Items**
-
-| TSB | Platform | Issue | Resolution |
-|-----|----------|-------|------------|
-| 2024-001 | RHE286 ECM blower | Low-airflow alarm code 21 | Firmware RH-15100 via ST-FW-200 tool |
-| 2024-013 | RHE792 inducer motor | Bearing wear/lock-up in dirty environments | Replace with sealed-bearing RH-57386 |
-| 2024-004 | RHE101 thermostat | Wi-Fi no auto-reconnect post-router reboot | Firmware RH-53514, OTA or USB |
-
-[bulletin-rheem-tsb-2024-001-ecm-blower-firmware:0000:a52fb5a5e4][bulletin-rheem-tsb-2024-013-inducer-motor-bearing:0000:29c0ae84bb][bulletin-rheem-tsb-2024-004-thermostat-wifi-reconnect:0000:be8d51ddf1]
+**Air Handlers**
+The RH2TY series air handlers run [[refrigerants/r-454b]] and are available in 2.5–4 ton configurations [bulletin-rheem-tsb-2026-010-ecm-blower-static:0000:9b31ad9468]. These units use ECM blower motors and are sensitive to high-static duct systems — total external static above 0.5 in. w.c. causes noise, elevated power draw, and motor thermal shutdown. Replacement motor is 51-18346-62 [bulletin-rheem-tsb-2026-010-ecm-blower-static:0000:9b31ad9468]. A separate blower module failure (no-start condition, windings intact) on the 4-ton RH2TY4817STANNJ required motor 51-75546-56 [ticket-warranty-claims-2026-q3#WC-2026Q3-007:0000:943b835606].
 
 ## Regulatory Posture
 
-Rheem is in a **split-platform transition** in response to the [[regulations/aim-act]] phase-down of high-GWP refrigerants. Unlike [[manufacturers/carrier]], [[manufacturers/trane]], and [[manufacturers/lennox]], which consolidated on [[refrigerants/r-454b]] as the primary replacement, Rheem is deploying both R-454B and [[refrigerants/r-32]] across its 2025 condenser lineup [bulletin-r-454b-overview:0000:5abf4e6fa7][spec-rheem-2025-r-454b-condensers:0000:bb87b1f4eb]. R-410A carryover SKUs remain in the active catalog as of the 2025 spec sheet [spec-rheem-2025-r-454b-condensers:0000:bb87b1f4eb].
+Rheem's current product portfolio reflects active transition away from [[refrigerants/r-410a]] toward lower-GWP alternatives. The RP15AY heat pump condenser and RH2TY air handler series are already shipping with [[refrigerants/r-454b]], while the RP14AZ series continues on [[refrigerants/r-410a]] [bulletin-rheem-tsb-2024-013-defrost-board-checks:0000:44a561b5c1][bulletin-rheem-tsb-2026-010-ecm-blower-static:0000:9b31ad9468]. This dual-refrigerant field presence is consistent with the phasedown schedule under the [[regulations/aim-act]]. The 15.2 SEER2 rating on R-454B heat pump models indicates compliance with [[regulations/ahri-210-240]] minimum efficiency standards [bulletin-rheem-tsb-2024-013-defrost-board-checks:0000:44a561b5c1].
 
-The split means contractors and distributor buyers must verify refrigerant platform per model number before ordering service parts or refrigerant. Both R-454B and R-32 carry an A2L (mildly flammable) ASHRAE classification, requiring A2L-rated tools and leak detectors [bulletin-r-454b-overview:0000:5abf4e6fa7][bulletin-r-32-transition-overview:0000:29e90451bd]. R-454B additionally requires **liquid-phase charging** to prevent fractionation — the most common service error during the transition [bulletin-r-454b-overview:0000:5abf4e6fa7].
-
-Contractor field requests for R-454B in 25-lb cylinders against Rheem RHE150 equipment have already been logged at WH-ATL (TKT-2024-Q4-009), confirming live demand against the new platform [ticket-contractor-notes-2024-q4#TKT-2024-Q4-009:0000:fc69e53e57]. See [[procedures/r-410a-retrofit-workflow]] for handling customers transitioning off existing R-410A Rheem units.
+From a parts and warranty standpoint, Rheem distinguishes between setup/maintenance items (not covered — blower wheel balance, igniter handling damage) and standard parts warranty claims (covered — defrost boards, inducer motors, ECM blower motors), with the latter requiring model, serial, install date, and failure date, plus a 30-day part hold after claim payment [bulletin-rheem-tsb-2026-011-inducer-motor-noise:0000:6d98b767d4][bulletin-rheem-tsb-2024-013-defrost-board-checks:0000:44a561b5c1]. Motor warranty claims on ECM units may be returned for additional information if static pressure readings are not documented on the work order [bulletin-rheem-tsb-2026-010-ecm-blower-static:0000:9b31ad9468]. See [[procedures/warranty-claim-escalation]] for Tier 2 handling of claims without a matching bulletin.

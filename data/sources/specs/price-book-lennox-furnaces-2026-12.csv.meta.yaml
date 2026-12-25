@@ -1,0 +1,9 @@
+source_id: spec-price-book-lennox-furnaces-2026-12
+type: csv
+bucket: specs
+title: 'Lennox furnaces: price book, December 2026'
+issuer: Distributor
+manufacturer: Lennox
+category: Furnace
+doc_date: '2026-12-23'
+license: synthetic-internal

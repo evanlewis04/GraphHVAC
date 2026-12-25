@@ -4,27 +4,26 @@ type: markdown
 bucket: sops
 title: Customer concentration review
 issuer: Internal Ops
-doc_date: 2025-01-20
+doc_date: 2025-10-12
 license: synthetic-internal
 ---
 
 # Customer concentration review
 
-Owner: Operations. Internal SOP.
+Owner: VP Sales and CFO. Internal SOP. Last reviewed 2025-10-12.
 
-## Section 1
+## Cadence
 
-Quarterly review of customer revenue concentration by VP Sales + CFO.
+Every quarter.
 
-## Section 2
+## Measures
 
-Metrics: top-10 share of TTM revenue, top-25 share, single-customer maximum share.
+Share of trailing 12-month revenue from the top 10 customers, the top 25 and the single largest.
 
-## Section 3
+## Limits
 
-Risk thresholds: top-10 > 35% or single customer > 7% triggers an action plan.
+An action plan is needed when the top 10 pass 35% or any single customer passes 7%.
 
-## Section 4
+## Actions
 
-Action plans: targeted outreach to mid-tier customers to grow their share, evaluation of segment exposure (e.g. heavy concentration in property managers), and contract terms review on the largest accounts.
-
+Grow mid-size accounts, look at exposure by segment, and review contract terms on the largest accounts.

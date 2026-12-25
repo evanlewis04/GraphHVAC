@@ -4,18 +4,18 @@ entity_id: AIM-Act
 slug: aim-act
 template_version: 2
 template_name: regulation.md.j2
-last_built: '2026-05-26T14:13:01+00:00'
+last_built: '2026-12-25T18:55:24+00:00'
 source_chunks:
 - bulletin-epa-aim-act-summary:0000:2219085edc
 - bulletin-r-410a-phase-out-timeline:0000:ef1c9a2973
-- bulletin-r-32-transition-overview:0000:29e90451bd
-- bulletin-goodman-tsb-2024-003-inducer-motor-bearing:0000:24f0e85c6e
-- bulletin-daikin-tsb-2024-006-ecm-blower-firmware:0000:3b7525377a
+- anchor-epa-aim-act-final-rule:0000:18ad7cac93
+- anchor-epa-aim-act-final-rule:0002:04894e7d5f
+- anchor-epa-aim-act-final-rule:0003:42a22460b1
+- anchor-doe-residential-cac-rule:0076:4071c20474
 - bulletin-r-454b-overview:0000:5abf4e6fa7
-- bulletin-honeywell-tsb-2024-011-ecm-blower-firmware:0000:903113f43b
-- bulletin-mitsubishi-tsb-2024-007-capacitor-batch-recall:0000:f00f8344b7
-- bulletin-heil-tsb-2024-009-thermostat-wifi-reconnect:0000:f5a4b1cf64
-- bulletin-lennox-tsb-2024-001-icomfort:0000:854994a674
+- anchor-doe-residential-cac-rule:0026:c5f265027a
+- anchor-doe-residential-cac-rule:0024:4660750284
+- anchor-doe-residential-cac-rule:0131:d372566277
 synthesizer: llm
 ---
 
@@ -23,48 +23,60 @@ synthesizer: llm
 
 ## Summary
 
-The American Innovation and Manufacturing (AIM) Act authorizes the EPA to phase down U.S. production and import of hydrofluorocarbon (HFC) refrigerants on a fixed allowance schedule. The baseline is average HFC consumption from 2011–2013. Allowances are auctioned and traded annually; manufacturers must hold allowances to produce or import bulk HFCs [bulletin-epa-aim-act-summary:0000:2219085edc].
+The American Innovation and Manufacturing (AIM) Act was enacted on **December 27, 2020**, authorizing the EPA to address hydrofluorocarbons (HFCs) in three ways: (1) phasing down HFC production and consumption, (2) promulgating regulations to maximize reclamation and minimize releases, and (3) facilitating transition to next-generation technologies through sector-based restrictions [anchor-epa-aim-act-final-rule:0000:18ad7cac93].
 
-Phase-down schedule vs. baseline:
+The phase-down is measured against a 2011–2013 average consumption baseline. Allowances are auctioned and traded annually; manufacturers must hold allowances to produce or import bulk HFCs [bulletin-epa-aim-act-summary:0000:2219085edc].
 
-| Period | Allowance |
-|--------|-----------|
-| 2022–2023 | 90% |
-| 2024–2028 | 60% |
-| 2029–2033 | 30% |
-| 2034–2035 | 20% |
-| 2036+ | 15% |
+| Period    | Allowance vs. Baseline |
+|-----------|------------------------|
+| 2022–2023 | 90%                    |
+| 2024–2028 | 60%                    |
+| 2029–2033 | 30%                    |
+| 2034–2035 | 20%                    |
+| 2036+     | 15%                    |
 
 [bulletin-epa-aim-act-summary:0000:2219085edc]
 
-Separate from the bulk phase-down, the EPA Technology Transitions Rule restricts the GWP of refrigerants permitted in **new** equipment by category and date. [[refrigerants/r-410a]] (GWP ~2088) does not qualify under the GWP < 700 threshold; primary replacements are [[refrigerants/r-454b]] (GWP ~466) and [[refrigerants/r-32]] (GWP ~675) [bulletin-epa-aim-act-summary:0000:2219085edc]. The rule is codified under 40 CFR Part 84 [bulletin-epa-aim-act-summary:0000:2219085edc].
+Separate from the bulk phase-down, the **Technology Transitions Rule** (the final rule published October 2023, updated December 2023) imposes GWP-based restrictions on refrigerants used in *new* equipment by sector [anchor-epa-aim-act-final-rule:0000:18ad7cac93]. The practical effect for distributors: [[refrigerants/r-410a]] (GWP ~2088) is no longer permitted in new residential equipment manufactured from 2025 onward, driving adoption of [[refrigerants/r-454b]] (GWP ~466) and [[refrigerants/r-32]] (GWP ~675) [bulletin-epa-aim-act-summary:0000:2219085edc].
 
-Service refills of R-410A on existing equipment remain legal after the new-equipment manufacture cutoff, but allowance pressure will tighten supply and drive prices higher each year [bulletin-epa-aim-act-summary:0000:2219085edc][bulletin-r-410a-phase-out-timeline:0000:ef1c9a2973].
+The [[regulations/epa-snap]] program operates in parallel, governing refrigerant approval for specific end uses, but the AIM Act Technology Transitions Rule is the operative restriction on new equipment manufacture [anchor-doe-residential-cac-rule:0024:4660750284].
+
+---
 
 ## Effective Dates
 
-| Date | Event |
-|------|-------|
-| Through 2024-12-31 | R-410A residential/light-commercial AC and HP equipment may still be manufactured and imported; distributors build inventory ahead of transition [bulletin-r-410a-phase-out-timeline:0000:ef1c9a2973] |
-| **2025-01-01** | New manufacture and import of R-410A residential AC and heat-pump equipment prohibited (GWP < 700 cutoff). Existing distributor inventory may continue to be sold and installed. New OEM model years ship in [[refrigerants/r-32]] or [[refrigerants/r-454b]] [bulletin-epa-aim-act-summary:0000:2219085edc][bulletin-r-410a-phase-out-timeline:0000:ef1c9a2973] |
-| **2026-01-01** | VRF equipment GWP < 700 cutoff phases in [bulletin-epa-aim-act-summary:0000:2219085edc] |
-| 2025–2027 | Chillers and industrial process refrigeration: category-specific cutoff dates [bulletin-epa-aim-act-summary:0000:2219085edc] |
-| 2029 onward | Allowances drop to 30% of baseline; reclaimed-refrigerant programs expected to supply a larger share of service needs [bulletin-r-410a-phase-out-timeline:0000:ef1c9a2973] |
+**Bulk refrigerant phase-down** began in 2022 and steps down on a fixed schedule through 2036+ [bulletin-epa-aim-act-summary:0000:2219085edc].
 
-R-410A bulk-refrigerant prices are expected to climb 20–60% between 2025 and end of the 60%-allowance window (2028) as supply compresses [bulletin-r-410a-phase-out-timeline:0000:ef1c9a2973].
+**Technology Transitions Rule — manufacture/import restrictions by subsector:**
+
+- **January 1, 2025** — Earliest restrictions take effect. Residential and light-commercial AC and heat pumps: new manufacture restricted to refrigerants with GWP < 700. [[refrigerants/r-410a]] residential/light-commercial equipment manufacture and import prohibited from this date [bulletin-epa-aim-act-summary:0000:2219085edc][bulletin-r-410a-phase-out-timeline:0000:ef1c9a2973].
+- **January 1, 2026** — VRF (variable refrigerant flow) GWP < 700 cutoff phases in [bulletin-epa-aim-act-summary:0000:2219085edc].
+- **January 1, 2028** — Latest restrictions across all covered sectors take effect [anchor-epa-aim-act-final-rule:0002:04894e7d5f].
+
+**Sales/distribution restrictions** on products containing higher-GWP HFCs take effect **three years after** the applicable manufacture/import restriction date [anchor-epa-aim-act-final-rule:0002:04894e7d5f].
+
+**Reporting** — Annual reporting from manufacturers and importers is required beginning with calendar year 2025 data; first reports due **March 31, 2026** [anchor-epa-aim-act-final-rule:0003:42a22460b1].
+
+**Labeling** — All new RACHP products, components, and systems continuing to use HFCs must be labeled on the same date as the applicable manufacture/import restriction (2025–2028). Replacement components using higher-GWP HFCs must be labeled "for servicing existing equipment only" [anchor-epa-aim-act-final-rule:0003:42a22460b1].
+
+Key operational note: **R-410A inventory in distributor possession at December 31, 2024 may continue to be sold and installed.** Service refills of existing equipment remain legal after the manufacture cutoff [bulletin-r-410a-phase-out-timeline:0000:ef1c9a2973].
+
+---
 
 ## Affected Equipment
 
-**Residential and light commercial AC and heat pumps** — hardest hit. New manufacture restricted to GWP < 700 refrigerants from January 1, 2025. All major OEMs are transitioning platform refrigerants [bulletin-epa-aim-act-summary:0000:2219085edc]:
+The Technology Transitions Rule covers **products** (factory-charged units, e.g., window ACs, refrigerators, stand-alone ice machines) and **systems** (field-assembled and charged, e.g., mini-splits, supermarket refrigeration). Components used to repair existing RACHP systems are **not** subject to manufacture, import, sale, or distribution restrictions [anchor-epa-aim-act-final-rule:0002:04894e7d5f].
 
-- [[manufacturers/carrier]], [[manufacturers/trane]], [[manufacturers/lennox]], [[manufacturers/bryant]] — transitioning to [[refrigerants/r-454b]] [bulletin-r-454b-overview:0000:5abf4e6fa7]
-- [[manufacturers/daikin]], [[manufacturers/mitsubishi]], [[manufacturers/goodman]], [[manufacturers/amana]] — primarily adopting [[refrigerants/r-32]]; some R-454B SKUs in commercial lines [bulletin-r-32-transition-overview:0000:29e90451bd][bulletin-r-454b-overview:0000:5abf4e6fa7]
-- [[manufacturers/rheem]], [[manufacturers/york]] — split adoption across R-32 and R-454B lines [bulletin-r-454b-overview:0000:5abf4e6fa7]
+**Primary categories and GWP cutoff dates:**
 
-**Variable refrigerant flow (VRF)** — GWP < 700 cutoff phases in by January 1, 2026 [bulletin-epa-aim-act-summary:0000:2219085edc].
+| Equipment Category | GWP Cutoff | Manufacture/Import Cutoff |
+|--------------------|-----------|--------------------------|
+| Residential & light-commercial AC/heat pumps | < 700 | January 1, 2025 |
+| Variable refrigerant flow (VRF) | < 700 | January 1, 2026 |
+| Chillers, industrial process refrigeration | Category-specific | 2025–2027 |
 
-**Chillers and industrial process refrigeration** — category-specific compliance dates between 2025 and 2027 [bulletin-epa-aim-act-summary:0000:2219085edc].
+[bulletin-epa-aim-act-summary:0000:2219085edc][anchor-epa-aim-act-final-rule:0002:04894e7d5f]
 
-**Existing equipment / service refills** — not subject to the new-equipment manufacture cutoff. [[refrigerants/r-410a]] refills remain legal but supply will tighten and cost will rise as AIM Act allowances compress year over year [bulletin-epa-aim-act-summary:0000:2219085edc][bulletin-r-410a-phase-out-timeline:0000:ef1c9a2973].
+[[refrigerants/r-410a]] does not qualify under the GWP < 700 threshold. Primary compliant replacements are [[refrigerants/r-454b]] and [[refrigerants/r-32]] [bulletin-epa-aim-act-summary:0000:2219085edc]. OEM transition: [[manufacturers/carrier]], [[manufacturers/trane]], and [[manufacturers/lennox]] have standardized on [[refrigerants/r-454b]] for 2025+ residential lines; [[manufacturers/goodman]] and [[manufacturers/amana]] are primarily on [[refrigerants/r-32]] [bulletin-r-454b-overview:0000:5abf4e6fa7].
 
-For the standard retrofit workflow on R-410A systems, see [[procedures/r-410a-retrofit-workflow]]. For refrigerant approval status under EPA programs, see [[regulations/epa-snap]].
+For retrofit and service workflow guidance, see [[procedures/r-410a-retrofit-workflow]].

@@ -4,18 +4,18 @@ entity_id: EPA-SNAP
 slug: epa-snap
 template_version: 2
 template_name: regulation.md.j2
-last_built: '2026-05-26T14:13:28+00:00'
+last_built: '2026-12-25T18:56:13+00:00'
 source_chunks:
+- anchor-epa-snap-rule-23-summary:0000:4cd1700304
+- anchor-doe-residential-cac-rule:0026:c5f265027a
+- anchor-doe-residential-cac-rule:0024:4660750284
 - bulletin-epa-aim-act-summary:0000:2219085edc
+- anchor-doe-residential-cac-rule:0106:9587f905d2
 - bulletin-r-410a-phase-out-timeline:0000:ef1c9a2973
-- bulletin-rheem-tsb-2024-004-thermostat-wifi-reconnect:0000:be8d51ddf1
-- bulletin-goodman-tsb-2024-012-capacitor-batch-recall:0000:1feb570a29
-- bulletin-r-32-transition-overview:0000:29e90451bd
-- bulletin-amana-tsb-2024-010-control-board-replacement:0000:d19a6155e1
-- bulletin-goodman-tsb-2024-003-inducer-motor-bearing:0000:24f0e85c6e
-- bulletin-daikin-tsb-2024-006-ecm-blower-firmware:0000:3b7525377a
-- bulletin-r-454b-overview:0000:5abf4e6fa7
-- bulletin-honeywell-tsb-2024-011-ecm-blower-firmware:0000:903113f43b
+- anchor-doe-residential-cac-rule:0081:4e39eaed2c
+- anchor-epa-aim-act-final-rule:0003:42a22460b1
+- anchor-epa-aim-act-final-rule:0002:04894e7d5f
+- anchor-epa-aim-act-final-rule:0001:af9f4e07c2
 synthesizer: llm
 ---
 
@@ -23,39 +23,41 @@ synthesizer: llm
 
 ## Summary
 
-EPA's Significant New Alternatives Policy (SNAP) program evaluates and regulates substitutes for ozone-depleting substances, including refrigerants used in HVAC equipment. In the context of current distributor operations, the most operationally significant regulatory action is the **Technology Transitions Rule** issued under the [[regulations/aim-act]], which sets GWP ceilings on refrigerants used in new equipment manufacture. [[refrigerants/r-410a]] (GWP ~2088) does not meet the sub-700 GWP threshold required for new residential and light-commercial equipment [bulletin-epa-aim-act-summary:0000:2219085edc]. Leading compliant replacements are [[refrigerants/r-454b]] (GWP ~466) and [[refrigerants/r-32]] (GWP ~675) [bulletin-epa-aim-act-summary:0000:2219085edc][bulletin-r-454b-overview:0000:5abf4e6fa7][bulletin-r-32-transition-overview:0000:29e90451bd].
+The Significant New Alternatives Policy (SNAP) Program operates under Section 612 of the Clean Air Act (CAA), requiring EPA to evaluate substitutes for ozone-depleting chemicals in a comparative risk framework. EPA classifies substitutes as acceptable, acceptable subject to use conditions, acceptable subject to narrowed use limits, or unacceptable (prohibited) for specific end uses [anchor-epa-snap-rule-23-summary:0000:4cd1700304]. The evaluation criteria include flammability, toxicity, ecosystem impacts, local air quality, and global atmospheric effects [anchor-epa-snap-rule-23-summary:0000:4cd1700304].
 
-The broader [[regulations/aim-act]] also phases down bulk HFC production and import allowances against a 2011–2013 baseline, compressing [[refrigerants/r-410a]] supply and driving up service-refill costs over time [bulletin-epa-aim-act-summary:0000:2219085edc].
+SNAP directly governs which refrigerants may be used in HVAC/R equipment sold in the U.S. market by identifying and publishing approved refrigerant lists [anchor-doe-residential-cac-rule:0024:4660750284]. Manufacturers have cited the SNAP Program as a source of regulatory burden alongside DOE energy conservation standards, since it restricts which refrigerants are permissible in new equipment designs [anchor-doe-residential-cac-rule:0106:9587f905d2].
 
-_No source coverage for SNAP program history or the full listing of approved/unacceptable substitutes beyond what is noted above._
+SNAP operates alongside — but is distinct from — the [[regulations/aim-act]], which controls bulk HFC production and import allowances and sets equipment-level GWP limits through the Technology Transitions Rule. The AIM Act Technology Transitions Rule effectively supersedes earlier SNAP listings for the most commercially significant equipment categories, establishing hard GWP cutoffs rather than a substitute-by-substitute approval process [bulletin-epa-aim-act-summary:0000:2219085edc].
+
+SNAP Rule 23 (finalized April 23, 2021) added new listings for the refrigeration and air conditioning sector, listing certain substances as acceptable subject to use conditions or acceptable with narrowed use conditions [anchor-epa-snap-rule-23-summary:0000:4cd1700304]. Note that prior SNAP rulemakings (e.g., April 10, 2015) introduced allowances for flammable refrigerants in specific applications [anchor-doe-residential-cac-rule:0106:9587f905d2].
 
 ## Effective Dates
 
-Key regulatory dates driven by the Technology Transitions Rule under the [[regulations/aim-act]] [bulletin-epa-aim-act-summary:0000:2219085edc][bulletin-r-410a-phase-out-timeline:0000:ef1c9a2973]:
+SNAP Rule 23 was finalized on **April 23, 2021** [anchor-epa-snap-rule-23-summary:0000:4cd1700304].
 
-| Date | Event |
-|------|-------|
-| Through 2024-12-31 | [[refrigerants/r-410a]] residential/light-commercial equipment may be manufactured and imported; distributor inventory builds |
-| **2025-01-01** | New manufacture and import of [[refrigerants/r-410a]] residential AC and heat pump equipment prohibited (GWP < 700 cutoff) |
-| 2025–2026 | [[refrigerants/r-410a]] bulk refrigerant prices expected to climb 20–60% as AIM Act allowances compress to 60% of baseline |
-| **2026-01-01** | VRF equipment GWP < 700 cutoff phases in |
-| 2025–2027 | Chillers and industrial process refrigeration: category-specific cutoff dates |
-| 2029+ | Allowance cap drops to 30% of baseline; reclaimed-refrigerant programs take larger share of service supply |
-| 2036+ | Long-term floor at 15% of baseline |
+For the broader AIM Act Technology Transitions Rule — which builds on SNAP authority and establishes the most operationally significant current deadlines — restrictions take effect by equipment subsector [anchor-epa-aim-act-final-rule:0002:04894e7d5f]:
 
-Service refills of [[refrigerants/r-410a]] in existing equipment remain legal after the 2025 manufacture cutoff [bulletin-epa-aim-act-summary:0000:2219085edc]. Distributor inventory on hand at 2024-12-31 may continue to be sold and installed [bulletin-r-410a-phase-out-timeline:0000:ef1c9a2973].
+- **January 1, 2025:** Earliest manufacture and import restrictions take effect (or model year 2025 for some motor vehicle AC, no earlier than one year after rule publication) [anchor-epa-aim-act-final-rule:0002:04894e7d5f].
+- **January 1, 2028:** Latest manufacture and import restrictions take effect across all covered sectors [anchor-epa-aim-act-final-rule:0002:04894e7d5f].
+- **Three years after manufacture/import restriction dates:** Sale, distribution, and export of products containing higher-GWP HFCs prohibited [anchor-epa-aim-act-final-rule:0002:04894e7d5f].
+- **Calendar year 2025 data (reports due March 31, 2026):** Annual reporting requirements begin for manufacturers and importers of covered RACHP equipment [anchor-epa-aim-act-final-rule:0003:42a22460b1].
+
+For distributors, the operative cliff is **January 1, 2025**, after which new [[refrigerants/r-410a]] residential AC and heat pump equipment cannot be manufactured or imported. R-410A inventory already held at December 31, 2024 may continue to be sold and installed [bulletin-r-410a-phase-out-timeline:0000:ef1c9a2973].
 
 ## Affected Equipment
 
-**Residential and light-commercial AC and heat pumps** are the first and largest affected category, with new manufacture restricted to GWP < 700 refrigerants as of January 1, 2025 [bulletin-epa-aim-act-summary:0000:2219085edc]. OEM transition choices by platform [bulletin-r-454b-overview:0000:5abf4e6fa7][bulletin-r-32-transition-overview:0000:29e90451bd]:
+SNAP and the associated AIM Act Technology Transitions Rule cover the full RACHP (Refrigeration, Air Conditioning, and Heat Pump) sector. Key categories and their GWP cutoffs [bulletin-epa-aim-act-summary:0000:2219085edc]:
 
-- **[[refrigerants/r-454b]] adopters:** [[manufacturers/carrier]], [[manufacturers/trane]], [[manufacturers/lennox]], [[manufacturers/bryant]]; partial adoption by [[manufacturers/rheem]] and [[manufacturers/york]]
-- **[[refrigerants/r-32]] adopters:** [[manufacturers/daikin]], [[manufacturers/mitsubishi]], [[manufacturers/goodman]], [[manufacturers/amana]]; some [[manufacturers/rheem]] and [[manufacturers/york]] lines
+| Equipment Category | GWP Limit | Effective Date |
+|---|---|---|
+| Residential & light commercial AC / heat pumps | < 700 | January 1, 2025 |
+| Variable refrigerant flow (VRF) systems | < 700 | January 1, 2026 |
+| Chillers, industrial process refrigeration | Category-specific | 2025–2027 |
 
-**Variable refrigerant flow (VRF):** GWP < 700 cutoff phases in by January 1, 2026 [bulletin-epa-aim-act-summary:0000:2219085edc].
+[[refrigerants/r-410a]] (GWP ~2088) does not qualify under the < 700 threshold. Primary compliant replacements are [[refrigerants/r-454b]] (GWP ~466) and [[refrigerants/r-32]] (GWP ~675) [bulletin-epa-aim-act-summary:0000:2219085edc].
 
-**Chillers and industrial process refrigeration:** category-specific cutoff dates falling between 2025 and 2027 [bulletin-epa-aim-act-summary:0000:2219085edc].
+Labeling requirements apply to **all** new products and components using HFCs, taking effect on the same date as the applicable manufacture and import restriction. Replacement components using higher-GWP HFCs must be labeled "for servicing existing equipment only" [anchor-epa-aim-act-final-rule:0003:42a22460b1].
 
-**Existing equipment:** not directly affected by manufacture cutoffs. [[refrigerants/r-410a]] service refills remain legal; however, tightening allowances will pressure bulk supply costs progressively through the 2020s [bulletin-epa-aim-act-summary:0000:2219085edc][bulletin-r-410a-phase-out-timeline:0000:ef1c9a2973].
+Critically, components used to **repair existing RACHP systems** are not subject to manufacture, import, sale, distribution, or export restrictions — service refills of R-410A remain legal after the 2025 manufacture cutoff [anchor-epa-aim-act-final-rule:0002:04894e7d5f][bulletin-epa-aim-act-summary:0000:2219085edc].
 
-A2L-classified replacements ([[refrigerants/r-32]] and [[refrigerants/r-454b]]) require A2L-rated recovery machines, gauges, and leak detectors, plus installer training per UL 60335-2-40 [bulletin-r-32-transition-overview:0000:29e90451bd][bulletin-r-454b-overview:0000:5abf4e6fa7]. See [[procedures/r-410a-retrofit-workflow]] for distributor-side transition procedures.
+Manufacturers across the OEM landscape — including [[manufacturers/carrier]], [[manufacturers/trane]], [[manufacturers/lennox]], [[manufacturers/daikin]], [[manufacturers/rheem]], [[manufacturers/goodman]], and [[manufacturers/york]] — are transitioning new residential equipment lines to compliant refrigerants ahead of or in response to these deadlines. See [[procedures/r-410a-retrofit-workflow]] for distributor-side transition handling.
