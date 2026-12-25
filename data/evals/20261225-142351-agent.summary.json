@@ -1,0 +1,1116 @@
+{
+  "run_id": "20261225-142351-agent",
+  "mode": "agent",
+  "k": 10,
+  "generated_at": "2026-12-25T19:37:25+00:00",
+  "n_questions": 30,
+  "recall_at_5": 0.9666666666666667,
+  "recall_at_10": 1.0,
+  "mrr": 0.9333333333333333,
+  "citation_precision": 0.4864550264550264,
+  "citation_recall": 0.9666666666666667,
+  "claim_coverage": null,
+  "unsupported_claims_total": null,
+  "latency_p50_ms": 9689,
+  "latency_p95_ms": 23977,
+  "avg_input_tokens": 14502.5,
+  "avg_output_tokens": 1515.2,
+  "avg_cost_usd": 0.0023406666666666667,
+  "by_qid": [
+    {
+      "qid": "q01",
+      "question": "What is the timeline for the R-410A manufacture cutoff for new residential AC equipment?",
+      "expected_source_ids": [
+        "bulletin-epa-aim-act-summary",
+        "bulletin-r-410a-phase-out-timeline"
+      ],
+      "retrieved_source_ids": [
+        "bulletin-r-410a-phase-out-timeline",
+        "bulletin-epa-aim-act-summary",
+        "sop-r-410a-retrofit-customer-outreach",
+        "sop-r-410a-equipment-sell-through",
+        "email-internal-2026-07-29-r-410a-rule-change"
+      ],
+      "cited_source_ids": [
+        "bulletin-r-410a-phase-out-timeline",
+        "bulletin-epa-aim-act-summary",
+        "sop-r-410a-equipment-sell-through",
+        "email-internal-2026-07-29-r-410a-rule-change"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "latency_ms": 12988,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 13713,
+      "output_tokens": 1370,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 2452,
+      "error": null
+    },
+    {
+      "qid": "q02",
+      "question": "What refrigerants replace R-410A in 2025 model year Carrier, Trane, and Lennox residential equipment?",
+      "expected_source_ids": [
+        "bulletin-r-454b-overview",
+        "bulletin-trane-tsb-2024-002-r-32-launch"
+      ],
+      "retrieved_source_ids": [
+        "bulletin-epa-aim-act-summary",
+        "bulletin-r-410a-phase-out-timeline",
+        "email-carrier-enterprise-2024-10-28-carrier-r-410a-models-replaced",
+        "email-carrier-enterprise-2024-11-11-bryant-r-410a-models-replaced",
+        "email-goodman-distribution-2024-10-29-amana-r-410a-models-replaced",
+        "bulletin-r-454b-overview",
+        "email-carrier-enterprise-2024-10-28-carrier-r-410a-models-replaced",
+        "bulletin-epa-aim-act-summary",
+        "sop-r-410a-retrofit-customer-outreach",
+        "bulletin-r-32-transition-overview",
+        "bulletin-r-454b-overview",
+        "email-trane-supply-2024-11-11-trane-r-410a-models-replaced",
+        "bulletin-epa-aim-act-summary",
+        "bulletin-trane-tsb-2024-002-r-32-launch",
+        "bulletin-r-32-transition-overview",
+        "email-lennox-partsplus-2024-09-18-lennox-r-410a-models-replaced",
+        "bulletin-r-454b-overview",
+        "bulletin-epa-aim-act-summary",
+        "bulletin-r-410a-phase-out-timeline",
+        "bulletin-r-32-transition-overview"
+      ],
+      "cited_source_ids": [
+        "email-carrier-enterprise-2024-10-28-carrier-r-410a-models-replaced",
+        "email-carrier-enterprise-2024-11-11-bryant-r-410a-models-replaced",
+        "email-trane-supply-2024-11-11-trane-r-410a-models-replaced",
+        "bulletin-trane-tsb-2024-002-r-32-launch",
+        "email-lennox-partsplus-2024-09-18-lennox-r-410a-models-replaced",
+        "bulletin-r-454b-overview",
+        "bulletin-r-32-transition-overview"
+      ],
+      "recall_at_5": 0.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 0.16666666666666666,
+      "citation_precision": 0.2857142857142857,
+      "citation_recall": 1.0,
+      "latency_ms": 16527,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 14852,
+      "output_tokens": 1872,
+      "cache_read_input_tokens": 4904,
+      "cache_creation_input_tokens": 2452,
+      "error": null
+    },
+    {
+      "qid": "q03",
+      "question": "What is R-32's GWP and ASHRAE safety classification?",
+      "expected_source_ids": [
+        "bulletin-r-32-transition-overview"
+      ],
+      "retrieved_source_ids": [
+        "bulletin-r-32-transition-overview",
+        "bulletin-epa-aim-act-summary",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule",
+        "bulletin-r-454b-overview"
+      ],
+      "cited_source_ids": [
+        "bulletin-r-32-transition-overview"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_ms": 9708,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3343,
+      "output_tokens": 392,
+      "cache_read_input_tokens": 4904,
+      "cache_creation_input_tokens": 2452,
+      "error": null
+    },
+    {
+      "qid": "q04",
+      "question": "What is the difference in glide and charging requirements between R-32 and R-454B?",
+      "expected_source_ids": [
+        "bulletin-r-32-transition-overview",
+        "bulletin-r-454b-overview"
+      ],
+      "retrieved_source_ids": [
+        "bulletin-r-454b-overview",
+        "manual-synth-install-residential-condenser",
+        "bulletin-trane-tsb-2024-002-r-32-launch",
+        "bulletin-american-standard-tsb-2026-010-r-454b-liquid-charging-check",
+        "bulletin-bryant-tsb-2026-010-r-454b-liquid-charging-check",
+        "bulletin-r-32-transition-overview",
+        "bulletin-r-454b-overview",
+        "bulletin-goodman-tsb-2025-012-package-unit-model-change",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule",
+        "bulletin-bryant-tsb-2026-010-r-454b-liquid-charging-check",
+        "bulletin-american-standard-tsb-2026-010-r-454b-liquid-charging-check",
+        "bulletin-r-454b-overview",
+        "ticket-counter-notes-2024-q3"
+      ],
+      "cited_source_ids": [
+        "bulletin-r-32-transition-overview",
+        "bulletin-r-454b-overview",
+        "bulletin-bryant-tsb-2026-010-r-454b-liquid-charging-check",
+        "bulletin-american-standard-tsb-2026-010-r-454b-liquid-charging-check",
+        "manual-synth-install-residential-condenser",
+        "ticket-counter-notes-2024-q3#CN-2024Q3-029"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "citation_recall": 1.0,
+      "latency_ms": 19983,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 15870,
+      "output_tokens": 1707,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 2452,
+      "error": null
+    },
+    {
+      "qid": "q05",
+      "question": "Are R-410A service refills still legal after 2025-01-01?",
+      "expected_source_ids": [
+        "bulletin-epa-aim-act-summary",
+        "bulletin-r-410a-phase-out-timeline"
+      ],
+      "retrieved_source_ids": [
+        "bulletin-r-410a-phase-out-timeline",
+        "bulletin-epa-aim-act-summary",
+        "sop-r-410a-retrofit-customer-outreach",
+        "sop-r-410a-equipment-sell-through",
+        "email-internal-2026-07-29-r-410a-rule-change"
+      ],
+      "cited_source_ids": [
+        "bulletin-r-410a-phase-out-timeline",
+        "email-internal-2026-07-29-r-410a-rule-change",
+        "sop-r-410a-equipment-sell-through"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "citation_recall": 0.5,
+      "latency_ms": 14745,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 13148,
+      "output_tokens": 1711,
+      "cache_read_input_tokens": 4904,
+      "cache_creation_input_tokens": 2452,
+      "error": null
+    },
+    {
+      "qid": "q06",
+      "question": "Why must R-454B be charged in liquid phase from the cylinder?",
+      "expected_source_ids": [
+        "bulletin-r-454b-overview",
+        "bulletin-trane-tsb-2024-002-r-32-launch"
+      ],
+      "retrieved_source_ids": [
+        "manual-synth-install-residential-condenser",
+        "bulletin-r-454b-overview",
+        "bulletin-american-standard-tsb-2026-010-r-454b-liquid-charging-check",
+        "bulletin-bryant-tsb-2026-010-r-454b-liquid-charging-check",
+        "bulletin-trane-tsb-2024-002-r-32-launch",
+        "bulletin-r-454b-overview",
+        "bulletin-trane-tsb-2024-002-r-32-launch",
+        "manual-synth-install-residential-condenser",
+        "bulletin-american-standard-tsb-2026-010-r-454b-liquid-charging-check",
+        "bulletin-bryant-tsb-2026-010-r-454b-liquid-charging-ch"
+      ],
+      "cited_source_ids": [
+        "bulletin-r-454b-overview",
+        "bulletin-american-standard-tsb-2026-010-r-454b-liquid-charging-check",
+        "bulletin-bryant-tsb-2026-010-r-454b-liquid-charging-check",
+        "ticket-counter-notes-2024-q3#CN-2024Q3-029",
+        "ticket-counter-notes-2026-q2#CN-2026Q2-030",
+        "ticket-counter-notes-2026-q2#CN-2026Q2-028"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 0.5,
+      "citation_precision": 0.2,
+      "citation_recall": 0.5,
+      "latency_ms": 8908,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 10890,
+      "output_tokens": 1345,
+      "cache_read_input_tokens": 9808,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q07",
+      "question": "Which OEMs chose R-454B versus R-32 for their 2025 residential lineup?",
+      "expected_source_ids": [
+        "bulletin-r-32-transition-overview",
+        "bulletin-r-454b-overview"
+      ],
+      "retrieved_source_ids": [
+        "bulletin-r-454b-overview",
+        "bulletin-r-32-transition-overview",
+        "bulletin-epa-aim-act-summary",
+        "bulletin-r-410a-phase-out-timeline",
+        "spec-parts-a2l-mitigation-boards-2026-12",
+        "bulletin-trane-tsb-2024-002-r-32-launch",
+        "bulletin-r-454b-overview",
+        "email-carrier-enterprise-2024-11-11-bryant-r-410a-models-replaced",
+        "email-hills-distribution-2024-10-09-york-r-410a-models-replaced",
+        "email-carrier-enterprise-2024-10-28-carrier-r-410a-models-replaced",
+        "bulletin-goodman-tsb-2025-012-package-unit-model-change",
+        "email-goodman-distribution-2024-10-29-amana-r-410a-models-replaced",
+        "bulletin-epa-aim-act-summary",
+        "bulletin-r-410a-phase-out-timeline",
+        "bulletin-r-32-transition-overview",
+        "bulletin-epa-aim-act-summary",
+        "bulletin-r-454b-overview",
+        "bulletin-r-410a-phase-out-timeline",
+        "bulletin-r-32-transition-overview",
+        "sop-r-410a-retrofit-customer-outreach",
+        "email-goodman-distribution-2024-10-29-amana-r-410a-models-replaced",
+        "email-goodman-distribution-2024-11-05-goodman-r-410a-models-replaced",
+        "email-goodman-distribution-2024-09-23-daikin-r-410a-models-replaced",
+        "email-trane-supply-2024-11-29-american-standard-r-410a-models-replaced"
+      ],
+      "cited_source_ids": [
+        "email-carrier-enterprise-2024-10-28-carrier-r-410a-models-replaced",
+        "email-carrier-enterprise-2024-11-11-bryant-r-410a-models-replaced",
+        "email-trane-supply-2024-11-11-trane-r-410a-models-replaced",
+        "bulletin-trane-tsb-2024-002-r-32-launch",
+        "email-trane-supply-2024-11-29-american-standard-r-410a-models-replaced",
+        "email-lennox-partsplus-2024-09-18-lennox-r-410a-models-replaced",
+        "email-goodman-distribution-2024-09-23-daikin-r-410a-models-replaced",
+        "bulletin-r-32-transition-overview",
+        "email-goodman-distribution-2024-10-29-amana-r-410a-models-replaced",
+        "email-goodman-distribution-2024-11-05-goodman-r-410a-models-replaced",
+        "bulletin-goodman-tsb-2025-012-package-unit-model-change",
+        "email-gemaire-distributors-2024-10-28-rheem-r-410a-models-replaced",
+        "bulletin-r-454b-overview",
+        "email-hills-distribution-2024-10-09-york-r-410a-models-replaced"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.14285714285714285,
+      "citation_recall": 1.0,
+      "latency_ms": 18737,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 44303,
+      "output_tokens": 3160,
+      "cache_read_input_tokens": 9808,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q08",
+      "question": "What does our R-410A pre-buy policy require in terms of customer eligibility?",
+      "expected_source_ids": [
+        "sop-refrigerant-pre-buy-guidance"
+      ],
+      "retrieved_source_ids": [
+        "sop-refrigerant-pre-buy-guidance",
+        "email-ransom-air-2025-01-24-refrigerant-price-lock",
+        "email-gibbs-commercial-hvac-2026-04-20-refrigerant-price-lock",
+        "sop-r-410a-retrofit-customer-outreach",
+        "sop-epa-608-refrigerant-sales",
+        "email-internal-2026-07-29-r-410a-rule-change"
+      ],
+      "cited_source_ids": [
+        "sop-refrigerant-pre-buy-guidance",
+        "email-internal-2026-07-29-r-410a-rule-change"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "latency_ms": 9219,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 10634,
+      "output_tokens": 1253,
+      "cache_read_input_tokens": 9808,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q09",
+      "question": "What's our tariff response playbook when a supplier announces a 7% price increase?",
+      "expected_source_ids": [
+        "sop-tariff-response-playbook"
+      ],
+      "retrieved_source_ids": [
+        "sop-tariff-response-playbook",
+        "sop-supplier-bulletin-triage",
+        "sop-price-book-update-procedure",
+        "email-carrier-tariff-passthrough-2025-03",
+        "sop-supplier-consolidation-post-mna"
+      ],
+      "cited_source_ids": [
+        "sop-tariff-response-playbook",
+        "sop-supplier-bulletin-triage",
+        "sop-price-book-update-procedure",
+        "email-dobbs-refrigeration-air-2025-07-14-tariff-question",
+        "email-walton-commercial-hvac-2026-08-19-tariff-question",
+        "email-carrier-tariff-passthrough-2025-03"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.16666666666666666,
+      "citation_recall": 1.0,
+      "latency_ms": 12580,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 9171,
+      "output_tokens": 2106,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q10",
+      "question": "How does our warranty claim escalation flow handle a SKU outside the standard OEM warranty window?",
+      "expected_source_ids": [
+        "sop-warranty-claim-escalation"
+      ],
+      "retrieved_source_ids": [
+        "sop-warranty-claim-escalation",
+        "sop-supplier-defective-returns",
+        "bulletin-york-tsb-2024-010-run-capacitor-tolerance",
+        "bulletin-goodman-tsb-2024-012-run-capacitor-tolerance",
+        "bulletin-bryant-tsb-2025-013-reversing-valve-test",
+        "sop-warranty-claim-escalation",
+        "sop-supplier-defective-returns",
+        "ticket-warranty-claims-2025-q3",
+        "bulletin-trane-tsb-2024-010-txv-sticking",
+        "ticket-warranty-claims-2025-q2",
+        "ticket-warranty-claims-2024-q4",
+        "email-ritchie-enginee"
+      ],
+      "cited_source_ids": [
+        "sop-warranty-claim-escalation",
+        "sop-supplier-defective-returns",
+        "bulletin-york-tsb-2024-010-run-capacitor-tolerance",
+        "bulletin-goodman-tsb-2024-012-run-capacitor-tolerance",
+        "bulletin-bryant-tsb-2025-013-reversing-valve-test"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.2,
+      "citation_recall": 1.0,
+      "latency_ms": 9670,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 7974,
+      "output_tokens": 1616,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q11",
+      "question": "What's the 90-day timeline for consolidating supplier relationships after an acquisition?",
+      "expected_source_ids": [
+        "sop-supplier-consolidation-post-mna"
+      ],
+      "retrieved_source_ids": [
+        "sop-supplier-consolidation-post-mna",
+        "bulletin-r-410a-phase-out-timeline",
+        "sop-warranty-claim-escalation",
+        "sop-tariff-response-playbook",
+        "sop-price-book-update-procedure"
+      ],
+      "cited_source_ids": [
+        "sop-supplier-consolidation-post-mna"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_ms": 9403,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 5020,
+      "output_tokens": 1256,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q12",
+      "question": "How do we triage incoming supplier bulletins and tag them for action?",
+      "expected_source_ids": [
+        "sop-supplier-bulletin-triage"
+      ],
+      "retrieved_source_ids": [
+        "sop-supplier-bulletin-triage",
+        "sop-tariff-response-playbook",
+        "bulletin-r-410a-phase-out-timeline",
+        "sop-warranty-claim-escalation",
+        "bulletin-goodman-tsb-2025-012-package-unit-model-change",
+        "sop-supplier-bulletin-triage",
+        "sop-tariff-response-playbook",
+        "sop-warranty-claim-escalation",
+        "sop-new-customer-onboarding",
+        "sop-r-410a-retrofit-customer-outreach"
+      ],
+      "cited_source_ids": [
+        "sop-supplier-bulletin-triage",
+        "sop-tariff-response-playbook"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "latency_ms": 8328,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 7959,
+      "output_tokens": 1330,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q13",
+      "question": "How do we reach out to contractors with heavy R-410A exposure about replacement quotes?",
+      "expected_source_ids": [
+        "sop-r-410a-retrofit-customer-outreach"
+      ],
+      "retrieved_source_ids": [
+        "sop-r-410a-retrofit-customer-outreach",
+        "bulletin-r-410a-phase-out-timeline",
+        "email-trane-supply-2024-11-29-american-standard-r-410a-models-replaced",
+        "email-gemaire-distributors-2024-10-28-rheem-r-410a-models-replaced",
+        "email-goodman-distribution-2024-09-23-daikin-r-410a-models-replaced",
+        "bulletin-r-410a-phase-out-timeline",
+        "sop-r-410a-retrofit-customer-outreach",
+        "bulletin-epa-aim-act-summary",
+        "sop-refrigerant-pre-buy-guidance",
+        "sop-r-410a-equipment-sell-through",
+        "sop-r-410a-retrofit-customer-outreach",
+        "spec-refrigerant-price-history-2024-2026",
+        "spec-refrigerant-price-sheet-2026-12",
+        "email-carrier-enterprise-2024-02-05-price-increase-bryant",
+        "email-goodman-distribution-2023-12-26-price-increase-amana"
+      ],
+      "cited_source_ids": [
+        "sop-r-410a-retrofit-customer-outreach",
+        "bulletin-r-410a-phase-out-timeline",
+        "email-trane-supply-2024-11-29-american-standard-r-410a-models-replaced",
+        "email-gemaire-distributors-2024-10-28-rheem-r-410a-models-replaced",
+        "email-goodman-distribution-2024-09-23-daikin-r-410a-models-replaced",
+        "email-goodman-distribution-2024-10-29-amana-r-410a-models-replaced",
+        "email-lennox-partsplus-2024-09-18-lennox-r-410a-models-replaced",
+        "sop-r-410a-equipment-sell-through",
+        "sop-refrigerant-pre-buy-guidance"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.1111111111111111,
+      "citation_recall": 1.0,
+      "latency_ms": 25002,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 60893,
+      "output_tokens": 3896,
+      "cache_read_input_tokens": 14712,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q14",
+      "question": "What is the maximum R-410A pre-buy quantity we allow per customer?",
+      "expected_source_ids": [
+        "sop-refrigerant-pre-buy-guidance"
+      ],
+      "retrieved_source_ids": [
+        "sop-refrigerant-pre-buy-guidance",
+        "email-ransom-air-2025-01-24-refrigerant-price-lock",
+        "email-gibbs-commercial-hvac-2026-04-20-refrigerant-price-lock",
+        "sop-r-410a-retrofit-customer-outreach",
+        "email-gemaire-distributors-2024-10-28-rheem-r-410a-models-replaced",
+        "email-internal-2026-07-29-r-410a-rule-change",
+        "ticket-counter-notes-2026-q2",
+        "ticket-counter-notes-2026-q2",
+        "spec-refrigerant-price-history-2024-2026",
+        "spec-refrigerant-price-sheet-2026-12",
+        "ticket-counter-notes-2025-q3",
+        "ticket-counter-notes-2025-q3"
+      ],
+      "cited_source_ids": [
+        "sop-refrigerant-pre-buy-guidance",
+        "email-internal-2026-07-29-r-410a-rule-change",
+        "ticket-counter-notes-2025-q3#CN-2025Q3-032"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "citation_recall": 1.0,
+      "latency_ms": 22890,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 20969,
+      "output_tokens": 1602,
+      "cache_read_input_tokens": 12260,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q15",
+      "question": "What did Lennox say about Q1 2025 condenser allocations for our account?",
+      "expected_source_ids": [
+        "email-lennox-2025-q1-allocations"
+      ],
+      "retrieved_source_ids": [
+        "email-lennox-2025-q1-allocations",
+        "sop-tariff-response-playbook",
+        "sop-supplier-consolidation-post-mna",
+        "ticket-counter-notes-2025-q4",
+        "bulletin-lennox-tsb-2025-011-line-set-reuse"
+      ],
+      "cited_source_ids": [
+        "email-lennox-2025-q1-allocations"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_ms": 7092,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 10211,
+      "output_tokens": 1062,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q16",
+      "question": "What is Carrier's 2025-03 tariff pass-through magnitude and effective date?",
+      "expected_source_ids": [
+        "email-carrier-tariff-passthrough-2025-03"
+      ],
+      "retrieved_source_ids": [
+        "email-carrier-tariff-passthrough-2025-03",
+        "email-carrier-enterprise-2025-04-28-price-increase-bryant",
+        "sop-tariff-response-playbook",
+        "email-goodman-distribution-2025-03-31-price-increase-amana",
+        "email-goodman-distribution-2025-02-18-price-increase-amana"
+      ],
+      "cited_source_ids": [
+        "email-carrier-tariff-passthrough-2025-03"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_ms": 8121,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4375,
+      "output_tokens": 716,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q17",
+      "question": "Which Carrier model series are affected by the Section 301 tariff pass-through?",
+      "expected_source_ids": [
+        "email-carrier-tariff-passthrough-2025-03"
+      ],
+      "retrieved_source_ids": [
+        "email-carrier-tariff-passthrough-2025-03",
+        "sop-tariff-response-playbook",
+        "email-carrier-enterprise-2024-10-28-carrier-r-410a-models-replaced",
+        "spec-price-book-carrier-air-conditioners-2026-12",
+        "spec-price-book-carrier-heat-pumps-2026-12"
+      ],
+      "cited_source_ids": [
+        "email-carrier-tariff-passthrough-2025-03",
+        "sop-tariff-response-playbook"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "latency_ms": 10334,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 5825,
+      "output_tokens": 776,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q18",
+      "question": "How many EL16XC1 R-410A terminal-inventory units does Lennox have left for us?",
+      "expected_source_ids": [
+        "email-lennox-2025-q1-allocations"
+      ],
+      "retrieved_source_ids": [
+        "email-lennox-2025-q1-allocations",
+        "ticket-warranty-claims-2024-q2",
+        "ticket-warranty-claims-2024-q2",
+        "ticket-warranty-claims-2026-q3",
+        "email-lennox-partsplus-2024-09-18-lennox-r-410a-models-replaced",
+        "email-lennox-2025-q1-allocations",
+        "ticket-warranty-claims-2024-q3",
+        "ticket-warranty-claims-2024-q2",
+        "ticket-warranty-claims-2026-q3",
+        "ticket-warranty-claims-2024-q2"
+      ],
+      "cited_source_ids": [
+        "email-lennox-2025-q1-allocations"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_ms": 13474,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 12994,
+      "output_tokens": 1674,
+      "cache_read_input_tokens": 9808,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q19",
+      "question": "What categories carry allocation risk when we consolidate suppliers post-acquisition?",
+      "expected_source_ids": [
+        "sop-supplier-consolidation-post-mna"
+      ],
+      "retrieved_source_ids": [
+        "sop-supplier-consolidation-post-mna",
+        "sop-tariff-response-playbook",
+        "sop-refrigerant-pre-buy-guidance",
+        "email-goodman-distribution-2024-06-10-daikin-allocation-notice",
+        "sop-supplier-bulletin-triage",
+        "email-trane-supply-2025-07-09-trane-allocation-notice",
+        "ticket-counter-notes-2025-q1",
+        "ticket-counter-notes-2026-q4"
+      ],
+      "cited_source_ids": [
+        "email-lennox-2025-q1-allocations",
+        "email-trane-supply-2025-07-09-trane-allocation-notice",
+        "ticket-counter-notes-2025-q1#CN-2025Q1-018",
+        "email-goodman-distribution-2024-06-10-daikin-allocation-notice",
+        "sop-refrigerant-pre-buy-guidance",
+        "email-arkema-2025-02-25-r-32-supply-plan",
+        "sop-supplier-consolidation-post-mna"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.14285714285714285,
+      "citation_recall": 1.0,
+      "latency_ms": 24868,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 82485,
+      "output_tokens": 4585,
+      "cache_read_input_tokens": 14712,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q20",
+      "question": "What is the field-replacement procedure for the condenser fan motor on a Carrier 24ABC6?",
+      "expected_source_ids": [
+        "bulletin-carrier-tsb-2024-007-fan-motor"
+      ],
+      "retrieved_source_ids": [
+        "bulletin-carrier-tsb-2024-007-fan-motor",
+        "ticket-warranty-claims-2026-q3",
+        "manual-synth-install-residential-condenser",
+        "ticket-warranty-claims-2024-q3",
+        "bulletin-heil-tsb-2025-012-condenser-fan-motor-replacement"
+      ],
+      "cited_source_ids": [
+        "bulletin-carrier-tsb-2024-007-fan-motor",
+        "ticket-warranty-claims-2024-q3#WC-2024Q3-032"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "latency_ms": 7178,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 5420,
+      "output_tokens": 1273,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q21",
+      "question": "What fixes the Lennox iComfort S30 thermostat Wi-Fi loss after a brownout?",
+      "expected_source_ids": [
+        "bulletin-lennox-tsb-2024-001-icomfort"
+      ],
+      "retrieved_source_ids": [
+        "bulletin-lennox-tsb-2024-001-icomfort",
+        "ticket-counter-notes-2025-q1",
+        "ticket-counter-notes-2024-q1",
+        "ticket-counter-notes-2025-q3",
+        "ticket-counter-notes-2025-q4"
+      ],
+      "cited_source_ids": [
+        "bulletin-lennox-tsb-2024-001-icomfort",
+        "ticket-counter-notes-2025-q1#CN-2025Q1-010",
+        "ticket-counter-notes-2024-q1#CN-2024Q1-033"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "citation_recall": 1.0,
+      "latency_ms": 6492,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3641,
+      "output_tokens": 899,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q22",
+      "question": "What is the refrigerant charge weight for a 3.0-ton Trane 4TWR8 heat pump?",
+      "expected_source_ids": [
+        "bulletin-trane-tsb-2024-002-r-32-launch"
+      ],
+      "retrieved_source_ids": [
+        "bulletin-trane-tsb-2024-002-r-32-launch",
+        "spec-price-book-trane-heat-pumps-2026-12",
+        "bulletin-trane-tsb-2025-012-reversing-valve-test",
+        "spec-price-book-trane-air-conditioners-2026-12",
+        "bulletin-r-454b-overview",
+        "spec-price-book-trane-heat-pumps-2026-12",
+        "spec-price-book-lennox-air-conditioners-2026-12",
+        "spec-price-book-bryant-air-conditioners-2026-12",
+        "spec-price-book-lennox-heat-pumps-2026-12",
+        "spec-price-book-carrier-heat-pumps-2026-12"
+      ],
+      "cited_source_ids": [
+        "bulletin-trane-tsb-2024-002-r-32-launch"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_ms": 6782,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 6834,
+      "output_tokens": 845,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q23",
+      "question": "What service tools are required to work on R-454B equipment?",
+      "expected_source_ids": [
+        "bulletin-r-454b-overview",
+        "bulletin-trane-tsb-2024-002-r-32-launch"
+      ],
+      "retrieved_source_ids": [
+        "bulletin-trane-tsb-2024-002-r-32-launch",
+        "email-legacy-hvac-r-services-2026-11-25-a2l-training-request",
+        "email-eldridge-commercial-hvac-llc-2025-02-13-a2l-training-request",
+        "bulletin-r-454b-overview",
+        "bulletin-lennox-tsb-2025-010-a2l-board-diagnostics",
+        "bulletin-trane-tsb-2024-002-r-32-launch",
+        "bulletin-r-454b-overview",
+        "bulletin-r-32-transition-overview",
+        "email-legacy-hvac-r-services-2026-11-25-a2l-training-request",
+        "email-eldridge-commercial-hvac-llc-2025-02-13-a2l-training-request"
+      ],
+      "cited_source_ids": [
+        "bulletin-trane-tsb-2024-002-r-32-launch",
+        "bulletin-r-454b-overview",
+        "bulletin-r-32-transition-overview",
+        "email-eldridge-commercial-hvac-llc-2025-02-13-a2l-training-request"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "latency_ms": 8807,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 10150,
+      "output_tokens": 1544,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q24",
+      "question": "What is the proper nitrogen pressure-test procedure for a new residential install?",
+      "expected_source_ids": [
+        "manual-synth-install-residential-condenser"
+      ],
+      "retrieved_source_ids": [
+        "manual-synth-install-residential-condenser",
+        "bulletin-trane-tsb-2026-010-line-set-reuse",
+        "bulletin-goodman-tsb-2026-011-line-set-reuse",
+        "bulletin-lennox-tsb-2025-011-line-set-reuse",
+        "bulletin-carrier-tsb-2025-012-line-set-reuse",
+        "manual-synth-install-residential-condenser",
+        "bulletin-trane-tsb-2026-010-line-set-reuse",
+        "bulletin-goodman-tsb-2026-011-line-set-reuse",
+        "bulletin-lennox-tsb-2025-011-line-set-reuse",
+        "bulletin-carrier-tsb-2025-012-line-set-reuse"
+      ],
+      "cited_source_ids": [
+        "manual-synth-install-residential-condenser",
+        "bulletin-trane-tsb-2026-010-line-set-reuse",
+        "bulletin-goodman-tsb-2026-011-line-set-reuse",
+        "bulletin-lennox-tsb-2025-011-line-set-reuse",
+        "bulletin-carrier-tsb-2025-012-line-set-reuse",
+        "bulletin-lg-tsb-2025-010-minisplit-flare-connections",
+        "bulletin-fujitsu-tsb-2026-010-minisplit-flare-connections",
+        "bulletin-mitsubishi-tsb-2025-010-minisplit-flare-connections",
+        "bulletin-mrcool-tsb-2026-010-minisplit-flare-connections"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.1111111111111111,
+      "citation_recall": 1.0,
+      "latency_ms": 8921,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 8770,
+      "output_tokens": 1210,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q25",
+      "question": "What's the target subcooling range at startup on a residential split-system condenser?",
+      "expected_source_ids": [
+        "manual-synth-install-residential-condenser"
+      ],
+      "retrieved_source_ids": [
+        "manual-synth-install-residential-condenser",
+        "ticket-warranty-claims-2024-q3",
+        "ticket-warranty-claims-2025-q3",
+        "ticket-warranty-claims-2025-q2",
+        "ticket-warranty-claims-2025-q2"
+      ],
+      "cited_source_ids": [
+        "manual-synth-install-residential-condenser"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "latency_ms": 4489,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 3860,
+      "output_tokens": 500,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q26",
+      "question": "Why must service techs triple-evacuate to 500 microns before charging?",
+      "expected_source_ids": [
+        "manual-synth-install-residential-condenser"
+      ],
+      "retrieved_source_ids": [
+        "manual-synth-install-residential-condenser",
+        "bulletin-carrier-tsb-2025-012-line-set-reuse",
+        "bulletin-lennox-tsb-2025-011-line-set-reuse",
+        "bulletin-goodman-tsb-2026-011-line-set-reuse",
+        "bulletin-trane-tsb-2026-010-line-set-reuse",
+        "manual-synth-install-residential-condenser",
+        "ticket-warranty-claims-2026-q2",
+        "ticket-warranty-claims-2025-q3",
+        "ticket-warranty-claims-2024-q3",
+        "ticket-warranty-claims-2024-q3",
+        "ticket-warranty-claims-2024-q2",
+        "bulletin-copeland-tsb-2025-010-scroll-replacement-cleanup",
+        "bulletin-danfoss-tsb-2026-011-scroll-replacement-cleanup",
+        "bulletin-lennox-tsb-2024-010-evaporator-coil-leaks",
+        "bulletin-carrier-tsb-2024-010-evaporator-coil-leaks",
+        "bulletin-rheem-tsb-2025-010-evapora"
+      ],
+      "cited_source_ids": [
+        "manual-synth-install-residential-condenser",
+        "bulletin-carrier-tsb-2025-012-line-set-reuse",
+        "bulletin-lennox-tsb-2025-011-line-set-reuse",
+        "bulletin-goodman-tsb-2026-011-line-set-reuse",
+        "bulletin-trane-tsb-2026-010-line-set-reuse",
+        "bulletin-copeland-tsb-2025-010-scroll-replacement-cleanup"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.16666666666666666,
+      "citation_recall": 1.0,
+      "latency_ms": 11576,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 10964,
+      "output_tokens": 1385,
+      "cache_read_input_tokens": 9808,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q27",
+      "question": "What iComfort S30 firmware version restores Wi-Fi reconnection after a brownout event?",
+      "expected_source_ids": [
+        "bulletin-lennox-tsb-2024-001-icomfort"
+      ],
+      "retrieved_source_ids": [
+        "bulletin-lennox-tsb-2024-001-icomfort",
+        "sop-warranty-claim-escalation",
+        "ticket-counter-notes-2025-q3",
+        "ticket-counter-notes-2025-q4",
+        "spec-parts-smart-thermostats-2026-12"
+      ],
+      "cited_source_ids": [
+        "bulletin-lennox-tsb-2024-001-icomfort",
+        "sop-warranty-claim-escalation"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "latency_ms": 5277,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4040,
+      "output_tokens": 689,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q28",
+      "question": "What is the AIM Act allowance schedule for HFCs from 2024 through 2036?",
+      "expected_source_ids": [
+        "bulletin-epa-aim-act-summary"
+      ],
+      "retrieved_source_ids": [
+        "bulletin-epa-aim-act-summary",
+        "anchor-epa-aim-act-final-rule",
+        "bulletin-r-410a-phase-out-timeline",
+        "anchor-epa-aim-act-final-rule",
+        "sop-refrigerant-pre-buy-guidance",
+        "anchor-epa-aim-act-final-rule",
+        "bulletin-epa-aim-act-summary",
+        "bulletin-r-410a-phase-out-timeline",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule"
+      ],
+      "cited_source_ids": [
+        "bulletin-epa-aim-act-summary",
+        "bulletin-r-410a-phase-out-timeline"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.5,
+      "citation_recall": 1.0,
+      "latency_ms": 11064,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 14380,
+      "output_tokens": 1527,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q29",
+      "question": "What is the Technology Transitions Rule GWP cutoff for new residential AC and heat pumps and when does it take effect?",
+      "expected_source_ids": [
+        "bulletin-epa-aim-act-summary"
+      ],
+      "retrieved_source_ids": [
+        "bulletin-epa-aim-act-summary",
+        "bulletin-r-410a-phase-out-timeline",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule",
+        "bulletin-epa-aim-act-summary",
+        "anchor-epa-aim-act-final-rule",
+        "bulletin-r-410a-phase-out-timeline",
+        "anchor-epa-aim-act-final-rule"
+      ],
+      "cited_source_ids": [
+        "bulletin-epa-aim-act-summary",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule",
+        "bulletin-r-410a-phase-out-timeline"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 1.0,
+      "citation_precision": 0.3333333333333333,
+      "citation_recall": 1.0,
+      "latency_ms": 6586,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 4239,
+      "output_tokens": 835,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    },
+    {
+      "qid": "q30",
+      "question": "Can R-410A equipment manufactured before 2025-01-01 still be sold and installed after that date?",
+      "expected_source_ids": [
+        "bulletin-epa-aim-act-summary",
+        "bulletin-r-410a-phase-out-timeline"
+      ],
+      "retrieved_source_ids": [
+        "email-internal-2026-07-29-r-410a-rule-change",
+        "sop-r-410a-equipment-sell-through",
+        "bulletin-epa-aim-act-summary",
+        "bulletin-r-410a-phase-out-timeline",
+        "anchor-epa-aim-act-final-rule",
+        "bulletin-epa-aim-act-summary",
+        "bulletin-r-410a-phase-out-timeline",
+        "sop-r-410a-equipment-sell-through",
+        "email-internal-2026-07-29-r-410a-rule-change",
+        "email-goodman-distribution-2024-09-23-daikin-r-410a-models-replaced"
+      ],
+      "cited_source_ids": [
+        "bulletin-r-410a-phase-out-timeline",
+        "bulletin-epa-aim-act-summary",
+        "sop-r-410a-equipment-sell-through",
+        "email-internal-2026-07-29-r-410a-rule-change",
+        "anchor-epa-aim-act-final-rule"
+      ],
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "citation_precision": 0.4,
+      "citation_recall": 1.0,
+      "latency_ms": 9970,
+      "model": "claude-haiku-5-5",
+      "input_tokens": 8148,
+      "output_tokens": 1320,
+      "cache_read_input_tokens": 7356,
+      "cache_creation_input_tokens": 0,
+      "error": null
+    }
+  ]
+}

@@ -99,7 +99,7 @@ procedures, and internal SOPs:
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Keyword search only (BM25) | 1.000 | 1.000 | 0.951 | ~140 ms | $0 |
 | Hybrid (BM25 + Voyage) | 1.000 | 1.000 | **0.967** | ~340 ms | <$0.001 |
-| Agent loop + hybrid retrieval (Sonnet 4.6) | 0.900 | 1.000 | 0.868 | ~22 s | ~$0.05 |
+| Agent loop + hybrid retrieval (Haiku 5.5) | 0.967 | 1.000 | 0.933 | ~10 s | ~$0.002 |
 
 All three rows are single runs from 2026-12-25 on the same index of 1,381 chunks.
 The agent questions ran five at a time.
@@ -108,13 +108,14 @@ The agent questions ran five at a time.
   of 30 questions and made it worse on 1. Making the index five times bigger barely
   changed either score. The questions may share wording with the documents, which
   would make both look better than they are.
-- **The agent's lower recall@5 comes from its first search.** On 3 questions it
-  first looked in the wrong document folder, then found the right source on a later
-  search and cited it.
-- **It cites more than the test expects.** Citation recall is 0.950 and citation
-  precision is 0.542, down from 0.983 and 0.707 on the smaller index. More documents
-  now cover each topic, and any the test doesn't list count against precision, even
-  when they support the answer.
+- **A cheaper model did about as well.** The agent ran on Sonnet 4.6 first: 0.900
+  recall@5, 0.868 MRR, ~22 s and ~$0.05 a question on the same index. The scores are
+  close enough that one run each can't separate them, but the time and cost are not.
+- **The agent missed the top 5 on one question.** Its first search returned related
+  documents and the right source came sixth. It still cited that source.
+- **It cites more than the test expects.** Citation recall is 0.967 and citation
+  precision is 0.486. Several documents cover each topic, and any the test doesn't
+  list count against precision, even when they support the answer.
 
 **A correction.** Earlier versions of this page reported 0.867 recall@5 for BM25,
 0.967 for hybrid search and an MRR of 0.950 for the agent. The index behind those
@@ -130,7 +131,7 @@ Reproduce locally:
 
 ```bash
 python scripts/run_evals.py                # retrieval-only, free without a Voyage key
-python scripts/run_evals.py --mode agent   # full agent loop, ~$1.50
+python scripts/run_evals.py --mode agent   # full agent loop, ~$0.07 on Haiku 5.5
 ```
 
 The full agent run is kept at
@@ -329,9 +330,9 @@ Detailed in [`implementation-notes.html`](implementation-notes.html). Highlights
   hand-edited. Adding a source means dropping a file into the right
   bucket; `scripts/generate_corpus.py` rebuilds `manifest.yaml` from a
   tree walk.
-- **Per-task model selection.** Sonnet 4.6 for agent + structurer + briefs;
-  Haiku 4.5 for metadata enrichment. The full live test pass cost ~$5
-  (vs ~$19 if Opus were the agent — see [`testing-plan.md`](testing-plan.md)).
+- **Per-task model selection.** Haiku 5.5 for the agent + briefs, Sonnet 4.6
+  for the structurer, Haiku 4.5 for metadata enrichment. The full live test pass,
+  with Sonnet 4.6 as the agent, cost ~$5 (vs ~$19 if Opus were the agent — see [`testing-plan.md`](testing-plan.md)).
 
 [`followups.html`](followups.html) tracks every item explicitly deferred —
 what it is, why it's deferred, what triggers it.

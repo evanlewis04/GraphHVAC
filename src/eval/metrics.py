@@ -88,6 +88,7 @@ MODEL_PRICES: dict[str, tuple[float, float]] = {
     "claude-opus-4-6": (5.00, 25.00),
     "claude-sonnet-5": (2.00, 10.00),  # intro pricing through 2026-08-31; standard is 3.00/15.00
     "claude-sonnet-4-6": (3.00, 15.00),
+    "claude-haiku-5-5": (0.10, 0.50),  # prompts up to 100K tokens; 0.50/2.50 above
     "claude-haiku-4-5": (1.00, 5.00),
 }
 
