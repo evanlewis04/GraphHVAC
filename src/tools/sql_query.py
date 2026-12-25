@@ -3,7 +3,8 @@
 ``run_sql`` executes a read-only query against the staging DuckDB and
 returns rows as a list of dicts (truncated to a sane row cap so the
 agent doesn't burn context on a 10k-row dump). ``get_schema`` returns
-the column-and-type list for a single table.
+the column-and-type list for a single table. Queries can't reach other
+files, the network or extensions.
 """
 
 from __future__ import annotations
@@ -22,7 +23,13 @@ def _connect() -> duckdb.DuckDBPyConnection:
             f"DuckDB at {settings.duckdb_path} does not exist. "
             "Run scripts/run_full_pipeline.py first."
         )
-    return duckdb.connect(str(settings.duckdb_path), read_only=True)
+    # read_only only protects the database itself. Without these, a query can
+    # still read and write any file the server can.
+    return duckdb.connect(
+        str(settings.duckdb_path),
+        read_only=True,
+        config={"enable_external_access": False, "lock_configuration": True},
+    )
 
 
 def run_sql(query: str, max_rows: int = 200) -> list[dict[str, Any]]:

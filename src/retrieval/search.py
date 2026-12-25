@@ -331,7 +331,11 @@ def rank_hybrid(
         combined[cid] = alpha * vec_n.get(cid, 0.0) + (1 - alpha) * bm_n.get(cid, 0.0)
 
     # Take top rerank_pool by combined; rerank; then truncate to k.
-    pool_ids = sorted(combined, key=lambda c: combined[c], reverse=True)[:rerank_pool]
+    # Min-max scales the weakest (or only) BM25 hit to 0, the same as no hit,
+    # so raw BM25 breaks ties.
+    pool_ids = sorted(
+        combined, key=lambda c: (combined[c], bm25_scores.get(c, 0.0)), reverse=True
+    )[:rerank_pool]
     pool_rows = [chunks[c] for c in pool_ids]
 
     rerank_scores: list[float] | None = None

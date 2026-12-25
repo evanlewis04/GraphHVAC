@@ -1,21 +1,21 @@
 {
-  "run_id": "20260524-153507-agent",
+  "run_id": "20261224-211350-agent",
   "mode": "agent",
   "k": 10,
-  "generated_at": "2026-05-24T19:47:39+00:00",
+  "generated_at": "2026-12-25T02:27:57+00:00",
   "n_questions": 30,
-  "recall_at_5": 0.9666666666666667,
+  "recall_at_5": 0.9,
   "recall_at_10": 1.0,
-  "mrr": 0.95,
-  "citation_precision": 0.7078571428571429,
+  "mrr": 0.8916666666666667,
+  "citation_precision": 0.7068253968253969,
   "citation_recall": 0.9833333333333333,
   "claim_coverage": null,
   "unsupported_claims_total": null,
-  "latency_p50_ms": 20880,
-  "latency_p95_ms": 45549,
-  "avg_input_tokens": null,
-  "avg_output_tokens": null,
-  "avg_cost_usd": null,
+  "latency_p50_ms": 21679,
+  "latency_p95_ms": 50157,
+  "avg_input_tokens": 9123.033333333333,
+  "avg_output_tokens": 1131.1666666666667,
+  "avg_cost_usd": 0.04635438,
   "by_qid": [
     {
       "qid": "q01",
@@ -28,22 +28,24 @@
         "bulletin-r-410a-phase-out-timeline",
         "bulletin-epa-aim-act-summary",
         "sop-r-410a-retrofit-customer-outreach",
-        "sop-refrigerant-pre-buy-guidance",
-        "bulletin-trane-tsb-2024-002-r-32-launch"
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule"
       ],
       "cited_source_ids": [
-        "bulletin-epa-aim-act-summary",
         "bulletin-r-410a-phase-out-timeline",
-        "bulletin-trane-tsb-2024-002-r-32-launch"
+        "bulletin-epa-aim-act-summary"
       ],
       "recall_at_5": 1.0,
       "recall_at_10": 1.0,
       "reciprocal_rank": 1.0,
-      "citation_precision": 0.6666666666666666,
+      "citation_precision": 1.0,
       "citation_recall": 1.0,
-      "latency_ms": 20636,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 32328,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 4553,
+      "output_tokens": 989,
+      "cache_read_input_tokens": 3464,
+      "cache_creation_input_tokens": 1732,
       "error": null
     },
     {
@@ -55,43 +57,41 @@
       ],
       "retrieved_source_ids": [
         "bulletin-epa-aim-act-summary",
-        "bulletin-r-410a-phase-out-timeline",
-        "bulletin-r-454b-overview",
-        "bulletin-trane-tsb-2024-002-r-32-launch",
-        "bulletin-r-32-transition-overview",
-        "bulletin-r-454b-overview",
         "spec-carrier-2025-residential-condensers",
-        "bulletin-epa-aim-act-summary",
         "bulletin-r-410a-phase-out-timeline",
+        "bulletin-r-454b-overview",
+        "sop-r-410a-retrofit-customer-outreach",
+        "bulletin-epa-aim-act-summary",
+        "bulletin-r-454b-overview",
+        "sop-r-410a-retrofit-customer-outreach",
         "bulletin-r-32-transition-overview",
-        "bulletin-r-454b-overview",
-        "bulletin-epa-aim-act-summary",
-        "bulletin-r-410a-phase-out-timeline",
-        "email-lennox-2025-q1-allocations",
-        "spec-lennox-2025-condenser-pricebook-excerpt",
-        "bulletin-r-454b-overview",
         "bulletin-trane-tsb-2024-002-r-32-launch",
         "bulletin-epa-aim-act-summary",
-        "bulletin-r-32-transition-overview",
-        "spec-trane-2024-commercial-r-32"
+        "bulletin-r-410a-phase-out-timeline",
+        "bulletin-r-454b-overview",
+        "email-lennox-2025-q1-allocations",
+        "sop-r-410a-retrofit-customer-outreach"
       ],
       "cited_source_ids": [
         "bulletin-epa-aim-act-summary",
         "bulletin-r-410a-phase-out-timeline",
-        "bulletin-r-454b-overview",
         "spec-carrier-2025-residential-condensers",
         "bulletin-trane-tsb-2024-002-r-32-launch",
-        "spec-lennox-2025-condenser-pricebook-excerpt",
+        "email-lennox-2025-q1-allocations",
+        "bulletin-r-454b-overview",
         "bulletin-r-32-transition-overview"
       ],
       "recall_at_5": 1.0,
       "recall_at_10": 1.0,
-      "reciprocal_rank": 0.3333333333333333,
+      "reciprocal_rank": 0.25,
       "citation_precision": 0.2857142857142857,
       "citation_recall": 1.0,
-      "latency_ms": 34399,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 46827,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 18803,
+      "output_tokens": 1980,
+      "cache_read_input_tokens": 6928,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -102,23 +102,25 @@
       ],
       "retrieved_source_ids": [
         "bulletin-r-32-transition-overview",
+        "anchor-epa-snap-rule-23-summary",
         "bulletin-epa-aim-act-summary",
         "bulletin-r-454b-overview",
-        "spec-carrier-2025-residential-condensers",
-        "spec-rheem-2025-r-454b-condensers"
+        "spec-carrier-2025-residential-condensers"
       ],
       "cited_source_ids": [
-        "bulletin-r-32-transition-overview",
-        "bulletin-epa-aim-act-summary"
+        "bulletin-r-32-transition-overview"
       ],
       "recall_at_5": 1.0,
       "recall_at_10": 1.0,
       "reciprocal_rank": 1.0,
-      "citation_precision": 0.5,
+      "citation_precision": 1.0,
       "citation_recall": 1.0,
-      "latency_ms": 17678,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 14993,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 8077,
+      "output_tokens": 667,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -131,14 +133,14 @@
       "retrieved_source_ids": [
         "bulletin-r-32-transition-overview",
         "bulletin-r-454b-overview",
+        "anchor-epa-snap-rule-23-summary",
         "manual-synth-install-residential-condenser",
         "bulletin-epa-aim-act-summary",
-        "spec-trane-2024-commercial-r-32",
         "bulletin-r-454b-overview",
         "manual-synth-install-residential-condenser",
         "bulletin-trane-tsb-2024-002-r-32-launch",
         "bulletin-r-32-transition-overview",
-        "email-lennox-2025-q1-allocations"
+        "anchor-epa-snap-rule-23-summary"
       ],
       "cited_source_ids": [
         "bulletin-r-32-transition-overview",
@@ -150,9 +152,12 @@
       "reciprocal_rank": 1.0,
       "citation_precision": 0.6666666666666666,
       "citation_recall": 1.0,
-      "latency_ms": 23785,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 22636,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 6068,
+      "output_tokens": 1064,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -166,22 +171,24 @@
         "bulletin-r-410a-phase-out-timeline",
         "bulletin-epa-aim-act-summary",
         "sop-r-410a-retrofit-customer-outreach",
-        "email-lennox-2025-q1-allocations",
-        "sop-refrigerant-pre-buy-guidance"
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule"
       ],
       "cited_source_ids": [
         "bulletin-epa-aim-act-summary",
-        "bulletin-r-410a-phase-out-timeline",
-        "sop-r-410a-retrofit-customer-outreach"
+        "bulletin-r-410a-phase-out-timeline"
       ],
       "recall_at_5": 1.0,
       "recall_at_10": 1.0,
       "reciprocal_rank": 1.0,
-      "citation_precision": 0.6666666666666666,
+      "citation_precision": 1.0,
       "citation_recall": 1.0,
-      "latency_ms": 18714,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 20671,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 4619,
+      "output_tokens": 847,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -200,17 +207,19 @@
         "ticket-contractor-notes-2024-q3"
       ],
       "cited_source_ids": [
-        "bulletin-r-454b-overview",
-        "manual-synth-install-residential-condenser"
+        "bulletin-r-454b-overview"
       ],
       "recall_at_5": 1.0,
       "recall_at_10": 1.0,
       "reciprocal_rank": 1.0,
-      "citation_precision": 0.5,
+      "citation_precision": 1.0,
       "citation_recall": 0.5,
-      "latency_ms": 21130,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 20312,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 3755,
+      "output_tokens": 740,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -238,18 +247,20 @@
         "email-lennox-2025-q1-allocations",
         "spec-lennox-2025-condenser-pricebook-excerpt",
         "bulletin-r-454b-overview",
-        "spec-rheem-2025-r-454b-condensers",
         "bulletin-r-32-transition-overview",
-        "bulletin-epa-aim-act-summary"
+        "spec-rheem-2025-r-454b-condensers"
       ],
       "recall_at_5": 1.0,
       "recall_at_10": 1.0,
       "reciprocal_rank": 1.0,
-      "citation_precision": 0.25,
+      "citation_precision": 0.2857142857142857,
       "citation_recall": 1.0,
-      "latency_ms": 24273,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 23911,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 8900,
+      "output_tokens": 1012,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -261,8 +272,8 @@
       "retrieved_source_ids": [
         "sop-refrigerant-pre-buy-guidance",
         "sop-r-410a-retrofit-customer-outreach",
-        "ticket-contractor-notes-2024-q4",
         "ticket-counter-day-2025-q1",
+        "ticket-contractor-notes-2024-q4",
         "bulletin-epa-aim-act-summary"
       ],
       "cited_source_ids": [
@@ -274,9 +285,12 @@
       "reciprocal_rank": 1.0,
       "citation_precision": 0.5,
       "citation_recall": 1.0,
-      "latency_ms": 14763,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 19200,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 3806,
+      "output_tokens": 678,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -294,9 +308,9 @@
       ],
       "cited_source_ids": [
         "sop-tariff-response-playbook",
-        "sop-supplier-bulletin-triage",
-        "sop-top-customer-pricing-communication",
         "sop-price-book-update-procedure",
+        "sop-top-customer-pricing-communication",
+        "sop-supplier-bulletin-triage",
         "email-carrier-tariff-passthrough-2025-03"
       ],
       "recall_at_5": 1.0,
@@ -304,9 +318,12 @@
       "reciprocal_rank": 1.0,
       "citation_precision": 0.2,
       "citation_recall": 1.0,
-      "latency_ms": 24705,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 31187,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 5103,
+      "output_tokens": 1374,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -317,11 +334,11 @@
       ],
       "retrieved_source_ids": [
         "sop-warranty-claim-escalation",
-        "ticket-warranty-claims-2024",
-        "ticket-contractor-notes-2024-q3",
-        "manual-synth-install-residential-condenser",
         "sop-counter-day-runbook",
-        "sop-return-and-rma-policy"
+        "sop-return-and-rma-policy",
+        "sop-r-410a-retrofit-customer-outreach",
+        "sop-credit-hold-procedure",
+        "sop-tariff-response-playbook"
       ],
       "cited_source_ids": [
         "sop-warranty-claim-escalation"
@@ -331,9 +348,12 @@
       "reciprocal_rank": 1.0,
       "citation_precision": 1.0,
       "citation_recall": 1.0,
-      "latency_ms": 29986,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 28184,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 5673,
+      "output_tokens": 1213,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -345,9 +365,9 @@
       "retrieved_source_ids": [
         "sop-supplier-consolidation-post-mna",
         "bulletin-r-410a-phase-out-timeline",
-        "email-lennox-2025-q1-allocations",
         "sop-warranty-claim-escalation",
-        "sop-new-customer-onboarding"
+        "sop-tariff-response-playbook",
+        "ticket-contractor-notes-2024-q3"
       ],
       "cited_source_ids": [
         "sop-supplier-consolidation-post-mna"
@@ -357,9 +377,12 @@
       "reciprocal_rank": 1.0,
       "citation_precision": 1.0,
       "citation_recall": 1.0,
-      "latency_ms": 20441,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 19823,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 4239,
+      "output_tokens": 1015,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -384,9 +407,12 @@
       "reciprocal_rank": 1.0,
       "citation_precision": 0.5,
       "citation_recall": 1.0,
-      "latency_ms": 18882,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 21572,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 4241,
+      "output_tokens": 1014,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -399,13 +425,13 @@
         "sop-r-410a-retrofit-customer-outreach",
         "sop-refrigerant-pre-buy-guidance",
         "sop-tariff-response-playbook",
+        "sop-seasonal-stocking-plan",
         "sop-warranty-claim-escalation",
-        "sop-return-and-rma-policy",
         "sop-r-410a-retrofit-customer-outreach",
         "bulletin-r-410a-phase-out-timeline",
         "bulletin-epa-aim-act-summary",
-        "bulletin-trane-tsb-2024-002-r-32-launch",
-        "sop-refrigerant-pre-buy-guidance"
+        "sop-refrigerant-pre-buy-guidance",
+        "sop-tariff-response-playbook"
       ],
       "cited_source_ids": [
         "sop-r-410a-retrofit-customer-outreach",
@@ -417,9 +443,12 @@
       "reciprocal_rank": 1.0,
       "citation_precision": 0.3333333333333333,
       "citation_recall": 1.0,
-      "latency_ms": 28850,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 35629,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 6511,
+      "output_tokens": 1570,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -433,7 +462,7 @@
         "ticket-counter-day-2025-q1",
         "ticket-contractor-notes-2024-q4",
         "sop-r-410a-retrofit-customer-outreach",
-        "email-lennox-2025-q1-allocations"
+        "spec-trane-2024-commercial-r-32"
       ],
       "cited_source_ids": [
         "sop-refrigerant-pre-buy-guidance"
@@ -443,9 +472,12 @@
       "reciprocal_rank": 1.0,
       "citation_precision": 1.0,
       "citation_recall": 1.0,
-      "latency_ms": 45617,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 16198,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 3960,
+      "output_tokens": 515,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -459,11 +491,11 @@
         "email-lennox-partsplus-2024-12-12-rebate-program-028",
         "email-lennox-partsplus-2024-07-05-rebate-program-013",
         "email-lennox-partsplus-2024-05-18-delivery-delay-006",
-        "email-lennox-2025-q1-allocations",
-        "sop-supplier-bulletin-triage",
-        "spec-lennox-2025-condenser-pricebook-excerpt",
         "bulletin-r-410a-phase-out-timeline",
-        "sop-tariff-response-playbook"
+        "bulletin-r-454b-overview",
+        "bulletin-epa-aim-act-summary",
+        "bulletin-r-32-transition-overview",
+        "anchor-doe-residential-cac-rule"
       ],
       "cited_source_ids": [
         "email-lennox-2025-q1-allocations"
@@ -473,9 +505,12 @@
       "reciprocal_rank": 1.0,
       "citation_precision": 1.0,
       "citation_recall": 1.0,
-      "latency_ms": 18447,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 19962,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 5902,
+      "output_tokens": 901,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -489,12 +524,12 @@
         "bulletin-epa-aim-act-summary",
         "bulletin-r-454b-overview",
         "bulletin-r-32-transition-overview",
-        "bulletin-carrier-tsb-2024-007-fan-motor",
+        "anchor-doe-residential-cac-rule",
         "email-carrier-tariff-passthrough-2025-03",
+        "email-munch-s-supply-2025-02-18-delivery-delay-024",
+        "email-munch-s-supply-2025-05-11-delivery-delay-021",
         "email-lennox-partsplus-2024-05-18-delivery-delay-006",
-        "email-goodin-company-2024-09-16-delivery-delay-025",
-        "email-carrier-enterprise-2024-12-12-delivery-delay-001",
-        "email-munch-s-supply-2025-02-18-delivery-"
+        "email-goodin-company-2024-09-16-delivery-delay-025"
       ],
       "cited_source_ids": [
         "email-carrier-tariff-passthrough-2025-03"
@@ -504,9 +539,12 @@
       "reciprocal_rank": 0.16666666666666666,
       "citation_precision": 1.0,
       "citation_recall": 1.0,
-      "latency_ms": 28230,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 21786,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 8915,
+      "output_tokens": 804,
+      "cache_read_input_tokens": 8660,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -519,21 +557,25 @@
         "email-carrier-tariff-passthrough-2025-03",
         "sop-tariff-response-playbook",
         "spec-carrier-2025-residential-condensers",
-        "ticket-counter-day-2025-q1",
         "ticket-contractor-notes-2024-q3",
-        "b"
+        "ticket-counter-day-2025-q1",
+        "bu"
       ],
       "cited_source_ids": [
-        "email-carrier-tariff-passthrough-2025-03"
+        "email-carrier-tariff-passthrough-2025-03",
+        "sop-tariff-response-playbook"
       ],
       "recall_at_5": 1.0,
       "recall_at_10": 1.0,
       "reciprocal_rank": 1.0,
-      "citation_precision": 1.0,
+      "citation_precision": 0.5,
       "citation_recall": 1.0,
-      "latency_ms": 21124,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 17795,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 4889,
+      "output_tokens": 697,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -557,9 +599,12 @@
       "reciprocal_rank": 1.0,
       "citation_precision": 1.0,
       "citation_recall": 1.0,
-      "latency_ms": 25331,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 34306,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 21084,
+      "output_tokens": 1427,
+      "cache_read_input_tokens": 12124,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -570,46 +615,52 @@
       ],
       "retrieved_source_ids": [
         "sop-supplier-consolidation-post-mna",
+        "sop-tariff-response-playbook",
         "email-lennox-2025-q1-allocations",
-        "email-coastal-hvac-supply-2024-01-10-allocation-notice-026",
-        "sop-customer-concentration-review",
-        "bulletin-r-32-transition-overview",
-        "sop-supplier-consolidation-post-mna",
-        "sop-customer-concentration-review",
+        "sop-warranty-claim-escalation",
         "sop-supplier-bulletin-triage",
-        "email-coastal-hvac-supply-2024-01-10-allocation-notice-026",
-        "email-lennox-2025-q1-allocations",
         "sop-supplier-consolidation-post-mna",
+        "sop-tariff-response-playbook",
+        "sop-customer-concentration-review",
         "sop-refrigerant-pre-buy-guidance",
+        "sop-warranty-claim-escalation",
         "email-coastal-hvac-supply-2024-01-10-allocation-notice-026",
-        "email-trane-supply-2024-02-15-allocation-notice-003",
-        "ticket-contractor-notes-2024-q4",
-        "email-baker-distributing-2024-11-14-allocation-notice-000",
         "email-lennox-2025-q1-allocations",
-        "email-munch-s-supply-2025-03-30-product-discontinuation-004",
-        "email-munch-s-supply-2025-05-11-delivery-delay-021",
-        "email-johnstone-supply-2024-06-22-price-increase-011",
+        "email-goodin-company-2025-03-25-allocation-notice-027",
+        "email-trane-supply-2024-07-02-product-discontinuation-008",
+        "email-northern-hvac-wholesale-2025-04-21-product-discon",
         "sop-supplier-consolidation-post-mna",
-        "email-lennox-2025-q1-allocations",
-        "ticket-contractor-notes-2024-q3",
-        "ticket-contractor-notes-2024-q4"
+        "sop-tariff-response-playbook",
+        "bulletin-carrier-tsb-2024-007-fan-motor",
+        "email-baker-distributing-2024-11-14-allocation-notice-000",
+        "email-trane-supply-2024-02-15-allocation-notice-003",
+        "email-goodin-company-2024-02-24-allocation-notice-009",
+        "email-coastal-hvac-supply-2024-01-10-allocation-notice-026",
+        "email-munch-s-supply-2025-02-18-delivery-delay-024"
       ],
       "cited_source_ids": [
         "sop-supplier-consolidation-post-mna",
         "email-trane-supply-2024-02-15-allocation-notice-003",
+        "email-goodin-company-2024-02-24-allocation-notice-009",
+        "email-munch-s-supply-2025-02-18-delivery-delay-024",
         "email-baker-distributing-2024-11-14-allocation-notice-000",
-        "email-munch-s-supply-2025-05-11-delivery-delay-021",
+        "email-coastal-hvac-supply-2024-01-10-allocation-notice-026",
+        "email-goodin-company-2025-03-25-allocation-notice-027",
         "email-lennox-2025-q1-allocations",
-        "email-coastal-hvac-supply-2024-01-10-allocation-notice-026"
+        "sop-refrigerant-pre-buy-guidance",
+        "sop-tariff-response-playbook"
       ],
       "recall_at_5": 1.0,
       "recall_at_10": 1.0,
       "reciprocal_rank": 1.0,
-      "citation_precision": 0.16666666666666666,
+      "citation_precision": 0.1,
       "citation_recall": 1.0,
-      "latency_ms": 77210,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 111626,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 62683,
+      "output_tokens": 4489,
+      "cache_read_input_tokens": 12124,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -626,17 +677,19 @@
         "sop-supplier-bulletin-triage"
       ],
       "cited_source_ids": [
-        "bulletin-carrier-tsb-2024-007-fan-motor",
-        "sop-warranty-claim-escalation"
+        "bulletin-carrier-tsb-2024-007-fan-motor"
       ],
       "recall_at_5": 1.0,
       "recall_at_10": 1.0,
       "reciprocal_rank": 1.0,
-      "citation_precision": 0.5,
+      "citation_precision": 1.0,
       "citation_recall": 1.0,
-      "latency_ms": 24312,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 25811,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 4455,
+      "output_tokens": 1067,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -661,9 +714,12 @@
       "reciprocal_rank": 1.0,
       "citation_precision": 0.5,
       "citation_recall": 1.0,
-      "latency_ms": 20082,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 19696,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 3764,
+      "output_tokens": 870,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -687,9 +743,12 @@
       "reciprocal_rank": 1.0,
       "citation_precision": 1.0,
       "citation_recall": 1.0,
-      "latency_ms": 17735,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 15675,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 4223,
+      "output_tokens": 627,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -702,23 +761,26 @@
       "retrieved_source_ids": [
         "bulletin-trane-tsb-2024-002-r-32-launch",
         "bulletin-r-454b-overview",
-        "bulletin-r-32-transition-overview",
-        "manual-synth-install-residential-condenser",
-        "bulletin-epa-aim-act-summary"
+        "ticket-contractor-notes-2024-q4",
+        "ticket-contractor-notes-2024-q3",
+        "sop-r-410a-retrofit-customer-outreach",
+        "manual-synth-install-residential-condenser"
       ],
       "cited_source_ids": [
         "bulletin-trane-tsb-2024-002-r-32-launch",
-        "bulletin-r-32-transition-overview",
         "bulletin-r-454b-overview"
       ],
       "recall_at_5": 1.0,
       "recall_at_10": 1.0,
       "reciprocal_rank": 1.0,
-      "citation_precision": 0.6666666666666666,
+      "citation_precision": 1.0,
       "citation_recall": 1.0,
-      "latency_ms": 20388,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 21287,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 5267,
+      "output_tokens": 903,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -728,23 +790,33 @@
         "manual-synth-install-residential-condenser"
       ],
       "retrieved_source_ids": [
+        "sop-r-410a-retrofit-customer-outreach",
+        "sop-new-customer-onboarding",
+        "sop-return-and-rma-policy",
+        "sop-tariff-response-playbook",
+        "sop-counter-day-runbook",
         "manual-synth-install-residential-condenser",
+        "bulletin-trane-tsb-2024-002-r-32-launch",
         "bulletin-r-32-transition-overview",
-        "bulletin-carrier-tsb-2024-007-fan-motor",
-        "ticket-contractor-notes-2024-q3",
-        "ticket-contractor-notes-2024-q4"
+        "bulletin-r-454b-overview",
+        "ticket-warranty-claims-2024"
       ],
       "cited_source_ids": [
-        "manual-synth-install-residential-condenser"
+        "manual-synth-install-residential-condenser",
+        "bulletin-trane-tsb-2024-002-r-32-launch",
+        "bulletin-r-454b-overview"
       ],
-      "recall_at_5": 1.0,
+      "recall_at_5": 0.0,
       "recall_at_10": 1.0,
-      "reciprocal_rank": 1.0,
-      "citation_precision": 1.0,
+      "reciprocal_rank": 0.16666666666666666,
+      "citation_precision": 0.3333333333333333,
       "citation_recall": 1.0,
-      "latency_ms": 22650,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 31329,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 11814,
+      "output_tokens": 1251,
+      "cache_read_input_tokens": 6928,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -754,23 +826,31 @@
         "manual-synth-install-residential-condenser"
       ],
       "retrieved_source_ids": [
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-doe-residential-cac-rule",
+        "anchor-doe-residential-cac-rule",
+        "anchor-doe-residential-cac-rule",
         "manual-synth-install-residential-condenser",
-        "bulletin-r-410a-phase-out-timeline",
-        "bulletin-r-32-transition-overview",
-        "ticket-warranty-claims-2024",
-        "email-carrier-tariff-passthrough-2025-03"
+        "anchor-doe-residential-cac-rule",
+        "anchor-doe-residential-cac-rule",
+        "anchor-doe-residential-cac-rule",
+        "spec-carrier-2025-residential-condensers"
       ],
       "cited_source_ids": [
         "manual-synth-install-residential-condenser"
       ],
-      "recall_at_5": 1.0,
+      "recall_at_5": 0.0,
       "recall_at_10": 1.0,
-      "reciprocal_rank": 1.0,
+      "reciprocal_rank": 0.16666666666666666,
       "citation_precision": 1.0,
       "citation_recall": 1.0,
-      "latency_ms": 17343,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 16809,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 5835,
+      "output_tokens": 671,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -781,37 +861,42 @@
       ],
       "retrieved_source_ids": [
         "manual-synth-install-residential-condenser",
-        "bulletin-r-32-transition-overview",
+        "bulletin-trane-tsb-2024-002-r-32-launch",
+        "anchor-doe-residential-cac-rule",
         "ticket-contractor-notes-2024-q3",
-        "ticket-counter-day-2025-q1",
-        "ticket-contractor-notes-2024-q3",
-        "ticket-counter-day-2025-q1",
-        "manual-synth-install-residential-condenser",
-        "bulletin-r-32-transition-overview",
-        "bulletin-bryant-tsb-2024-008-inducer-motor-bearing",
         "ticket-contractor-notes-2024-q4",
-        "bulletin-rheem-tsb-2024-013-inducer-motor-bearing",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule",
+        "sop-credit-hold-procedure",
         "sop-new-customer-onboarding",
         "sop-top-customer-pricing-communication",
-        "sop-warranty-claim-escalation",
+        "sop-emergency-stock-allocation",
         "sop-r-410a-retrofit-customer-outreach",
-        "sop-return-and-rma-policy",
-        "bulletin-trane-tsb-2024-002-r-32-launch",
-        "bulletin-r-32-transition-overview",
-        "bulletin-r-410a-phase-out-timeline",
-        "bulletin-r-454b-overview",
-        "bulletin-epa-aim-act-summary",
         "manual-synth-install-residential-condenser",
-        "ticket-contractor-notes-2024-q3",
-        "ticket-contractor-notes-2024-q3",
+        "ticket-warranty-claims-2024",
         "ticket-contractor-notes-2024-q4",
         "ticket-warranty-claims-2024",
-        "ticket-counter-da",
-        "manual-synth-install-residential-condenser",
         "ticket-contractor-notes-2024-q4",
+        "ticket-counter-day-2025-q1",
+        "manual-synth-install-residential-condenser",
+        "bulletin-trane-tsb-2024-002-r-32-launch",
+        "ticket-warranty-claims-2024",
+        "ticket-warranty-claims-2024",
         "ticket-contractor-notes-2024-q3",
-        "bulletin-york-tsb-2024-002-capacitor-batch-recall",
-        "ticket-counter-day-2025-q1"
+        "ticket-contractor-notes-2024-q3",
+        "anchor-doe-residential-cac-rule",
+        "ticket-warranty-claims-2024",
+        "ticket-contractor-notes-2024-q3",
+        "manual-synth-install-residential-condenser",
+        "ticket-counter-day-2025-q1",
+        "manual-synth-install-residential-condenser",
+        "anchor-epa-aim-act-final-rule",
+        "ticket-warranty-claims-2024",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule"
       ],
       "cited_source_ids": [
         "manual-synth-install-residential-condenser"
@@ -821,9 +906,12 @@
       "reciprocal_rank": 1.0,
       "citation_precision": 1.0,
       "citation_recall": 1.0,
-      "latency_ms": 45466,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 52883,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 26486,
+      "output_tokens": 1888,
+      "cache_read_input_tokens": 10392,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -834,22 +922,26 @@
       ],
       "retrieved_source_ids": [
         "bulletin-lennox-tsb-2024-001-icomfort",
-        "bulletin-heil-tsb-2024-009-thermostat-wifi-reconnect",
-        "bulletin-rheem-tsb-2024-004-thermostat-wifi-reconnect",
-        "bulletin-york-tsb-2024-002-capacitor-batch-recall",
-        "bulletin-mitsubishi-tsb-2024-007-capacitor-batch-recall"
+        "sop-warranty-claim-escalation",
+        "sop-supplier-bulletin-triage",
+        "ticket-contractor-notes-2024-q4",
+        "ticket-counter-day-2025-q1"
       ],
       "cited_source_ids": [
-        "bulletin-lennox-tsb-2024-001-icomfort"
+        "bulletin-lennox-tsb-2024-001-icomfort",
+        "sop-warranty-claim-escalation"
       ],
       "recall_at_5": 1.0,
       "recall_at_10": 1.0,
       "reciprocal_rank": 1.0,
-      "citation_precision": 1.0,
+      "citation_precision": 0.5,
       "citation_recall": 1.0,
-      "latency_ms": 14740,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 18023,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 3672,
+      "output_tokens": 633,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -860,22 +952,27 @@
       ],
       "retrieved_source_ids": [
         "bulletin-epa-aim-act-summary",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule",
         "bulletin-r-410a-phase-out-timeline",
-        "bulletin-r-32-transition-overview",
-        "bulletin-r-454b-overview",
-        "bulletin-amana-tsb-2024-010-control-board-replacement"
+        "anchor-epa-aim-act-final-rule"
       ],
       "cited_source_ids": [
-        "bulletin-epa-aim-act-summary"
+        "bulletin-epa-aim-act-summary",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule"
       ],
       "recall_at_5": 1.0,
       "recall_at_10": 1.0,
       "reciprocal_rank": 1.0,
-      "citation_precision": 1.0,
+      "citation_precision": 0.5,
       "citation_recall": 1.0,
-      "latency_ms": 18121,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 27462,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 5807,
+      "output_tokens": 1046,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -887,23 +984,26 @@
       "retrieved_source_ids": [
         "bulletin-epa-aim-act-summary",
         "bulletin-r-410a-phase-out-timeline",
-        "bulletin-r-454b-overview",
-        "bulletin-r-32-transition-overview",
-        "bulletin-trane-tsb-2024-002-r-32-launch"
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule"
       ],
       "cited_source_ids": [
         "bulletin-epa-aim-act-summary",
-        "bulletin-r-454b-overview",
-        "bulletin-r-32-transition-overview"
+        "bulletin-r-410a-phase-out-timeline",
+        "anchor-epa-aim-act-final-rule"
       ],
       "recall_at_5": 1.0,
       "recall_at_10": 1.0,
       "reciprocal_rank": 1.0,
       "citation_precision": 0.3333333333333333,
       "citation_recall": 1.0,
-      "latency_ms": 14437,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 17097,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 3720,
+      "output_tokens": 705,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     },
     {
@@ -916,22 +1016,27 @@
       "retrieved_source_ids": [
         "bulletin-epa-aim-act-summary",
         "bulletin-r-410a-phase-out-timeline",
+        "anchor-epa-aim-act-final-rule",
         "sop-r-410a-retrofit-customer-outreach",
-        "email-lennox-2025-q1-allocations",
-        "ticket-counter-day-2025-q1"
+        "anchor-epa-aim-act-final-rule"
       ],
       "cited_source_ids": [
         "bulletin-epa-aim-act-summary",
-        "bulletin-r-410a-phase-out-timeline"
+        "bulletin-r-410a-phase-out-timeline",
+        "anchor-epa-aim-act-final-rule",
+        "anchor-epa-aim-act-final-rule"
       ],
       "recall_at_5": 1.0,
       "recall_at_10": 1.0,
       "reciprocal_rank": 1.0,
-      "citation_precision": 1.0,
+      "citation_precision": 0.6666666666666666,
       "citation_recall": 1.0,
-      "latency_ms": 19058,
-      "input_tokens": null,
-      "output_tokens": null,
+      "latency_ms": 31298,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 6867,
+      "output_tokens": 1278,
+      "cache_read_input_tokens": 5196,
+      "cache_creation_input_tokens": 0,
       "error": null
     }
   ]

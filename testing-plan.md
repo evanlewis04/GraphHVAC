@@ -152,7 +152,7 @@ about the 2025 GWP cutoff." (~$0.10)
 
 **Test:** Admin button → cycle through tabs:
 
-1. **Ingest tab:** 86 sources, 117 chunks, last_indexed timestamps populated
+1. **Ingest tab:** 86 sources, 270 chunks, last_indexed timestamps populated
 2. **Knowledge health tab:** 32 pages, coverage tiles + per-bucket table render, thin pages list visible
 3. **Evals tab:** retrieval-only run from the existing pre-test eval populates (recall@5 = 0.867)
 

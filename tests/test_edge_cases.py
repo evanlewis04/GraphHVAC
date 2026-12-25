@@ -68,6 +68,31 @@ def test_sql_tool_invalid_query_is_handled(pipeline):
     assert "ERROR" in out
 
 
+@pytest.mark.parametrize("query", [
+    "SELECT * FROM read_text('{secret}')",
+    "SELECT * FROM '{secret}'",
+    "COPY (SELECT 1 AS n) TO '{out}'",
+    "ATTACH '{out}' AS other",
+    "SET enable_external_access = true",
+    "SET lock_configuration = false",
+])
+def test_sql_tool_cannot_leave_the_database(pipeline, tmp_path, query):
+    """Read-only mode doesn't stop file access, so the connection must."""
+    from src.agent.tools import execute_tool
+    secret = tmp_path / "secret.csv"
+    secret.write_text("canary-value\n", encoding="utf-8")
+    out_file = tmp_path / "out.csv"
+    out = execute_tool(
+        "run_sql", {"query": query.format(secret=secret.as_posix(), out=out_file.as_posix())}
+    )
+    assert "ERROR" in out
+    assert "canary-value" not in out
+    assert not out_file.exists()
+    # Normal use still works.
+    assert "ERROR" not in execute_tool("run_sql", {"query": "SELECT COUNT(*) AS n FROM skus"})
+    assert "ERROR" not in execute_tool("get_schema", {"table": "skus"})
+
+
 # ---- Wiki path security ----
 
 @pytest.mark.parametrize("malicious", [

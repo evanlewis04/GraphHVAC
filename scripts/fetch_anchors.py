@@ -1,10 +1,10 @@
 """Fetch real public-anchor source documents.
 
 The manifest declares a handful of real regulatory / standards PDFs with
-``license: reference-only``. They are NOT checked into the repo because
-redistribution rights are uncertain even for nominally-public files.
+``license: reference-only``. Copies are checked into the repo, so this
+script is only needed to restore or refresh them.
 
-This script downloads them on demand into ``data/sources/bulletins/``.
+It downloads them into ``data/sources/bulletins/``.
 Idempotent: skips downloads when the local file already exists with a
 non-zero size.
 

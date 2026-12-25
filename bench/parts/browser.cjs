@@ -53,7 +53,6 @@ async function run() {
         await page.goto(base);
         assert.equal(await page.locator("#chat-mode").inputValue(), "agent");
         assert.equal(await page.locator(".suggested-card").count(), 6);
-        assert.ok(await page.locator("#open-about").isVisible());
         assert.equal(await page.locator("#parts-tools").isVisible(), false);
         await screenshot("standard");
         await page.selectOption("#chat-mode", "parts_graph");

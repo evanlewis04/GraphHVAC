@@ -73,7 +73,7 @@ WAREHOUSES = ["WH-ATL", "WH-DAL", "WH-PHX", "WH-CHI", "WH-CHA"]
 
 # ---------------------------------------------------------------------------
 # Real public anchors. Listed in the manifest with license: reference-only;
-# files are NOT in the repo. scripts/fetch_anchors.py downloads them on demand.
+# copies are in the repo, and scripts/fetch_anchors.py can restore them.
 # ---------------------------------------------------------------------------
 
 HAND_AUTHORED: dict[str, set[str]] = {
@@ -842,9 +842,11 @@ def main() -> None:
                 ["tsbs", "sops", "emails", "tickets", "specs"]}
 
         # Wipe generator-owned files in each bucket before regenerating.
-        # Hand-authored files (listed in HAND_AUTHORED) are preserved.
+        # Hand-authored files (listed in HAND_AUTHORED) and the real public
+        # anchors are preserved.
+        anchors = {Path(a["path"]).name for a in REAL_ANCHORS}
         for bucket, keep in HAND_AUTHORED.items():
-            wiped = _wipe_generated(SOURCES_DIR / bucket, keep)
+            wiped = _wipe_generated(SOURCES_DIR / bucket, keep | anchors)
             if not args.quiet and wiped:
                 print(f"wiped {wiped} prior-run files from {bucket}/")
 

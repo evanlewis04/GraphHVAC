@@ -17,6 +17,39 @@ admin UI → measurable evals.
 
 ---
 
+## Why I built this
+
+I'm interested in the diffusion of AI: how it gets from a capable model into
+the daily work of ordinary businesses. I like starting with a business problem
+and working back to the technology that solves it.
+
+HVAC distribution is a good test. The decisions involve real money, and the
+answers are scattered across bulletins, inboxes, PDFs and an ERP system. All
+business data here is synthetic, so this shows an approach and not a customer
+result.
+
+| Business question | What Graph does | Where to look |
+| --- | --- | --- |
+| How exposed are we to the R-410A phase-out, and which customers are affected? | Joins regulatory documents with sales data and shows its sources | Refrigerant exposure workflow |
+| A supplier just raised prices. Do we absorb it or pass it on? | Sizes the exposure and applies the company's own playbook | Tariff response workflow |
+| Are we too dependent on one supplier? | Checks category share, recent notices and substitute coverage | Supplier risk workflow |
+| This part is backordered. Can this branch order the substitute? | Checks approval, fit, purchasing rights and stock, and refuses when evidence is missing | [Parts walkthrough](docs/parts/README.md) |
+
+A capable model isn't enough for people to rely on a tool like this. These
+choices are about adoption:
+
+- **Answers can be checked.** Claims link to the source passage, and every tool
+  call is kept in an audit trail.
+- **It fits how people already work.** Workflows are short forms for recurring
+  decisions, so nobody has to learn to write prompts.
+- **It's easy to try.** Search and the parts walkthrough run locally without API
+  keys.
+- **Simple methods get a fair test.** Plain keyword search scored very well on
+  the [document questions](#how-well-does-it-work), and an exact part-number check
+  [came close to the graph](docs/parts/EVALUATION.md#a-stronger-text-baseline).
+
+---
+
 ## Try a fictional backorder
 
 [Run the local PDF-to-graph walkthrough](docs/parts/README.md) with
@@ -26,34 +59,50 @@ and the original corpus stay in place. The parts workspace is opt-in and offline
 
 The [paired evaluation](docs/parts/EVALUATION.md) compares hybrid ranking,
 graph-assisted selection and a follow-up exact-ID check on fictional documents.
-It scores decisions and required evidence separately from the historical retrieval
-numbers below.
+It scores decisions and required evidence separately from the document-search
+scores below.
 
 ## How well does it work
 
-Real numbers from a 30-question hand-authored golden set covering refrigerant
-regulation, supplier behavior, technical bulletins, install procedures, and
-internal SOPs. Three runs side-by-side show how each layer contributes:
+Document search is scored on a 30-question hand-authored golden set covering
+refrigerant regulation, supplier behavior, technical bulletins, install
+procedures, and internal SOPs:
 
-| Mode | recall@5 | recall@10 | MRR | citation precision | citation recall | p50 latency | cost / query |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| BM25 only | 0.867 | 0.967 | 0.668 | — | — | 19 ms | $0 |
-| Hybrid (BM25 + Voyage) | **0.967** | **1.000** | 0.752 | — | — | 235 ms | $0.0001 |
-| **Agent loop** (Sonnet 4.6 + hybrid retrieval) | **0.967** | **1.000** | **0.950** | **0.708** | **0.983** | 21 s | $0.032 |
+| Mode | recall@5 | recall@10 | MRR | p50 latency | cost / query |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Keyword search only (BM25) | 1.000 | 1.000 | 0.958 | ~120 ms | $0 |
+| Hybrid (BM25 + Voyage) | 1.000 | 1.000 | **0.983** | ~450 ms | <$0.001 |
+| Agent loop + hybrid retrieval (Sonnet 4.6) | 0.900 | 1.000 | 0.892 | ~22 s | ~$0.05 |
 
-The agent's **0.983 citation recall** means it cites 98% of the sources the
-human curator marked as expected for each question. The MRR lift from
-0.752 → 0.950 reflects the agent re-issuing retrievals with reformulated
-queries when the first pass misses.
+All three rows are single runs from 2026-12-24 on the same index of 270 chunks.
+
+- **Keyword search is hard to beat here.** Embeddings improved the ranking on 2
+  of 30 questions and changed nothing else. The set is small and the questions may
+  share wording with the documents, so a larger, messier corpus could differ.
+- **The agent's lower recall@5 comes from its first search.** On 3 questions it
+  first looked in the wrong document folder, then found the right source on a later
+  search and cited it. Across all 30, citation recall is 0.983 and citation precision
+  is 0.707, so it finds the right source but often cites extra ones.
+
+**A correction.** Earlier versions of this page reported 0.867 recall@5 for BM25,
+0.967 for hybrid search and an MRR of 0.950 for the agent. The index behind those
+runs held placeholder vectors instead of real embeddings. They had been cached
+under the real model's name, so adding an API key later didn't replace them. The
+"BM25" score was BM25 mixed with noise, and the apparent gain from embeddings
+wasn't evidence of one. Placeholders are now all zeros, are never cached, and can't
+affect the ranking, and [tests](tests/test_retrieval.py) cover this. The table above
+is from a rebuilt index with real embeddings. That index also adds the text of the EPA
+and DOE rules, so its scores aren't directly comparable with the old ones.
 
 Reproduce locally:
 
 ```bash
-python scripts/run_evals.py                # retrieval-only, free, ~6s
-python scripts/run_evals.py --mode agent   # full agent loop, ~$1
+python scripts/run_evals.py                # retrieval-only, free without a Voyage key
+python scripts/run_evals.py --mode agent   # full agent loop, ~$1.40
 ```
 
-Latest run is pinned at [`tests/eval/baseline.summary.json`](tests/eval/baseline.summary.json).
+The full agent run is kept at
+[`tests/eval/baseline.summary.json`](tests/eval/baseline.summary.json).
 Test rigor: [`test-checklist.html`](test-checklist.html) tracks every
 validation pass done against the live API.
 
@@ -82,7 +131,7 @@ Beyond the aggregate metrics, two qualitative checks against the live agent:
 
 | Skill | Where it lives |
 | --- | --- |
-| **Document ingestion** | 5 per-format loaders (markdown, email, JSONL tickets, CSV, PDF) under `src/ingest/loaders/`. Normalize → chunk → embed → index. 86 source docs, 117 chunks. |
+| **Document ingestion** | 5 per-format loaders (markdown, email, JSONL tickets, CSV, PDF) under `src/ingest/loaders/`. Normalize → chunk → embed → index. 86 source docs, 270 chunks. |
 | **Hybrid retrieval** | BM25 + vector cosine, min-max normalized per channel, optional Voyage `rerank-2`. Filter push-down to LanceDB. `src/retrieval/`. |
 | **Citation grounding** | Per-trace `CitationRegistry` allocates stable `cN` ids. Final answers must cite `[cN]`; hallucinated ids are dropped silently. UI renders inline badges + hover popovers + a Citations panel per message. |
 | **Knowledge structuring** | LLM-driven wiki builder synthesizes pages with inline `[chunk_id]` citations AND `[[wikilink]]` cross-references for Obsidian graph view. Stale pages auto-detected when sources change. `src/structure/`. |
@@ -186,14 +235,14 @@ pip install -e .
 # 2. Configure
 cp .env.example .env
 # Edit .env to set ANTHROPIC_API_KEY. VOYAGE_API_KEY is optional —
-# without it, the vector half of retrieval degrades to deterministic
-# hash pseudo-vectors and BM25 carries the search.
+# without it, search uses BM25 only. If you add it later, re-run step 5.
 
 # 3. Generate the synthetic source corpus + manifest
 python scripts/generate_corpus.py
 
-# 4. (Optional) Fetch real public regulatory PDFs as anchor inputs
-python scripts/fetch_anchors.py
+# 4. Generate the synthetic sales data and load it into DuckDB
+python scripts/generate_synthetic_data.py
+python scripts/run_full_pipeline.py
 
 # 5. Ingest: chunks → embeddings → LanceDB + BM25
 python scripts/ingest.py
@@ -221,7 +270,7 @@ The UI has four top-bar entry points:
   loop and inherits all citations + streaming.
 - **Daily brief** — view the most recent standalone brief from
   `data/briefs/`.
-- **Admin** — Ingest (corpus browser, 86 sources / 117 chunks),
+- **Admin** — Ingest (corpus browser, 86 sources / 270 chunks),
   Knowledge health (orphans, thin pages, coverage by bucket, optional LLM
   contradiction findings), Evals (latest run summary with per-run history).
 
@@ -234,7 +283,7 @@ Detailed in [`implementation-notes.html`](implementation-notes.html). Highlights
 - **Local-first stack.** LanceDB embedded (no server), in-process BM25,
   SQLite caches, SQLite audit. Clone-and-run works with no infra.
 - **Graceful degradation when API keys are missing.** Voyage absent →
-  hash-pseudo-vectors + a loud warning, BM25 carries retrieval. Anthropic
+  BM25-only retrieval + a loud warning. Anthropic
   absent → structurer falls back to a snippet-layout page instead of LLM
   synthesis. The pipeline runs end-to-end either way.
 - **No agent framework.** ~250-line hand-rolled loop. Tools dispatch via a
@@ -263,7 +312,7 @@ what it is, why it's deferred, what triggers it.
 │   ├── ingest/
 │   │   ├── loaders/       # per-format loaders (md, email, ticket, csv, pdf)
 │   │   ├── chunking.py    # heading-aware recursive chunker, tiktoken
-│   │   ├── embed.py       # Voyage + hash-pseudo-vector fallback + cache
+│   │   ├── embed.py       # Voyage + BM25-only fallback + cache
 │   │   ├── metadata.py    # pattern + optional Haiku entity enrichment
 │   │   ├── csv_loader.py  # legacy: ERP CSVs → DuckDB
 │   │   └── synthetic.py   # synthetic ERP data generator
