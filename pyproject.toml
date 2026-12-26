@@ -3,6 +3,7 @@ name = "graphhvac"
 version = "0.1.0"
 description = "LLM-native operational intelligence for HVAC distributors"
 requires-python = ">=3.11"
+license = { text = "MIT" }
 dependencies = [
     "anthropic>=0.40.0",
     "duckdb>=1.1.0",

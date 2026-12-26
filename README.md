@@ -445,3 +445,10 @@ Reset to shipped defaults:
 ```bash
 python scripts/setup_obsidian.py --force
 ```
+
+---
+
+## License
+
+[MIT](LICENSE). The three EPA and DOE documents in `data/sources/bulletins/` are U.S.
+government publications.

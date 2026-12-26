@@ -102,7 +102,7 @@ leads, service notes and a prose field notice. A shared legacy number denotes di
 parts across manufacturers. The 660 questions comprise 540 substitutions and 120
 single-document fit or stock controls. The reserve uses a reversed column order.
 
-* **Before tuning** local commit `ad44bcd` fixed the [family list](../../bench/parts/families.csv),
+* **Before tuning** local commit `4ca849a` fixed the [family list](../../bench/parts/families.csv),
   [case labels](../../bench/parts/cases.csv), [shared-number labels](../../bench/parts/shared.csv),
   question templates, renderer, [input and PDF hashes](../../bench/parts/freeze.json) and gates.
   The labels are hand-authored independently of the extraction and decision code.
@@ -115,7 +115,7 @@ single-document fit or stock controls. The reserve uses a reversed column order.
   subsequent development check reached 93/180 and 180/180. Testing five follow-up
   formulations with three page allocations improved hybrid to 103/180 by retaining
   the discovered bulletin and querying the exact candidate.
-* **Locked candidate** `fe76c7e` ran once on test and once on the previously unused
+* **Locked candidate** `3f35a13` ran once on test and once on the previously unused
   reserve, with identical Python source hashes across the three recorded runs.
   Reserve had 56/71 vs 71/71 correct reviews and no unsupported routes in either
   mode. The optional hybrid comparison subsequently gained a presentation warning.
@@ -228,8 +228,8 @@ question forms. Their rows are correlated. The near-ceiling scores after exact-I
 promotion show how much this corpus rewards structured identifiers. Neither the
 ordinary controls nor these results represent all chat, ERP or wiki questions.
 
-As a regression check on the original document search, the top ten chunk IDs and channel scores matched the original `4d8c011`
-code on all 30 original prompts using the same existing index and offline hash
+As a regression check on the original document search, the top ten chunk IDs and channel scores matched the original `bc75192`
+code (`4d8c011` in the frozen protocol, written before a history cleanup changed the commit IDs) on all 30 original prompts using the same existing index and offline hash
 fallback. That checks parity only. This benchmark instead uses local LSA and
 deterministic decisions. No paid API calls were made.
 
