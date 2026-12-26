@@ -17,10 +17,13 @@ keys · [read the results](#how-well-does-it-work) · the
 [hosted demo](https://graph-hvac-demo.fly.dev/) is password-protected, so ask me for
 access.
 
-Built for the operations lead at a multi-branch HVAC distributor — the
-kind of person who needs to make weekly decisions about parts distribution,
-supplier consolidation, refrigerant exposure, and customer concentration
-across several warehouses.
+**The point of the project:** to show how applied AI can add business value. The
+model is only one part. The key is what you build around it and how well it uses
+the business's own data.
+
+The example user is an operations lead at a multi-branch distributor, who makes
+weekly decisions about parts, supplier consolidation, refrigerant exposure and
+customer concentration.
 
 End-to-end portfolio piece: ingestion → hybrid retrieval → LLM-driven
 structured wiki → agentic loop with tools → citation-grounded answers →
@@ -46,9 +49,13 @@ customer result.
 | Are we too dependent on one supplier? | Checks category share, recent notices and substitute coverage | Supplier risk workflow |
 | This part is backordered. Can this branch order the substitute? | Checks approval, fit, purchasing rights and stock, and refuses when evidence is missing | [Parts walkthrough](docs/parts/README.md) |
 
-A capable model isn't enough for people to rely on a tool like this. These
-choices are about adoption:
+A capable model isn't enough for people to rely on a tool like this. The value
+comes from the system around it:
 
+- **It runs on the company's own data.** Answers join the company's documents with its sales,
+  inventory and supplier records, which a model doesn't have on its own.
+- **The model can be swapped.** A much cheaper one [scored about as
+  well](#how-well-does-it-work) with the same data, search and tools around it.
 - **Answers can be checked.** Claims link to the source passage, and every tool
   call is kept in an audit trail.
 - **It fits how people already work.** Workflows are short forms for recurring
