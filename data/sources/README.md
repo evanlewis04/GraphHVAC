@@ -7,22 +7,23 @@ must be declared in [`manifest.yaml`](manifest.yaml).
 
 | Directory     | Contents                                                            |
 | ------------- | ------------------------------------------------------------------- |
-| `manuals/`    | Manufacturer install / service manuals (PDF, public anchors).        |
-| `bulletins/`  | Regulatory bulletins — EPA, AHRI, state agencies (PDF, public).      |
+| `manuals/`    | One install guide (markdown, synthetic-internal).                   |
+| `bulletins/`  | Manufacturer and regulatory bulletins (markdown, synthetic-internal), plus three real EPA/DOE PDFs. |
 | `sops/`       | Internal procedure docs (markdown, synthetic-internal).             |
 | `tickets/`    | Service-ticket exports (JSONL, synthetic-internal).                 |
 | `emails/`     | Supplier email threads (markdown or `.eml`, synthetic-internal).    |
-| `specs/`      | Spec sheets and price-book extracts (PDF + CSV, mixed origin).      |
+| `specs/`      | Price lists and spec sheets (CSV, synthetic-internal).              |
 
 ## License buckets
 
 - **public-domain / redistributable** — checked into the repo.
-- **reference-only** — listed in the manifest with a `fetch:` URL;
-  pulled by `scripts/fetch_anchors.py` at setup time and **not** checked in.
+- **reference-only** — real public documents, listed with a `fetch:` URL. The
+  three EPA/DOE PDFs are US government works, so copies are checked in;
+  `scripts/fetch_anchors.py` restores them if missing.
 - **synthetic-internal** — generated for this project, checked in.
 
 When adding a real anchor doc, default to `reference-only` unless you've
-confirmed it's freely redistributable. Better safe than sued.
+confirmed it's freely redistributable.
 
 See [`manifest.yaml`](manifest.yaml) for the entry schema.
 

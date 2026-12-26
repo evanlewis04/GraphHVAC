@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import os
 import threading
-from pathlib import Path
 
 import pytest
 
@@ -289,3 +288,30 @@ def test_agent_max_iterations_short_circuits(pipeline):
     assert result.iterations == 3
     assert "wasn't able to complete" in result.answer
     assert fake.messages.calls == 3
+
+
+def test_sql_tool_stops_runaway_query(pipeline, monkeypatch):
+    from src.agent.tools import execute_tool
+    from src.tools import sql_query
+    monkeypatch.setattr(sql_query, "QUERY_TIMEOUT_SECONDS", 0.5)
+    out = execute_tool("run_sql", {
+        "query": "SELECT SUM(a.qty * b.qty * c.qty) FROM orders a, orders b, orders c"
+    })
+    assert out.startswith("ERROR: InterruptException")
+
+
+def test_sql_tool_cuts_huge_values(pipeline):
+    from src.agent.tools import MAX_SQL_CHARS, execute_tool
+    out = execute_tool("run_sql", {"query": "SELECT repeat('a', 5000000) AS x"})
+    assert len(out) < MAX_SQL_CHARS + 200
+    assert "[cut:" in out
+
+
+def test_agent_api_failure_raises(pipeline, monkeypatch):
+    """A failed Claude call must not come back looking like an answer."""
+    from src.agent import loop
+    monkeypatch.setattr(loop, "stream_agent", lambda *a, **k: iter([
+        {"kind": "error", "message": "Claude API error: boom"}
+    ]))
+    with pytest.raises(RuntimeError, match="boom"):
+        loop.run_agent("hi")

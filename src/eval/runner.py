@@ -171,6 +171,10 @@ def _retrieved_from_trace(trace_id: str) -> list[str]:
         payload = ev.get("payload", {})
         if payload.get("name") != "retrieve":
             continue
+        if payload.get("source_ids"):
+            out.extend(payload["source_ids"])
+            continue
+        # Older traces only have the preview, which is cut at 2,000 characters.
         # tool_result preview text contains lines like "[c1] source-id-here"
         preview = payload.get("result_preview", "")
         import re

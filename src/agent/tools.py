@@ -26,6 +26,9 @@ from src.retrieval.search import RetrievedChunk, read_source, retrieve
 from src.tools.sql_query import get_schema, run_sql
 from src.tools.wiki_read import list_wiki_directory, read_wiki_page, search_wiki
 
+# 200 ordinary rows fit easily; this stops one huge value filling the prompt.
+MAX_SQL_CHARS = 100_000
+
 
 # ---------------------------------------------------------------------------
 # Citation registry + tool context
@@ -261,7 +264,10 @@ def execute_tool(
             return json.dumps(list_wiki_directory(arguments["directory"]), indent=2)
         if name == "run_sql":
             rows = run_sql(arguments["query"])
-            return json.dumps(rows, indent=2, default=str)
+            text = json.dumps(rows, indent=2, default=str)
+            if len(text) > MAX_SQL_CHARS:
+                return text[:MAX_SQL_CHARS] + "\n[cut: result too large; select fewer columns or rows]"
+            return text
         if name == "get_schema":
             return json.dumps(get_schema(arguments["table"]), indent=2)
         return f"ERROR: unknown tool {name}"

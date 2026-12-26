@@ -1,10 +1,21 @@
-# Graph
+# GraphHVAC
+
+[![tests](https://github.com/evanlewis04/GraphHVAC/actions/workflows/tests.yml/badge.svg)](https://github.com/evanlewis04/GraphHVAC/actions/workflows/tests.yml)
 
 **An AI-powered operating manual for an HVAC parts distributor.** Ingests
 messy real-world documents — manufacturer bulletins, regulatory filings,
 supplier emails, internal SOPs, service tickets, ERP exports — and turns
 them into a structured, citation-grounded knowledge base that a business
 owner can query in natural language.
+
+![The agent answering a question with live tool calls and citations](docs/demo.gif)
+
+_Recorded with an earlier, smaller data set._
+
+**See it:** [run the parts walkthrough](docs/parts/README.md) locally without API
+keys · [read the results](#how-well-does-it-work) · the
+[hosted demo](https://graph-hvac-demo.fly.dev/) is password-protected, so ask me for
+access.
 
 Built for the operations lead at a multi-branch HVAC distributor — the
 kind of person who needs to make weekly decisions about parts distribution,
@@ -42,8 +53,8 @@ choices are about adoption:
   call is kept in an audit trail.
 - **It fits how people already work.** Workflows are short forms for recurring
   decisions, so nobody has to learn to write prompts.
-- **It's easy to try.** Search and the parts walkthrough run locally without API
-  keys.
+- **It's easy to try.** The parts walkthrough and the search evaluation run locally
+  without API keys. Chat needs an Anthropic key.
 - **Simple methods get a fair test.** Plain keyword search scored very well on
   the [document questions](#how-well-does-it-work), and an exact part-number check
   [came close to the graph](docs/parts/EVALUATION.md#a-stronger-text-baseline).
@@ -55,7 +66,7 @@ choices are about adoption:
 The company is made up: 18 branches, about $230M a year in sales, 3,600 customers,
 12,495 products, 80 suppliers and 1.86 million order lines from January 2024 to
 December 2026. It comes with 357 documents: bulletins, emails, procedures, price
-lists and service tickets, including three real EPA and DOE rule documents.
+lists and service tickets, including three real EPA and DOE documents.
 
 I set its size and shape from published figures for real distributors, so these
 numbers match by design:
@@ -145,9 +156,9 @@ Beyond the aggregate metrics, two qualitative checks against the live agent:
 
 - **Citation spot-check** — pulled the cited chunks for several
   source-grounded answers and confirmed each cited document genuinely
-  supports the claim. 5/5 verified; no fabricated citations. (The system
-  also drops any `[cN]` the model emits that wasn't actually returned by a
-  `retrieve` call, so a hallucinated id can't reach the UI.)
+  supports the claim. 5/5 verified; no fabricated citations. (A `[cN]` that
+  wasn't returned by a `retrieve` call is never linked, so an invented id
+  can't become a source link or card.)
 - **Stays in scope.** Adversarial prompts are handled correctly, each in a
   single iteration with no wasted tool calls:
   - _"What's the weather in Tokyo?"_ → declines, redirects to its actual
@@ -166,11 +177,11 @@ Beyond the aggregate metrics, two qualitative checks against the live agent:
 | --- | --- |
 | **Document ingestion** | 5 per-format loaders (markdown, email, JSONL tickets, CSV, PDF) under `src/ingest/loaders/`. Normalize → chunk → embed → index. 357 source docs, 1,381 chunks. |
 | **Hybrid retrieval** | BM25 + vector cosine, min-max normalized per channel, optional Voyage `rerank-2`. Filter push-down to LanceDB. `src/retrieval/`. |
-| **Citation grounding** | Per-trace `CitationRegistry` allocates stable `cN` ids. Final answers must cite `[cN]`; hallucinated ids are dropped silently. UI renders inline badges + hover popovers + a Citations panel per message. |
+| **Citation grounding** | Per-trace `CitationRegistry` allocates stable `cN` ids. Final answers must cite `[cN]`; ids that match no retrieved chunk are never linked. UI renders inline badges + hover popovers + a Citations panel per message. |
 | **Knowledge structuring** | LLM-driven wiki builder synthesizes pages with inline `[chunk_id]` citations AND `[[wikilink]]` cross-references for Obsidian graph view. Stale pages auto-detected when sources change. `src/structure/`. |
 | **Workflow design** | Four ops-lead workflows (refrigerant exposure, supplier risk, tariff response, daily brief) with parameter schemas. Each is a server-side prompt-recipe that rides the agent loop. `src/workflows/`. |
 | **Audit + trust** | Every model call, tool call, and tool result writes to a SQLite trace log keyed by `trace_id`. "Show sources" surfaces the full trace per answer. |
-| **Evals + cost discipline** | Hand-authored 30-question golden set; source-level ground truth (chunk-hash-resistant); recall@5/@10 + MRR + citation precision/recall + latency p50/p95 + cost-per-query. Per-task model selection (~$5 measured test pass vs ~$19 projected Opus default). |
+| **Evals + cost discipline** | Hand-authored 30-question golden set; source-level ground truth (chunk-hash-resistant); recall@5/@10 + MRR + citation precision/recall + latency p50/p95 + cost-per-query. Per-task model selection (~$0.07 for a full agent eval). |
 | **Engineering judgment, documented** | [`implementation-notes.html`](implementation-notes.html) captures every per-phase decision/tradeoff/deviation. [`followups.html`](followups.html) tracks every item explicitly deferred + when it triggers. |
 
 ---
@@ -190,11 +201,9 @@ concept page fanning out to every supplier it references.
 **The agent answering a hybrid question end to end.** Asking about R-410A
 phase-out exposure: the agent streams its tool calls (retrieve, search_wiki,
 several SQL queries), synthesizes a regulatory-timeline answer with inline
-`[c1]` `[c2]` citations, and expands the raw source document on click.
-
-![Graph agent answering with streaming tool calls and citations](docs/demo.gif)
-
-Both images were recorded with an earlier, smaller data set.
+`[c1]` `[c2]` citations, and expands the raw source document on click. The
+recording is at the [top of this page](#graphhvac). The graph image also shows the
+earlier, smaller data set.
 
 Or clone + run + open `http://127.0.0.1:8000` — the full UI is below the
 fold in Quick start.
@@ -209,7 +218,7 @@ chunk-level citations), **wiki** (LLM-built structured knowledge), **SQL**
 
 ```
 ┌─ Sources ─────────────────────────────────────────────────────────┐
-│ Real public PDFs (EPA, DOE) — fetched on demand                   │
+│ Real public PDFs (EPA, DOE) — included in the repo                │
 │ Synthetic: manufacturer TSBs, internal SOPs, supplier emails,     │
 │ price lists, service tickets. 357 manifest entries / 1,225 docs   │
 └─────────────────────────┬─────────────────────────────────────────┘
@@ -263,13 +272,16 @@ chunk-level citations), **wiki** (LLM-built structured knowledge), **SQL**
 
 ```bash
 # 1. Install
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -e .
-# Optional: pip install -e .[voyage]   # enables hybrid retrieval
+# Optional: pip install -e ".[voyage]"   # enables hybrid retrieval
+# Optional: pip install -e ".[dev]"      # tests and the parts walkthrough
+#           python -m pytest -q          # a few minutes, no API keys needed
 
 # 2. Configure
 cp .env.example .env
-# Edit .env to set ANTHROPIC_API_KEY. VOYAGE_API_KEY is optional —
+# In .env, uncomment and set ANTHROPIC_API_KEY. VOYAGE_API_KEY is optional —
 # without it, search uses BM25 only. If you add it later, re-run step 5.
 
 # 3. Generate the synthetic source corpus + manifest
@@ -282,9 +294,10 @@ python scripts/run_full_pipeline.py
 # 5. Ingest: chunks → embeddings → LanceDB + BM25
 python scripts/ingest.py
 
-# 6. Build the structured wiki (refrigerants, regulations, manufacturers,
-#    procedures — 36 pages by default; existing skus/suppliers/customers
-#    are template-rendered separately)
+# 6. Optional: rebuild the 36 LLM-written wiki pages (refrigerants, regulations,
+#    manufacturers, procedures). They're already in the repo. This costs about $1
+#    with an Anthropic key. Without one, it replaces them with plain source
+#    excerpts; undo that with: git checkout -- data/wiki
 python scripts/build_wiki.py --health
 
 # 7. Run the eval suite
@@ -293,6 +306,8 @@ python scripts/run_evals.py
 # 8. Start the UI
 uvicorn src.api.main:app --reload
 # open http://127.0.0.1:8000
+# Without an Anthropic key, Admin and the two Parts modes work. Chat, workflows
+# and new briefs need one.
 ```
 
 The UI has four top-bar entry points:
@@ -306,8 +321,7 @@ The UI has four top-bar entry points:
 - **Daily brief** — view the most recent standalone brief from
   `data/briefs/`.
 - **Admin** — Ingest (corpus browser, 357 sources / 1,381 chunks),
-  Knowledge health (orphans, thin pages, coverage by bucket, optional LLM
-  contradiction findings), Evals (latest run summary with per-run history).
+  Knowledge health (orphans, thin pages, coverage by bucket), Evals (latest run summary with per-run history).
 
 ---
 
@@ -330,9 +344,10 @@ Detailed in [`implementation-notes.html`](implementation-notes.html). Highlights
   hand-edited. Adding a source means dropping a file into the right
   bucket; `scripts/generate_corpus.py` rebuilds `manifest.yaml` from a
   tree walk.
-- **Per-task model selection.** Haiku 5.5 for the agent + briefs, Sonnet 4.6
-  for the structurer, Haiku 4.5 for metadata enrichment. The full live test pass,
-  with Sonnet 4.6 as the agent, cost ~$5 (vs ~$19 if Opus were the agent — see [`testing-plan.md`](testing-plan.md)).
+- **Per-task model selection.** Haiku 5.5 for the agent + briefs, Haiku 4.5
+  for metadata enrichment. The committed wiki pages were written by Sonnet 4.6; the
+  structurer now defaults to Sonnet 5. An earlier full live test pass, with
+  Sonnet 4.6 as the agent, cost ~$5 (see [`testing-plan.md`](testing-plan.md)).
 
 [`followups.html`](followups.html) tracks every item explicitly deferred —
 what it is, why it's deferred, what triggers it.

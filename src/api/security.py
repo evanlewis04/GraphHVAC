@@ -1,4 +1,4 @@
-"""Basic Auth + per-IP rate limiting for the public hosted demo.
+"""Basic Auth + rate limiting for the public hosted demo.
 
 Both are opt-in / scoped so local dev and tests are unaffected:
 
@@ -70,15 +70,21 @@ def _credentials_match(auth_header: str, user: str, password: str) -> bool:
     got_user, sep, got_pass = decoded.partition(":")
     if not sep:
         return False
-    return secrets.compare_digest(got_user, user) and secrets.compare_digest(got_pass, password)
+    # Bytes, because compare_digest raises TypeError on non-ASCII strings.
+    return secrets.compare_digest(got_user.encode(), user.encode()) and secrets.compare_digest(
+        got_pass.encode(), password.encode()
+    )
 
 
 class RateLimitMiddleware(BaseHTTPMiddleware):
-    """Per-IP cap on the LLM-calling routes only.
+    """Cap on the LLM-calling routes only, counted per connecting address.
 
-    In-memory by design: correct for a single always-on machine
-    (``min_machines_running=1``), won't survive a restart or scale past
-    one instance. Accepted tradeoff for a demo, not a production
+    Behind the hosted demo's proxy every visitor arrives from the proxy's
+    address, so there the cap is shared by all visitors. That also bounds
+    total spend.
+
+    In-memory by design: each machine counts separately and the count resets
+    when a machine stops. Accepted tradeoff for a demo, not a production
     guarantee.
     """
 

@@ -47,7 +47,7 @@
 <body>
 
 <h1>Graph — Test Checklist</h1>
-<p class="meta">Live record of what's been verified for the Graph project. Persists in browser localStorage — check boxes and add notes during validation, share the rendered page during interview screen-share. Reset with the button below if you want to re-run from scratch.</p>
+<p class="meta">Live record of what's been verified for the Graph project. Persists in browser localStorage — check boxes and add notes during validation. Reset with the button below if you want to re-run from scratch.</p>
 
 <div class="summary">
   <div class="summary-block"><span class="summary-num" id="sum-total">0</span><span class="summary-lbl">Total tests</span></div>
@@ -146,7 +146,7 @@
   </div>
   <div class="test-result">
     <select class="test-status"><option value="">—</option><option value="pass" selected>pass</option><option value="fail">fail</option></select>
-    <textarea class="test-notes">30/30 · recall@5 0.967 (target 0.85) · recall@10 1.000 · MRR 0.950 · cite precision 0.708 (target 0.70) · cite recall 0.983 (target 0.60). All targets met. Pinned at tests/eval/baseline.summary.json.</textarea>
+    <textarea class="test-notes">30/30 · recall@5 0.967 (target 0.85) · recall@10 1.000 · MRR 0.950 · cite precision 0.708 (target 0.70) · cite recall 0.983 (target 0.60). All targets met. Superseded: this run used placeholder vectors. See the correction in README.md.</textarea>
   </div>
 </div>
 
@@ -204,8 +204,7 @@
   </div>
 </div>
 
-<h2>Outstanding — recommended before showing this off</h2>
-<p class="section-note">Five high-leverage tests that haven't been done yet. The first three are the questions a hiring manager will actually ask in an interview, and they're cheap.</p>
+<h2>Additional checks</h2>
 
 <div class="test" data-id="spot-check">
   <div class="test-head">
@@ -318,8 +317,8 @@
   </div>
 </div>
 
-<h2>Polish — for interview presentation</h2>
-<p class="section-note">Non-blocking but high-leverage for a portfolio reviewer's first impression.</p>
+<h2>Polish</h2>
+<p class="section-note">Non-blocking.</p>
 
 <div class="test" data-id="demo-gif">
   <div class="test-head">
@@ -344,17 +343,16 @@
     <input type="checkbox" class="test-check" checked>
     <div style="flex:1">
       <div class="test-title">Hosted demo (Fly.io / Modal / Render)</div>
-      <div class="test-meta"><span class="tag t-done">done</span><span>graph-hvac-demo.fly.dev · Basic Auth + 30 req/hr/IP rate limit · HVAC framing</span></div>
+      <div class="test-meta"><span class="tag t-done">done</span><span>graph-hvac-demo.fly.dev · Basic Auth + 30 req/hr rate limit · HVAC framing</span></div>
     </div>
   </div>
   <div class="test-body">
     <div><span class="label">How:</span> Dockerize the app, deploy to Fly.io. Front it with basic auth or rate-limiting so random visitors don't burn your API credits.</div>
     <div><span class="label">Passes if:</span> reviewers can hit a public URL and run the workflows without setup.</div>
-    <div><span class="label">Bonus:</span> add the URL to the resume + LinkedIn.</div>
   </div>
   <div class="test-result">
     <select class="test-status"><option value="">—</option><option value="pass" selected>pass</option><option value="fail">fail</option></select>
-    <textarea class="test-notes">Deployed to https://graph-hvac-demo.fly.dev/ (single Dockerized FastAPI process, python:3.11-slim, pre-built synthetic data/ baked in read-only — no live re-ingestion). Fly config: shared-cpu-1x/1GB, auto_stop_machines=stop + min_machines_running=0 (scale-to-zero between demo clicks, so idle cost is ~$0 compute). Gated by HTTP Basic Auth on the whole app (incl. /admin/*) via src/api/security.py, plus an in-memory 30 req/hour/IP cap on the 5 LLM-calling routes (/chat, /chat/stream, /workflows/{slug}/run, /workflows/{slug}/stream, /briefs/generate) — the actual Anthropic/Voyage cost surface. Verified live: 401 with no/wrong creds, 200 with correct creds on / and /admin/sources, a real /chat query returned a cited answer (R-410A inventory + AIM Act regulatory risk, 4 iterations, 6 citations), and the daily-brief workflow completed end-to-end. Credentials shared privately, not written here or in the repo.</textarea>
+    <textarea class="test-notes">Deployed to https://graph-hvac-demo.fly.dev/ (single Dockerized FastAPI process, python:3.11-slim, pre-built synthetic data/ baked in read-only — no live re-ingestion). Fly config: shared-cpu-1x/1GB, auto_stop_machines=stop + min_machines_running=0 (scale-to-zero between demo clicks, so idle cost is ~$0 compute). Gated by HTTP Basic Auth on the whole app (incl. /admin/*) via src/api/security.py, plus an in-memory 30 req/hour cap on the 5 LLM-calling routes (/chat, /chat/stream, /workflows/{slug}/run, /workflows/{slug}/stream, /briefs/generate) — the actual Anthropic/Voyage cost surface. Verified live: 401 with no/wrong creds, 200 with correct creds on / and /admin/sources, a real /chat query returned a cited answer (R-410A inventory + AIM Act regulatory risk, 4 iterations, 6 citations), and the daily-brief workflow completed end-to-end.</textarea>
   </div>
 </div>
 
@@ -362,13 +360,13 @@
   <div class="test-head">
     <input type="checkbox" class="test-check">
     <div style="flex:1">
-      <div class="test-title">Rename package from <code>graph-mvp</code> → <code>graph</code></div>
-      <div class="test-meta"><span class="tag t-todo">todo</span><span class="tag t-quick">~5 min</span><span>Cosmetic but visible</span></div>
+      <div class="test-title">Rename package from <code>graph-mvp</code> → <code>graphhvac</code></div>
+      <div class="test-meta"><span class="tag t-done">done</span><span>matches the repo name</span></div>
     </div>
   </div>
   <div class="test-body">
     <div><span class="label">How:</span> Edit <code>pyproject.toml</code>, rerun <code>pip install -e .</code>. The directory was flattened in Phase 2 but the package name still says "-mvp".</div>
-    <div><span class="label">Passes if:</span> <code>pip list</code> shows <code>graph</code>, all imports still resolve, GitHub repo + README reference the new name.</div>
+    <div><span class="label">Passes if:</span> <code>pip list</code> shows <code>graphhvac</code>, all imports still resolve, GitHub repo + README reference the new name.</div>
   </div>
   <div class="test-result">
     <select class="test-status"><option value="">—</option><option value="pass">pass</option><option value="fail">fail</option></select>

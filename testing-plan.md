@@ -11,34 +11,33 @@ the lowest defensible cost.
 **Estimated total: $4–6** with the recommended model selection (Sonnet
 4.6 across the board, Haiku 4.5 for cheap enrichment).
 
-If you leave the current `GRAPH_AGENT_MODEL=claude-opus-4-7` configured,
-the agent-heavy phases (A, B, C, E, H) cost ~5× more — total ~**$20–25**.
-**Recommended:** switch agent to Sonnet 4.6 for the test pass; revisit if
+The app was first set to `claude-opus-4-7`, which costs about 1.7× Sonnet 4.6 at list
+price. **Recommended:** switch the agent to Sonnet 4.6 for the test pass; revisit if
 quality is insufficient.
 
-| Phase | What | Cost (Sonnet) | Cost (Opus) |
-| --- | --- | --- | --- |
-| A | Smoke chat × 5 | $0.30 | $1.50 |
-| B | 4 workflows | $0.60 | $3.00 |
-| C | Citation rendering × 3 | $0.20 | $1.00 |
-| D | Admin tabs (UI only) | $0.00 | $0.00 |
-| E | Agent-mode eval (30 questions) | $2.50 | $12.50 |
-| F | Structurer LLM rebuild (36 pages) | $1.00 | n/a (Sonnet only) |
-| G | Health contradiction check | $0.15 | n/a (Sonnet only) |
-| H | Daily brief generator | $0.10 | $0.50 |
-| I | Haiku metadata enrichment (opt) | $1.00 | n/a (Haiku only) |
-| — | Voyage embeddings + reranks | $0.05 | $0.05 |
-| **Total** | | **~$6** | **~$19** |
+| Phase | What | Cost (Sonnet) |
+| --- | --- | --- |
+| A | Smoke chat × 5 | $0.30 |
+| B | 4 workflows | $0.60 |
+| C | Citation rendering × 3 | $0.20 |
+| D | Admin tabs (UI only) | $0.00 |
+| E | Agent-mode eval (30 questions) | $2.50 |
+| F | Structurer LLM rebuild (36 pages) | $1.00 |
+| G | Health contradiction check | $0.15 |
+| H | Daily brief generator | $0.10 |
+| I | Haiku metadata enrichment (opt) | $1.00 |
+| — | Voyage embeddings + reranks | $0.05 |
+| **Total** | | **~$6** |
 
 ---
 
 ## Model selection (and why)
 
-The current `.env` is leftover MVP configuration. For this test pass, use:
+At the time, `.env` still held the MVP configuration. For this test pass, use:
 
 | Task | Recommended model | Why |
 | --- | --- | --- |
-| **Agent loop** (chat + workflows + eval mode) | **Sonnet 4.6** | Tool-use loops don't benefit much from Opus over Sonnet, and the cost ratio is 5×. Sonnet handles multi-step retrieve→SQL→synthesize patterns reliably at this task scale. |
+| **Agent loop** (chat + workflows + eval mode) | **Sonnet 4.6** | Tool-use loops don't benefit much from Opus over Sonnet, and Opus costs about 1.7× as much. Sonnet handles multi-step retrieve→SQL→synthesize patterns reliably at this task scale. |
 | **Structurer** (`build_wiki.py`) | **Sonnet 4.6** | One-shot synthesis from retrieved chunks. Already configured via `GRAPH_COMPILER_MODEL`. |
 | **Daily brief** (`generate_brief.py`) | **Sonnet 4.6** | Same as structurer — one structured document from data + sources. |
 | **Health contradictions** (opt-in via `--health-llm`) | **Sonnet 4.6** | Multi-page reasoning, but small per-call. Sonnet is right-sized. |
@@ -60,8 +59,8 @@ Restart the uvicorn process to pick up the change.
 | Model | Input / 1M | Output / 1M | Cache reads / 1M |
 | --- | --- | --- | --- |
 | Sonnet 4.6 | $3.00 | $15.00 | $0.30 (10%) |
-| Opus 4.7 | $15.00 | $75.00 | $1.50 (10%) |
-| Haiku 4.5 | $0.80 | $4.00 | $0.08 (10%) |
+| Opus 4.7 | $5.00 | $25.00 | $0.50 (10%) |
+| Haiku 4.5 | $1.00 | $5.00 | $0.10 (10%) |
 | Voyage-3 embeddings | $0.18 | — | — |
 | Voyage rerank-2 | $0.05 per 1k searches | — | — |
 
@@ -296,7 +295,7 @@ Haiku.
 Before starting, confirm:
 
 - [ ] `ANTHROPIC_API_KEY=sk-ant-...` (real key, not placeholder)
-- [ ] `GRAPH_AGENT_MODEL=claude-sonnet-4-6` (or accept the ~5× cost)
+- [ ] `GRAPH_AGENT_MODEL=claude-sonnet-4-6` (or accept about 1.7× the cost)
 - [ ] Optional: `VOYAGE_API_KEY=...` + `pip install -e .[voyage]`
       (lifts retrieval quality for Phase A/B/C/E)
 - [ ] `python scripts/ingest.py` has been run (LanceDB + BM25 populated)
